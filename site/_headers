@@ -1,0 +1,7 @@
+# Keep the Cloudflare Pages preview hosts out of search engines.
+# The real site is https://myclacks.com; *.pages.dev serves an exact duplicate.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
