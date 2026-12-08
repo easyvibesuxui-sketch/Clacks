@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ideal Weight Calculator — Healthy Weight Range for Your Height</title>
+<meta name="description" content="Free ideal weight calculator. See healthy weight ranges from the Devine, Hamwi, Robinson and BMI methods, and why they disagree.">
+<meta name="keywords" content="ideal weight calculator, healthy weight range, Devine formula, ideal body weight">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/ideal-weight-calculator">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Ideal Weight Calculator", "url": "https://myclacks.com/ideal-weight-calculator", "description": "Free ideal weight calculator. See healthy weight ranges from the Devine, Hamwi, Robinson and BMI methods, and why they disagree.", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which ideal weight formula is most accurate?", "acceptedAnswer": {"@type": "Answer", "text": "None is a health measure. The healthy BMI range is generally the most defensible reference because it derives from population health data and gives a range rather than a single number. Devine, Hamwi, and Robinson were built for clinical dosing and dietetic practice rather than health targets."}}, {"@type": "Question", "name": "Why do the formulas give different answers?", "acceptedAnswer": {"@type": "Answer", "text": "They were developed decades apart, from different populations, for different purposes. Devine was created for medication dosing, Hamwi for diabetes management, and Robinson as a revision of Devine. None was validated against health outcomes."}}, {"@type": "Question", "name": "What if I weigh more than my ideal weight?", "acceptedAnswer": {"@type": "Answer", "text": "It may mean nothing on its own, particularly if you carry significant muscle. Waist circumference, waist-to-height ratio, body fat percentage, and blood markers give a far better picture of health than weight against a height formula."}}, {"@type": "Question", "name": "Does frame size really matter?", "acceptedAnswer": {"@type": "Answer", "text": "Bone structure does vary between people of the same height, which is why frame adjustments exist. However, frame size is usually estimated rather than measured, so the adjustment adds only a rough correction."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance">Finance</a>
+      <a href="/#health" class="active">Health</a>
+      <a href="/#math">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#127919; Ideal Weight Calculator <em>free &amp; instant</em></h1>
+        <p>Four formulas, and why they disagree</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For general information only.</strong> myclacks is not a medical provider. These estimates use population-level formulas and cannot account for your individual health. Speak with a doctor or registered dietitian before changing your diet or exercise.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-green">
+      <div class="chdr-icon">&#127919;</div>
+      <div><h2>Ideal Weight Calculator</h2><p>Four formulas, and why they disagree</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Sex</label><select id="sex"><option value="m" selected>Male</option><option value="f">Female</option></select></div>
+        <div class="fg"><label>Height</label><div class="pw pw-s"><input type="number" id="ht" value="70" step="any"><span class="sfx">inches</span></div></div>
+        <div class="fg"><label>Frame Size</label><select id="frame"><option value="0.9">Small</option><option value="1.0" selected>Medium</option><option value="1.1">Large</option></select></div>
+        <button class="cbtn" onclick="calcIW()">Calculate</button>
+      </div>
+      <div class="cresults" id="iw-res">
+        <div class="res-empty"><span class="ei">&#127919;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0"><div class="sec-hd"><span class="sec-title">Related Calculators</span></div><div class="tools-grid"><a class="tool-card" href="/bmi-calculator"><div class="t-icon hi">&#9878;</div><div class="t-body"><div class="t-name">BMI Calculator</div><div class="t-desc">Body mass index</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/body-fat-calculator"><div class="t-icon hi">&#128170;</div><div class="t-body"><div class="t-name">Body Fat Calculator</div><div class="t-desc">Navy method estimate</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/calorie-calculator"><div class="t-icon hi">&#128293;</div><div class="t-body"><div class="t-name">Calorie Calculator</div><div class="t-desc">Daily energy needs</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/water-intake-calculator"><div class="t-icon hi">&#128167;</div><div class="t-body"><div class="t-name">Water Intake</div><div class="t-desc">Daily hydration</div></div><span class="t-arrow">&rarr;</span></a></div></div>
+
+<section class="info-sec">
+<h2>There is no single ideal weight</h2>
+<p>This is the most important thing a calculator like this can tell you. Several formulas exist, they were developed for different purposes, and they disagree with each other by ten pounds or more at the same height. None of them measures health.</p>
+<p>What they provide is a reference range. Whether a particular weight is healthy for a particular person depends on body composition, distribution of fat, fitness, blood markers, family history, and a good deal else that a height measurement cannot capture.</p>
+<h2>The four formulas</h2>
+<p><strong>Devine (1974)</strong> &mdash; originally created for calculating medication dosages, not health targets. It remains the most widely used.</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>Men: 50 kg + 2.3 kg per inch over 5 ft<br>Women: 45.5 kg + 2.3 kg per inch over 5 ft</strong></p>
+<p><strong>Hamwi (1964)</strong> &mdash; developed for diabetes management. Men: 106 lb + 6 lb per inch over 5 ft. Women: 100 lb + 5 lb per inch over 5 ft.</p>
+<p><strong>Robinson (1983)</strong> &mdash; a revision of Devine using updated population data, generally producing slightly lower figures.</p>
+<p><strong>Healthy BMI range</strong> &mdash; not a single number but the weight range corresponding to a BMI of 18.5 to 24.9. This is the most useful of the four precisely because it is a range rather than a point.</p>
+<h2>Why they disagree</h2>
+<p>Each formula was built from a different population for a different purpose, decades apart. Devine was designed so clinicians could estimate drug dosages consistently; it was never validated as a health target. Hamwi came from dietetic practice with diabetic patients. Robinson attempted to correct Devine against newer data.</p>
+<p>None was derived from outcome data linking a specific weight to better health. That is a genuine limitation, and it is why the BMI range &mdash; which at least draws on large population health studies &mdash; is usually the more defensible reference despite its own well-known flaws.</p>
+<h2>Where all of them fail</h2>
+<p>Every formula here uses height and sex, and nothing else. That means each shares the same blind spots as BMI.</p>
+<p><strong>Muscle mass.</strong> A trained athlete will often exceed every formula's output while carrying low body fat and excellent health markers. The formula reports a problem that does not exist.</p>
+<p><strong>Frame size.</strong> Bone structure varies meaningfully between people of the same height. This calculator applies a frame adjustment, but frame size is itself estimated rather than measured.</p>
+<p><strong>Fat distribution.</strong> Where fat is carried matters more for metabolic risk than how much. Visceral fat around the organs is associated with considerably higher risk than the same amount carried subcutaneously.</p>
+<p><strong>Age and ethnicity.</strong> Body composition changes with age, and health risk thresholds differ across populations &mdash; several health bodies use lower BMI cut-offs for people of South Asian descent, for instance.</p>
+<h2>More useful measures</h2>
+<p>If the goal is assessing health rather than hitting a number, several measures carry more information:</p>
+<ul style="padding-left:24px"><li style="margin-bottom:6px"><strong>Waist circumference</strong> &mdash; a strong indicator of visceral fat. Risk rises above roughly 40 inches for men and 35 for women.</li><li style="margin-bottom:6px"><strong>Waist-to-height ratio</strong> &mdash; keeping waist below half your height is a simple and surprisingly robust guideline across populations.</li><li style="margin-bottom:6px"><strong>Body fat percentage</strong> &mdash; distinguishes composition in a way weight cannot.</li><li style="margin-bottom:6px"><strong>Blood markers and fitness</strong> &mdash; blood pressure, lipids, glucose, and cardiorespiratory fitness predict outcomes better than weight alone.</li></ul>
+<h2>A note on how to use this</h2>
+<p>If your weight sits outside these ranges, that is information rather than a verdict. Many people are healthy at weights the formulas would flag, and some people within the ranges have poor metabolic health. The number is a prompt to look at the more informative measures above, not a target to pursue on its own.</p>
+<p>If you are considering significant weight change, a doctor or registered dietitian can assess the factors these formulas cannot see and give advice grounded in your actual health rather than your height.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-list"><div class="faq-item"><h3>Which ideal weight formula is most accurate?</h3><p>None is a health measure. The healthy BMI range is generally the most defensible reference because it derives from population health data and gives a range rather than a single number. Devine, Hamwi, and Robinson were built for clinical dosing and dietetic practice rather than health targets.</p></div><div class="faq-item"><h3>Why do the formulas give different answers?</h3><p>They were developed decades apart, from different populations, for different purposes. Devine was created for medication dosing, Hamwi for diabetes management, and Robinson as a revision of Devine. None was validated against health outcomes.</p></div><div class="faq-item"><h3>What if I weigh more than my ideal weight?</h3><p>It may mean nothing on its own, particularly if you carry significant muscle. Waist circumference, waist-to-height ratio, body fat percentage, and blood markers give a far better picture of health than weight against a height formula.</p></div><div class="faq-item"><h3>Does frame size really matter?</h3><p>Bone structure does vary between people of the same height, which is why frame adjustments exist. However, frame size is usually estimated rather than measured, so the adjustment adds only a rough correction.</p></div></div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+
+function $v(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function $s(id){var e=document.getElementById(id);return e?e.value:'';}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function show(id,title,main,sub,color,grid,note){
+  var g='';
+  if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
+    return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
+  var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
+    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'line-height:1.6">'+note+'</div>'):'';
+  document.getElementById(id).innerHTML=
+    '<div class="res-title">'+title+'</div>'+
+    '<div class="res-main" style="background:'+(color||'#1f3b34')+'">'+
+      '<div class="rl">'+main[0]+'</div><div class="rv">'+main[1]+'</div>'+
+      (sub?'<div class="rsub">'+sub+'</div>':'')+
+    '</div>'+g+n;
+}
+
+function calcIW(){
+  var sex=$s('sex'),ht=$v('ht'),fr=parseFloat($s('frame'))||1;
+  if(ht<=0){return;}
+  var over=Math.max(0,ht-60);
+  var devineKg = (sex==='m'?50:45.5)+2.3*over;
+  var devine=devineKg/0.45359237*fr;
+  var hamwi=(sex==='m'? 106+6*over : 100+5*over)*fr;
+  var robKg=(sex==='m'?52:49)+(sex==='m'?1.9:1.7)*over;
+  var robinson=robKg/0.45359237*fr;
+  var m=ht*0.0254;
+  var bmiLo=18.5*m*m/0.45359237, bmiHi=24.9*m*m/0.45359237;
+  var avg=(devine+hamwi+robinson)/3;
+  var note='These formulas disagree by <strong>'+Math.round(Math.max(devine,hamwi,robinson)-Math.min(devine,hamwi,robinson))+
+    ' lb</strong> at your height, which tells you something important: none of them measures health. '+
+    'The BMI range of <strong>'+Math.round(bmiLo)+'&ndash;'+Math.round(bmiHi)+' lb</strong> is the more defensible '+
+    'reference because it is derived from population health data &mdash; and even that cannot see muscle mass or fat distribution.';
+  show('iw-res','Ideal Weight Estimates',['Healthy BMI Range',Math.round(bmiLo)+'–'+Math.round(bmiHi)+' lb'],
+    'Height '+ht+' inches · '+(fr===1?'medium':(fr<1?'small':'large'))+' frame','#4d5e36',
+    [['Devine Formula',Math.round(devine)+' lb'],['Hamwi Formula',Math.round(hamwi)+' lb'],
+     ['Robinson Formula',Math.round(robinson)+' lb'],['Average of Three',Math.round(avg)+' lb']],note);
+}
+</script>
+</body>
+</html>

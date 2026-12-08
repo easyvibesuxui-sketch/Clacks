@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ratio Calculator — Simplify, Scale and Solve Proportions</title>
+<meta name="description" content="Free ratio calculator. Simplify a ratio to lowest terms, scale it up, and solve for a missing value in a proportion.">
+<meta name="keywords" content="ratio calculator, simplify ratio, proportion calculator, scale ratio">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/ratio-calculator">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Ratio Calculator", "url": "https://myclacks.com/ratio-calculator", "description": "Free ratio calculator. Simplify a ratio to lowest terms, scale it up, and solve for a missing value in a proportion.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I simplify a ratio?", "acceptedAnswer": {"@type": "Answer", "text": "Divide both terms by their greatest common divisor. For 16:24 the GCD is 8, giving 2:3. The simplified ratio expresses the same relationship in the smallest whole numbers."}}, {"@type": "Question", "name": "Does 2:3 mean two thirds?", "acceptedAnswer": {"@type": "Answer", "text": "No. In the ratio 2:3 there are 5 parts total, so the first quantity is 2/5 of the whole, or 40%. Two thirds would be the ratio 2:1."}}, {"@type": "Question", "name": "How do I solve for a missing value in a proportion?", "acceptedAnswer": {"@type": "Answer", "text": "Cross-multiply. If a:b equals c:d, then a times d equals b times c, so any missing term can be found by rearranging."}}, {"@type": "Question", "name": "How do I split an amount by a ratio?", "acceptedAnswer": {"@type": "Answer", "text": "Add the terms to get the total number of parts, divide the amount by that total to find the value of one part, then multiply by each term."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance">Finance</a>
+      <a href="/#health">Health</a>
+      <a href="/#math" class="active">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#9878; Ratio Calculator <em>free &amp; instant</em></h1>
+        <p>Simplify, scale, and solve for the missing value</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational use.</strong> Double-check results that matter &mdash; rounding and input assumptions can shift an answer.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-purple">
+      <div class="chdr-icon">&#9878;</div>
+      <div><h2>Ratio Calculator</h2><p>Simplify, scale, and solve for the missing value</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>A</label><input type="number" id="a" value="16" step="any"></div>
+        <div class="fg"><label>B</label><input type="number" id="b" value="24" step="any"></div>
+        <div class="fg"><label>C  (leave blank side to solve)</label><input type="number" id="c" value="40" step="any"></div>
+        <button class="cbtn" onclick="calcRatio()">Calculate</button>
+      </div>
+      <div class="cresults" id="ra-res">
+        <div class="res-empty"><span class="ei">&#9878;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0"><div class="sec-hd"><span class="sec-title">Related Calculators</span></div><div class="tools-grid"><a class="tool-card" href="/fraction-calculator"><div class="t-icon mi">&#189;</div><div class="t-body"><div class="t-name">Fraction Calculator</div><div class="t-desc">Add, subtract, multiply</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/percentage-calculator"><div class="t-icon mi">&#37;</div><div class="t-body"><div class="t-name">Percentage Calculator</div><div class="t-desc">Percent of, change &amp; more</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/average-calculator"><div class="t-icon mi">&#128207;</div><div class="t-body"><div class="t-name">Average Calculator</div><div class="t-desc">Mean, median &amp; mode</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/standard-deviation-calculator"><div class="t-icon mi">&#128202;</div><div class="t-body"><div class="t-name">Standard Deviation</div><div class="t-desc">Spread of a data set</div></div><span class="t-arrow">&rarr;</span></a></div></div>
+
+<section class="info-sec">
+<h2>What a ratio expresses</h2>
+<p>A ratio compares two quantities. Written 16:24, it says that for every 16 of the first there are 24 of the second. Ratios are scale-free &mdash; 16:24, 8:12, and 2:3 all describe exactly the same relationship.</p>
+<p>To simplify, divide both terms by their greatest common divisor. For 16 and 24 the GCD is 8, giving <strong>2:3</strong>. This is the ratio in lowest terms, and it is the form that makes the relationship easiest to see.</p>
+<h2>Solving a proportion</h2>
+<p>A proportion states that two ratios are equal. Given three values, the fourth follows:</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>a : b = c : d &nbsp;&rarr;&nbsp; a &times; d = b &times; c &nbsp;&rarr;&nbsp; d = (b &times; c) &divide; a</strong></p>
+<p>If 16:24 = 40:d, then d = (24 &times; 40) &divide; 16 = <strong>60</strong>. This cross-multiplication method underlies unit conversion, recipe scaling, map reading, and most everyday proportion problems.</p>
+<p>Worked example: a recipe for 4 people needs 300 g of flour. For 7 people, 4:300 = 7:d, so d = (300 &times; 7) &divide; 4 = 525 g.</p>
+<h2>Ratios versus fractions versus percentages</h2>
+<p>These express related but distinct things, and conflating them causes real errors.</p>
+<p>The ratio <strong>2:3</strong> compares two parts to each other. The total is 5 parts, so the first quantity is <strong>2/5</strong> of the whole, or <strong>40%</strong>.</p>
+<p>The frequent mistake is reading 2:3 as &ldquo;two thirds&rdquo;. It is not &mdash; 2:3 means 2/5 and 3/5 of the total. Two thirds would be the ratio 2:1.</p>
+<p>To convert a ratio to a percentage of the whole: divide each term by the sum of all terms. For 2:3, that is 2/5 = 40% and 3/5 = 60%.</p>
+<h2>Ratios with more than two terms</h2>
+<p>Ratios extend naturally. A concrete mix of 1:2:4 means one part cement, two parts sand, four parts aggregate &mdash; seven parts total.</p>
+<p>To split a quantity by a ratio, divide by the total number of parts and multiply. Splitting $2,100 in the ratio 2:3:5 means 10 parts total, so each part is $210, giving $420, $630, and $1,050. The parts always sum back to the original.</p>
+<p>To simplify a multi-term ratio, find the GCD of all terms. For 12:18:30, the GCD is 6, giving 2:3:5.</p>
+<h2>Where ratios do real work</h2>
+<p><strong>Aspect ratios.</strong> 16:9 describes screen proportions independent of resolution &mdash; 1920&times;1080 and 3840&times;2160 are both 16:9.</p>
+<p><strong>Scale drawings and maps.</strong> A 1:50 architectural drawing means 1 cm on paper represents 50 cm in reality. A 1:25,000 map means 1 cm is 250 metres.</p>
+<p><strong>Mixing.</strong> Paint, fuel, concrete, and chemical solutions are all specified by ratio because the proportions matter and the total quantity does not.</p>
+<p><strong>Finance.</strong> Debt-to-income, price-to-earnings, and current ratio are all comparisons of two figures where the relationship is more informative than either number alone.</p>
+<p><strong>Photography and design.</strong> The golden ratio, roughly 1:1.618, and the rule of thirds both structure composition proportionally rather than by fixed measurement.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-list"><div class="faq-item"><h3>How do I simplify a ratio?</h3><p>Divide both terms by their greatest common divisor. For 16:24 the GCD is 8, giving 2:3. The simplified ratio expresses the same relationship in the smallest whole numbers.</p></div><div class="faq-item"><h3>Does 2:3 mean two thirds?</h3><p>No. In the ratio 2:3 there are 5 parts total, so the first quantity is 2/5 of the whole, or 40%. Two thirds would be the ratio 2:1.</p></div><div class="faq-item"><h3>How do I solve for a missing value in a proportion?</h3><p>Cross-multiply. If a:b equals c:d, then a times d equals b times c, so any missing term can be found by rearranging.</p></div><div class="faq-item"><h3>How do I split an amount by a ratio?</h3><p>Add the terms to get the total number of parts, divide the amount by that total to find the value of one part, then multiply by each term.</p></div></div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+
+function $v(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function $s(id){var e=document.getElementById(id);return e?e.value:'';}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function show(id,title,main,sub,color,grid,note){
+  var g='';
+  if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
+    return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
+  var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
+    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'line-height:1.6">'+note+'</div>'):'';
+  document.getElementById(id).innerHTML=
+    '<div class="res-title">'+title+'</div>'+
+    '<div class="res-main" style="background:'+(color||'#1f3b34')+'">'+
+      '<div class="rl">'+main[0]+'</div><div class="rv">'+main[1]+'</div>'+
+      (sub?'<div class="rsub">'+sub+'</div>':'')+
+    '</div>'+g+n;
+}
+
+function gcd2(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t;}return a||1;}
+function calcRatio(){
+  var a=$v('a'),b=$v('b'),c=$v('c');
+  if(a===0||b===0){return;}
+  var g=gcd2(a,b), sa=a/g, sb=b/g;
+  var d = c!==0 ? (b*c)/a : 0;
+  var total=a+b;
+  var pctA=(a/total*100), pctB=(b/total*100);
+  var note='<strong>'+a+':'+b+'</strong> simplifies to <strong>'+sa+':'+sb+
+    '</strong> after dividing both by their GCD of '+g+'. As a share of the whole that is '+
+    pctA.toFixed(1)+'% and '+pctB.toFixed(1)+'% &mdash; note this is not the same as the fraction '+a+'/'+b+'.';
+  if(c!==0){note+=' Solving the proportion '+a+':'+b+' = '+c+':d gives <strong>d = '+
+    (Math.round(d*10000)/10000)+'</strong>.';}
+  show('ra-res','Ratio Result',['Simplified Ratio',sa+' : '+sb],
+    'from '+a+' : '+b,'#6b7d4f',
+    [['Missing Value (d)',c!==0?(Math.round(d*10000)/10000):'—'],
+     ['As Decimal',(Math.round(a/b*10000)/10000)],
+     ['First as % of Total',pctA.toFixed(1)+'%'],['Second as % of Total',pctB.toFixed(1)+'%'],
+     ['GCD',g],['Total Parts',sa+sb]],note);
+}
+</script>
+</body>
+</html>

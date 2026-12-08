@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BMR Calculator — Basal Metabolic Rate (Mifflin-St Jeor)</title>
+<meta name="description" content="Free BMR calculator using the Mifflin-St Jeor equation. Find the calories your body burns at complete rest, and how it compares to your daily needs.">
+<meta name="keywords" content="BMR calculator, basal metabolic rate, Mifflin St Jeor, resting metabolism">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/bmr-calculator">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "BMR Calculator", "url": "https://myclacks.com/bmr-calculator", "description": "Free BMR calculator using the Mifflin-St Jeor equation. Find the calories your body burns at complete rest, and how it compares to your daily needs.", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between BMR and TDEE?", "acceptedAnswer": {"@type": "Answer", "text": "BMR is what you burn at complete rest. TDEE is your total daily burn including movement, exercise, and digestion. TDEE is BMR multiplied by an activity factor, and it is the figure to use when setting calorie targets."}}, {"@type": "Question", "name": "Is the Mifflin-St Jeor equation accurate?", "acceptedAnswer": {"@type": "Answer", "text": "It is generally considered the most accurate of the common prediction equations, typically landing within about 10% of measured values. It cannot account for body composition, so very lean or very muscular people may see larger deviations."}}, {"@type": "Question", "name": "Can I increase my BMR?", "acceptedAnswer": {"@type": "Answer", "text": "Building muscle raises it modestly, since lean tissue uses more energy at rest than fat. The effect is real but smaller than often claimed - a few extra pounds of muscle adds tens of calories per day, not hundreds."}}, {"@type": "Question", "name": "Should I eat fewer calories than my BMR?", "acceptedAnswer": {"@type": "Answer", "text": "Generally not. Sustained intake below your resting requirement tends to cost lean tissue, energy, and adherence. Take any deficit from your total daily expenditure instead, and speak to a professional before making large or prolonged reductions."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance">Finance</a>
+      <a href="/#health" class="active">Health</a>
+      <a href="/#math">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#128168; BMR Calculator <em>free &amp; instant</em></h1>
+        <p>The calories you burn doing nothing at all</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For general information only.</strong> myclacks is not a medical provider. These estimates use population-level formulas and cannot account for your individual health. Speak with a doctor or registered dietitian before changing your diet or exercise.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-green">
+      <div class="chdr-icon">&#128168;</div>
+      <div><h2>BMR Calculator</h2><p>The calories you burn doing nothing at all</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Sex</label><select id="sex"><option value="m" selected>Male</option><option value="f">Female</option></select></div>
+        <div class="fg"><label>Age</label><div class="pw pw-s"><input type="number" id="age" value="32" step="any"><span class="sfx">years</span></div></div>
+        <div class="fg"><label>Weight</label><div class="pw pw-s"><input type="number" id="wt" value="180" step="any"><span class="sfx">lb</span></div></div>
+        <div class="fg"><label>Height</label><div class="pw pw-s"><input type="number" id="ht" value="70" step="any"><span class="sfx">inches</span></div></div>
+        <button class="cbtn" onclick="calcBMR()">Calculate</button>
+      </div>
+      <div class="cresults" id="bmr-res">
+        <div class="res-empty"><span class="ei">&#128168;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0"><div class="sec-hd"><span class="sec-title">Related Calculators</span></div><div class="tools-grid"><a class="tool-card" href="/calorie-calculator"><div class="t-icon hi">&#128293;</div><div class="t-body"><div class="t-name">Calorie Calculator</div><div class="t-desc">Daily energy needs</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/bmi-calculator"><div class="t-icon hi">&#9878;</div><div class="t-body"><div class="t-name">BMI Calculator</div><div class="t-desc">Body mass index</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/macro-calculator"><div class="t-icon hi">&#127859;</div><div class="t-body"><div class="t-name">Macro Calculator</div><div class="t-desc">Protein, carbs &amp; fat</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/protein-intake-calculator"><div class="t-icon hi">&#129385;</div><div class="t-body"><div class="t-name">Protein Intake</div><div class="t-desc">Daily protein target</div></div><span class="t-arrow">&rarr;</span></a></div></div>
+
+<section class="info-sec">
+<h2>What BMR measures</h2>
+<p>Basal metabolic rate is the energy your body uses at complete rest to stay alive &mdash; breathing, circulating blood, maintaining temperature, repairing cells, running your brain. It is what you would burn lying still in a room all day without moving or digesting.</p>
+<p>For most people BMR accounts for <strong>60&ndash;75% of total daily energy expenditure</strong>. That is the striking part: the large majority of the calories you burn have nothing to do with exercise. Your brain alone uses roughly 20% of your resting energy.</p>
+<h2>The Mifflin-St Jeor equation</h2>
+<p>This calculator uses Mifflin-St Jeor, which research has generally found more accurate for modern populations than the older Harris-Benedict formula:</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>Men: BMR = (10 &times; kg) + (6.25 &times; cm) &minus; (5 &times; age) + 5<br>Women: BMR = (10 &times; kg) + (6.25 &times; cm) &minus; (5 &times; age) &minus; 161</strong></p>
+<p>Worked example: a 32-year-old man, 180 lb (81.6 kg), 70 inches (177.8 cm). BMR = (10 &times; 81.6) + (6.25 &times; 177.8) &minus; (5 &times; 32) + 5 = 816 + 1,111 &minus; 160 + 5 = about <strong>1,772 calories per day</strong>.</p>
+<h2>Why each variable matters</h2>
+<p><strong>Weight</strong> has the largest effect. More body mass means more tissue to maintain, which is why a heavier person burns more at rest than a lighter one.</p>
+<p><strong>Height</strong> contributes through surface area &mdash; taller bodies lose more heat and use more energy maintaining temperature.</p>
+<p><strong>Age</strong> reduces BMR at roughly 5 calories per year in this equation. Much of that decline reflects gradual loss of muscle rather than an inevitable metabolic slowdown, which is why resistance training tends to blunt it.</p>
+<p><strong>Sex</strong> appears as a constant because men on average carry more lean mass at a given height and weight. It is a population average, not a statement about any individual.</p>
+<h2>The limitation worth knowing</h2>
+<p>Mifflin-St Jeor cannot see body composition, and that is its main weakness. Muscle is metabolically more active than fat, so two people of identical height, weight, age, and sex can have genuinely different resting rates if one is lean and muscular and the other is not.</p>
+<p>Estimates typically land within about 10% of measured values for most people, which is useful but not precise. For a very muscular or very lean individual, a formula using lean body mass &mdash; such as Katch-McArdle &mdash; will fit better, though it requires a body fat estimate as an input.</p>
+<p>Treat any BMR figure as a starting hypothesis. The real test is what happens over two or three weeks of consistent intake: if weight is stable, your maintenance estimate was close; if it moves, adjust the number rather than doubting the scale.</p>
+<h2>From BMR to what you actually need</h2>
+<p>BMR is not your calorie target. To get total daily energy expenditure, multiply by an activity factor:</p>
+<ul style="padding-left:24px"><li style="margin-bottom:6px"><strong>1.2</strong> &mdash; sedentary, desk-based, little deliberate exercise</li><li style="margin-bottom:6px"><strong>1.375</strong> &mdash; light exercise 1&ndash;3 days a week</li><li style="margin-bottom:6px"><strong>1.55</strong> &mdash; moderate exercise 3&ndash;5 days a week</li><li style="margin-bottom:6px"><strong>1.725</strong> &mdash; hard exercise 6&ndash;7 days a week</li><li style="margin-bottom:6px"><strong>1.9</strong> &mdash; physical occupation or twice-daily training</li></ul>
+<p>Most people overestimate their activity level. Unless you are genuinely training most days, the lower multipliers are usually closer to the truth.</p>
+<h2>Why eating below BMR is a poor strategy</h2>
+<p>It is tempting to treat BMR as a floor to undercut for faster results. Sustained intake below your resting requirement tends to produce loss of lean tissue alongside fat, poor energy, disrupted sleep, and difficulty maintaining the diet at all &mdash; which is usually what ends it.</p>
+<p>A moderate deficit taken from your total daily expenditure, rather than from BMR, is both more sustainable and better at preserving muscle. If you are considering a significant or prolonged reduction in intake, that is a conversation worth having with a doctor or registered dietitian rather than a calculator.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-list"><div class="faq-item"><h3>What is the difference between BMR and TDEE?</h3><p>BMR is what you burn at complete rest. TDEE is your total daily burn including movement, exercise, and digestion. TDEE is BMR multiplied by an activity factor, and it is the figure to use when setting calorie targets.</p></div><div class="faq-item"><h3>Is the Mifflin-St Jeor equation accurate?</h3><p>It is generally considered the most accurate of the common prediction equations, typically landing within about 10% of measured values. It cannot account for body composition, so very lean or very muscular people may see larger deviations.</p></div><div class="faq-item"><h3>Can I increase my BMR?</h3><p>Building muscle raises it modestly, since lean tissue uses more energy at rest than fat. The effect is real but smaller than often claimed - a few extra pounds of muscle adds tens of calories per day, not hundreds.</p></div><div class="faq-item"><h3>Should I eat fewer calories than my BMR?</h3><p>Generally not. Sustained intake below your resting requirement tends to cost lean tissue, energy, and adherence. Take any deficit from your total daily expenditure instead, and speak to a professional before making large or prolonged reductions.</p></div></div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+
+function $v(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function $s(id){var e=document.getElementById(id);return e?e.value:'';}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function show(id,title,main,sub,color,grid,note){
+  var g='';
+  if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
+    return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
+  var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
+    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'line-height:1.6">'+note+'</div>'):'';
+  document.getElementById(id).innerHTML=
+    '<div class="res-title">'+title+'</div>'+
+    '<div class="res-main" style="background:'+(color||'#1f3b34')+'">'+
+      '<div class="rl">'+main[0]+'</div><div class="rv">'+main[1]+'</div>'+
+      (sub?'<div class="rsub">'+sub+'</div>':'')+
+    '</div>'+g+n;
+}
+
+function calcBMR(){
+  var sex=$s('sex'),age=$v('age'),wt=$v('wt'),ht=$v('ht');
+  if(wt<=0||ht<=0||age<=0){return;}
+  var kg=wt*0.45359237, cm=ht*2.54;
+  var bmr = 10*kg + 6.25*cm - 5*age + (sex==='m'?5:-161);
+  var f=function(x){return Math.round(bmr*x).toLocaleString('en-US');};
+  var note='Your body uses roughly <strong>'+Math.round(bmr).toLocaleString('en-US')+
+    ' calories a day at complete rest</strong> &mdash; typically 60&ndash;75% of everything you burn. '+
+    'Multiply by an activity factor to get your real daily need: sedentary '+f(1.2)+
+    ', moderate '+f(1.55)+', very active '+f(1.725)+'.';
+  show('bmr-res','Your Basal Metabolic Rate',['BMR',Math.round(bmr).toLocaleString('en-US')+' cal/day'],
+    'Mifflin-St Jeor equation','#4d5e36',
+    [['Sedentary (×1.2)',f(1.2)],['Lightly Active (×1.375)',f(1.375)],
+     ['Moderate (×1.55)',f(1.55)],['Very Active (×1.725)',f(1.725)]],note);
+}
+</script>
+</body>
+</html>

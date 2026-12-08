@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Sales Tax Calculator — Add or Remove Tax from a Price</title>
+<meta name="description" content="Free sales tax calculator. Add tax to a net price or work backwards to strip tax out of a gross total.">
+<meta name="keywords" content="sales tax calculator, VAT calculator, add tax, reverse sales tax">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/sales-tax-calculator">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Sales Tax Calculator", "url": "https://myclacks.com/sales-tax-calculator", "description": "Free sales tax calculator. Add tax to a net price or work backwards to strip tax out of a gross total.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I remove sales tax from a total?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the total by 1 plus the rate as a decimal. For 8.25%, divide by 1.0825. Subtracting the percentage from the total gives the wrong answer, because the tax was calculated on the smaller pre-tax figure."}}, {"@type": "Question", "name": "Why is my online order total different from what I calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Sales tax is usually determined by your shipping address rather than the seller's location, and combined state, county, and city rates vary considerably even within short distances."}}, {"@type": "Question", "name": "What is the difference between sales tax and VAT?", "acceptedAnswer": {"@type": "Answer", "text": "Sales tax is charged once at the final retail sale and shown separately. VAT is collected at each production stage and is normally already included in the displayed price."}}, {"@type": "Question", "name": "Are groceries subject to sales tax?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the jurisdiction. Many US states exempt unprepared groceries or apply a reduced rate, while prepared food is usually taxed at the full rate. Prescription medicine is commonly exempt."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance">Finance</a>
+      <a href="/#health">Health</a>
+      <a href="/#math" class="active">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#129534; Sales Tax Calculator <em>free &amp; instant</em></h1>
+        <p>Add tax, or work backwards from the total</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational use.</strong> Double-check results that matter &mdash; rounding and input assumptions can shift an answer.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-purple">
+      <div class="chdr-icon">&#129534;</div>
+      <div><h2>Sales Tax Calculator</h2><p>Add tax, or work backwards from the total</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Amount</label><div class="pw"><span class="pfx">$</span><input type="number" id="amount" value="250" step="any"></div></div>
+        <div class="fg"><label>Tax Rate</label><div class="pw pw-s"><input type="number" id="rate" value="8.25" step="any"><span class="sfx">%</span></div></div>
+        <div class="fg"><label>Direction</label><select id="mode"><option value="add" selected>Add tax to this amount</option><option value="remove">Remove tax from this total</option></select></div>
+        <button class="cbtn" onclick="calcTax()">Calculate</button>
+      </div>
+      <div class="cresults" id="tax-res">
+        <div class="res-empty"><span class="ei">&#129534;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0"><div class="sec-hd"><span class="sec-title">Related Calculators</span></div><div class="tools-grid"><a class="tool-card" href="/percentage-calculator"><div class="t-icon mi">&#37;</div><div class="t-body"><div class="t-name">Percentage Calculator</div><div class="t-desc">Percent of, change &amp; more</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/discount-calculator"><div class="t-icon mi">&#127991;</div><div class="t-body"><div class="t-name">Discount Calculator</div><div class="t-desc">Sale price &amp; savings</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/tip-calculator"><div class="t-icon mi">&#127869;</div><div class="t-body"><div class="t-name">Tip Calculator</div><div class="t-desc">Split the bill fairly</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/average-calculator"><div class="t-icon mi">&#128207;</div><div class="t-body"><div class="t-name">Average Calculator</div><div class="t-desc">Mean, median &amp; mode</div></div><span class="t-arrow">&rarr;</span></a></div></div>
+
+<section class="info-sec">
+<h2>Adding tax to a price</h2>
+<p>This is the straightforward direction. Multiply the price by the tax rate to get the tax, then add it:</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>Tax = Price &times; (Rate &divide; 100)<br>Total = Price + Tax</strong></p>
+<p>A $250 item at 8.25% tax carries $20.63 in tax for a total of $270.63.</p>
+<h2>Removing tax &mdash; and the mistake people make</h2>
+<p>Working backwards from a tax-inclusive total is where errors creep in. The instinct is to subtract 8.25% from the total. That is wrong, because the tax was calculated on the smaller pre-tax figure, not on the total.</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>Pre-tax = Total &divide; (1 + Rate &divide; 100)</strong></p>
+<p>On a $270.63 total at 8.25%: 270.63 &divide; 1.0825 = <strong>$250.00</strong>. Subtracting 8.25% from $270.63 would have given $248.30 &mdash; off by $1.70, and the error grows with the amount and the rate.</p>
+<p>The same principle applies to any percentage worked backwards, which is why reverse percentage problems trip people up so consistently.</p>
+<h2>Why rates vary so much</h2>
+<p>In the United States there is no national sales tax. Rates are set at state level and then added to by counties, cities, and special districts, so the rate that applies depends on the exact delivery or purchase location &mdash; sometimes differing between two sides of the same street.</p>
+<p>Combined rates commonly range from zero in a handful of states to well over 10% in some localities. Several states exempt groceries, prescription medicine, or clothing, and a few apply reduced rates to specific categories.</p>
+<p>This is why an online checkout total often differs from what you calculated: the rate is determined by your shipping address, not the seller's location.</p>
+<h2>Sales tax versus VAT</h2>
+<p>Sales tax is charged once, at the final retail sale, and is normally shown separately from the price.</p>
+<p>Value-added tax, used across Europe and much of the world, is collected at every stage of production with businesses reclaiming what they paid on inputs. The end consumer bears the same total either way, but the displayed price usually already includes it &mdash; which is why a European price tag is what you actually pay at the till, while a US price tag is not.</p>
+<p>The reverse formula above is exactly what businesses use to extract the VAT component from an inclusive price for their returns.</p>
+<h2>Practical uses for the reverse calculation</h2>
+<p><strong>Expense reports and bookkeeping.</strong> If you have a receipt showing only a total, the reverse calculation recovers the net and tax figures your accounting needs.</p>
+<p><strong>Comparing prices across regions.</strong> Stripping tax out puts a tax-inclusive European price and a tax-exclusive US price on the same footing.</p>
+<p><strong>Budgeting for a purchase.</strong> If you have a fixed total to spend, dividing by 1 plus the rate tells you the maximum ticket price you can choose.</p>
+<p><strong>Checking a receipt.</strong> Running the reverse calculation is a quick way to confirm the tax charged was correct.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-list"><div class="faq-item"><h3>How do I remove sales tax from a total?</h3><p>Divide the total by 1 plus the rate as a decimal. For 8.25%, divide by 1.0825. Subtracting the percentage from the total gives the wrong answer, because the tax was calculated on the smaller pre-tax figure.</p></div><div class="faq-item"><h3>Why is my online order total different from what I calculated?</h3><p>Sales tax is usually determined by your shipping address rather than the seller's location, and combined state, county, and city rates vary considerably even within short distances.</p></div><div class="faq-item"><h3>What is the difference between sales tax and VAT?</h3><p>Sales tax is charged once at the final retail sale and shown separately. VAT is collected at each production stage and is normally already included in the displayed price.</p></div><div class="faq-item"><h3>Are groceries subject to sales tax?</h3><p>It depends on the jurisdiction. Many US states exempt unprepared groceries or apply a reduced rate, while prepared food is usually taxed at the full rate. Prescription medicine is commonly exempt.</p></div></div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+
+function $v(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function $s(id){var e=document.getElementById(id);return e?e.value:'';}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function show(id,title,main,sub,color,grid,note){
+  var g='';
+  if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
+    return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
+  var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
+    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'line-height:1.6">'+note+'</div>'):'';
+  document.getElementById(id).innerHTML=
+    '<div class="res-title">'+title+'</div>'+
+    '<div class="res-main" style="background:'+(color||'#1f3b34')+'">'+
+      '<div class="rl">'+main[0]+'</div><div class="rv">'+main[1]+'</div>'+
+      (sub?'<div class="rsub">'+sub+'</div>':'')+
+    '</div>'+g+n;
+}
+
+function calcTax(){
+  var a=$v('amount'),r=$v('rate'),mode=$s('mode');
+  if(a<=0){return;}
+  var net,tax,total;
+  if(mode==='add'){ net=a; tax=a*r/100; total=a+tax; }
+  else { total=a; net=a/(1+r/100); tax=total-net; }
+  var wrong = mode==='remove' ? total*(1-r/100) : 0;
+  var note;
+  if(mode==='add'){
+    note='Tax of <strong>'+money2(tax)+'</strong> at '+r+'% brings '+money2(net)+' to <strong>'+money2(total)+'</strong>.';
+  } else {
+    note='Dividing by 1+'+ (r/100).toFixed(4) +' gives a pre-tax price of <strong>'+money2(net)+
+      '</strong>. Note that simply subtracting '+r+'% from the total would have given '+money2(wrong)+
+      ' &mdash; wrong by '+money2(Math.abs(net-wrong))+', because the tax was charged on the smaller pre-tax figure.';
+  }
+  show('tax-res','Sales Tax',[mode==='add'?'Total with Tax':'Price before Tax',
+    money2(mode==='add'?total:net)], r+'% tax rate','#6b7d4f',
+    [['Pre-Tax Price',money2(net)],['Tax Amount',money2(tax)],
+     ['Total',money2(total)],['Effective Rate',(tax/net*100).toFixed(2)+'%']],note);
+}
+</script>
+</body>
+</html>

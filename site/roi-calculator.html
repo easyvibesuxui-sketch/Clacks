@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ROI Calculator — Return on Investment &amp; Annualised Return</title>
+<meta name="description" content="Free ROI calculator. Work out return on investment as a percentage, total gain, and the annualised return that lets you compare investments fairly.">
+<meta name="keywords" content="ROI calculator, return on investment, annualized return, CAGR calculator">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/roi-calculator">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ROI Calculator", "url": "https://myclacks.com/roi-calculator", "description": "Free ROI calculator. Work out return on investment as a percentage, total gain, and the annualised return that lets you compare investments fairly.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good ROI?", "acceptedAnswer": {"@type": "Answer", "text": "It depends entirely on risk and time period. Broad stock market indices have historically averaged roughly 7-10% annually over long horizons before inflation. Judge any return against comparable alternatives with similar risk rather than against an absolute standard."}}, {"@type": "Question", "name": "What is the difference between ROI and annualised return?", "acceptedAnswer": {"@type": "Answer", "text": "ROI is your total percentage gain regardless of how long it took. Annualised return, or CAGR, converts that into an equivalent yearly rate, which is the only fair way to compare investments held for different lengths of time."}}, {"@type": "Question", "name": "Should I include fees in an ROI calculation?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Commissions, account fees, and fund expense ratios all reduce your actual return. Leaving them out produces a figure that flatters the investment and misleads any comparison."}}, {"@type": "Question", "name": "Does ROI account for inflation?", "acceptedAnswer": {"@type": "Answer", "text": "No. ROI is a nominal figure. To get the real return, subtract the inflation rate over the same period. An 8% return during 5% inflation is a 3% real gain in purchasing power."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance" class="active">Finance</a>
+      <a href="/#health">Health</a>
+      <a href="/#math">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#128200; ROI Calculator <em>free &amp; instant</em></h1>
+        <p>Total return and the annualised figure that matters</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational estimates only.</strong> myclacks is an independent tool, not a financial advisor, lender, or tax preparer. Verify important decisions with a qualified professional.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-blue">
+      <div class="chdr-icon">&#128200;</div>
+      <div><h2>ROI Calculator</h2><p>Total return and the annualised figure that matters</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Initial Investment</label><div class="pw"><span class="pfx">$</span><input type="number" id="cost" value="10000" step="any"></div></div>
+        <div class="fg"><label>Final Value</label><div class="pw"><span class="pfx">$</span><input type="number" id="finalv" value="14500" step="any"></div></div>
+        <div class="fg"><label>Holding Period</label><div class="pw pw-s"><input type="number" id="years2" value="3" step="any"><span class="sfx">years</span></div></div>
+        <div class="fg"><label>Fees &amp; Costs</label><div class="pw"><span class="pfx">$</span><input type="number" id="fees" value="150" step="any"></div></div>
+        <button class="cbtn" onclick="calcROI()">Calculate</button>
+      </div>
+      <div class="cresults" id="roi-res">
+        <div class="res-empty"><span class="ei">&#128200;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0"><div class="sec-hd"><span class="sec-title">Related Calculators</span></div><div class="tools-grid"><a class="tool-card" href="/compound-interest-calculator"><div class="t-icon fi">&#128200;</div><div class="t-body"><div class="t-name">Compound Interest</div><div class="t-desc">Growth over time</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/retirement-calculator"><div class="t-icon fi">&#127958;</div><div class="t-body"><div class="t-name">Retirement Calculator</div><div class="t-desc">Are you on track?</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/loan-calculator"><div class="t-icon fi">&#128176;</div><div class="t-body"><div class="t-name">Loan Calculator</div><div class="t-desc">Personal, auto &amp; student</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/mortgage-calculator"><div class="t-icon fi">&#127968;</div><div class="t-body"><div class="t-name">Mortgage Calculator</div><div class="t-desc">Monthly payment &amp; interest</div></div><span class="t-arrow">&rarr;</span></a></div></div>
+
+<section class="info-sec">
+<h2>How ROI is calculated</h2>
+<p>Return on investment expresses your gain as a percentage of what you put in. Enter the amount invested, what it is worth now, how long you held it, and any fees or transaction costs. The calculator returns both simple ROI and the annualised return.</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>ROI = (Net Gain &divide; Cost of Investment) &times; 100</strong></p>
+<p>Net gain is the final value minus the original cost minus fees. A $10,000 investment now worth $14,500 with $150 of fees produced a net gain of $4,350, so ROI = 4,350 &divide; 10,000 = <strong>43.5%</strong>.</p>
+<h2>Why annualised return matters more</h2>
+<p>Simple ROI ignores time, which makes it almost useless for comparison. A 43.5% return is excellent over three years and disappointing over fifteen. The annualised figure &mdash; the compound annual growth rate &mdash; puts every investment on the same footing:</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>CAGR = (Final &divide; Initial)<sup>1/years</sup> &minus; 1</strong></p>
+<p>That 43.5% over three years annualises to roughly <strong>12.8% per year</strong>. Over ten years the same total return would be about 3.7% per year &mdash; a completely different investment. Whenever someone quotes a return without a time period attached, the number is not yet meaningful.</p>
+<h2>What ROI leaves out</h2>
+<p>ROI is a useful summary and a poor complete picture. Four things it does not capture:</p>
+<ul style="padding-left:24px"><li style="margin-bottom:6px"><strong>Risk.</strong> A 12% return from government bonds and a 12% return from a single speculative stock are not the same achievement. ROI treats them identically.</li><li style="margin-bottom:6px"><strong>Inflation.</strong> An 8% nominal return during 5% inflation is a 3% real return. Over long periods this gap dominates.</li><li style="margin-bottom:6px"><strong>Tax.</strong> Returns in a taxable account are reduced by capital gains tax; the same return inside a tax-advantaged account is not.</li><li style="margin-bottom:6px"><strong>Opportunity cost.</strong> A 6% return looks fine in isolation and less so if a comparable index returned 15% over the same window.</li></ul>
+<h2>Including every cost</h2>
+<p>ROI is only honest if the cost side is complete. For financial investments that means commissions, spreads, account fees, and fund expense ratios &mdash; the last of which is easy to miss because it is deducted quietly rather than billed. A 1% annual expense ratio on a portfolio held for twenty years consumes a substantial share of the final balance.</p>
+<p>For property, the cost side includes purchase costs, stamp duty or transfer tax, legal fees, renovations, maintenance, insurance, property tax, periods without a tenant, and selling costs. Property returns quoted on purchase price alone routinely overstate the real result by a wide margin.</p>
+<p>For a business investment, include your own time at a realistic rate. A project returning 20% that consumed six months of unpaid work has a very different profile once that labour is priced.</p>
+<h2>Reading the result sensibly</h2>
+<p>Useful benchmarks: broad stock market indices have historically returned somewhere around 7&ndash;10% annually over long periods before inflation, with substantial variation and multi-year losing stretches along the way. Government bonds return less with less volatility. Savings accounts return less again.</p>
+<p>If your annualised return sits comfortably above those ranges, it is worth asking what risk produced it, because unusually high returns are usually payment for unusual risk rather than evidence of skill. And a single investment's ROI says little on its own &mdash; what matters is the return of your portfolio as a whole, including the positions that did not work.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-list"><div class="faq-item"><h3>What is a good ROI?</h3><p>It depends entirely on risk and time period. Broad stock market indices have historically averaged roughly 7-10% annually over long horizons before inflation. Judge any return against comparable alternatives with similar risk rather than against an absolute standard.</p></div><div class="faq-item"><h3>What is the difference between ROI and annualised return?</h3><p>ROI is your total percentage gain regardless of how long it took. Annualised return, or CAGR, converts that into an equivalent yearly rate, which is the only fair way to compare investments held for different lengths of time.</p></div><div class="faq-item"><h3>Should I include fees in an ROI calculation?</h3><p>Yes. Commissions, account fees, and fund expense ratios all reduce your actual return. Leaving them out produces a figure that flatters the investment and misleads any comparison.</p></div><div class="faq-item"><h3>Does ROI account for inflation?</h3><p>No. ROI is a nominal figure. To get the real return, subtract the inflation rate over the same period. An 8% return during 5% inflation is a 3% real gain in purchasing power.</p></div></div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+
+function $v(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function $s(id){var e=document.getElementById(id);return e?e.value:'';}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function show(id,title,main,sub,color,grid,note){
+  var g='';
+  if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
+    return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
+  var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
+    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'line-height:1.6">'+note+'</div>'):'';
+  document.getElementById(id).innerHTML=
+    '<div class="res-title">'+title+'</div>'+
+    '<div class="res-main" style="background:'+(color||'#1f3b34')+'">'+
+      '<div class="rl">'+main[0]+'</div><div class="rv">'+main[1]+'</div>'+
+      (sub?'<div class="rsub">'+sub+'</div>':'')+
+    '</div>'+g+n;
+}
+
+function calcROI(){
+  var cost=$v('cost'),fin=$v('finalv'),yr=$v('years2'),fees=$v('fees');
+  if(cost<=0){return;}
+  var net=fin-cost-fees, roi=net/cost*100;
+  var cagr = (yr>0 && fin>0) ? (Math.pow((fin-fees)/cost,1/yr)-1)*100 : 0;
+  var color = roi>=0?'#4d5e36':'#b5543c';
+  var note='A total return of <strong>'+roi.toFixed(1)+'%</strong> over '+yr+
+    ' years is <strong>'+cagr.toFixed(2)+'% per year</strong>. The annualised figure is the one to compare against '+
+    'other investments &mdash; total return means little without the time period attached.';
+  if(cagr>20){note+=' Returns well above long-run market averages usually reflect higher risk rather than a free gain.';}
+  show('roi-res','Return on Investment',['Total ROI',roi.toFixed(2)+'%'],
+    money(net)+' net gain on '+money(cost)+' invested',color,
+    [['Annualised (CAGR)',cagr.toFixed(2)+'%'],['Net Gain',money2(net)],
+     ['Total Fees',money2(fees)],['Final Value',money2(fin)]],note);
+}
+</script>
+</body>
+</html>

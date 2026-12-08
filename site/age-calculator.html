@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Age Calculator — Exact Age in Years, Months, Days and More</title>
+<meta name="description" content="Free age calculator. Find your exact age in years, months, weeks, days, hours and minutes, plus days until your next birthday.">
+<meta name="keywords" content="age calculator, exact age, how old am I, days until birthday">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/age-calculator">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Age Calculator", "url": "https://myclacks.com/age-calculator", "description": "Free age calculator. Find your exact age in years, months, weeks, days, hours and minutes, plus days until your next birthday.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate my exact age?", "acceptedAnswer": {"@type": "Answer", "text": "Subtract the birth year from the current year, then subtract one if your birthday has not yet occurred this year. Count completed months since your last birthday, then the remaining days. Dividing total days by 365 gives a wrong answer because of leap years."}}, {"@type": "Question", "name": "What are the leap year rules?", "acceptedAnswer": {"@type": "Answer", "text": "A year is a leap year if divisible by 4, unless it is divisible by 100, unless it is also divisible by 400. So 2000 was a leap year and 1900 was not."}}, {"@type": "Question", "name": "When do people born on 29 February have a birthday?", "acceptedAnswer": {"@type": "Answer", "text": "In leap years the date exists. In common years, most jurisdictions treat 1 March as the legal anniversary, though some use 28 February. The convention varies by country and legal context."}}, {"@type": "Question", "name": "Do all countries count age the same way?", "acceptedAnswer": {"@type": "Answer", "text": "No. Traditional East Asian reckoning counted a newborn as one year old and added a year at Lunar New Year. South Korea used a version of this in daily life until officially adopting international age in 2023."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance">Finance</a>
+      <a href="/#health">Health</a>
+      <a href="/#math" class="active">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#127874; Age Calculator <em>free &amp; instant</em></h1>
+        <p>Exact age, down to the minute</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational use.</strong> Double-check results that matter &mdash; rounding and input assumptions can shift an answer.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-purple">
+      <div class="chdr-icon">&#127874;</div>
+      <div><h2>Age Calculator</h2><p>Exact age, down to the minute</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Birth Month</label><select id="dobm"><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6" selected>June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></div>
+        <div class="fg"><label>Birth Day</label><input type="number" id="dobd" value="15" step="any"></div>
+        <div class="fg"><label>Birth Year</label><input type="number" id="doby" value="1990" step="any"></div>
+        <button class="cbtn" onclick="calcAge()">Calculate</button>
+      </div>
+      <div class="cresults" id="ag-res">
+        <div class="res-empty"><span class="ei">&#127874;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0"><div class="sec-hd"><span class="sec-title">Related Calculators</span></div><div class="tools-grid"><a class="tool-card" href="/percentage-calculator"><div class="t-icon mi">&#37;</div><div class="t-body"><div class="t-name">Percentage Calculator</div><div class="t-desc">Percent of, change &amp; more</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/average-calculator"><div class="t-icon mi">&#128207;</div><div class="t-body"><div class="t-name">Average Calculator</div><div class="t-desc">Mean, median &amp; mode</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/tip-calculator"><div class="t-icon mi">&#127869;</div><div class="t-body"><div class="t-name">Tip Calculator</div><div class="t-desc">Split the bill fairly</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/ratio-calculator"><div class="t-icon mi">&#9878;</div><div class="t-body"><div class="t-name">Ratio Calculator</div><div class="t-desc">Simplify &amp; scale ratios</div></div><span class="t-arrow">&rarr;</span></a></div></div>
+
+<section class="info-sec">
+<h2>How exact age is calculated</h2>
+<p>Calculating age sounds trivial and is not, because months have different lengths and years are not all the same size. The correct method works down from the largest unit.</p>
+<p>Subtract the birth year from the current year. If the current month and day have not yet reached the birth month and day, subtract one year &mdash; the birthday has not happened yet this year. Then count the completed months since the last birthday, and the remaining days after that.</p>
+<p>This is why age cannot be found by dividing total days by 365. That approach drifts by roughly a day every four years and produces visibly wrong answers over a lifetime.</p>
+<h2>Leap years and why they exist</h2>
+<p>Earth's orbit takes about 365.2422 days, not 365. Without correction, the calendar would drift against the seasons by roughly 24 days per century.</p>
+<p>The Gregorian rule handles this with three conditions: a year is a leap year if divisible by 4, <em>unless</em> divisible by 100, <em>unless also</em> divisible by 400. So 2000 was a leap year and 1900 was not. This gives an average year of 365.2425 days &mdash; accurate to within about one day every 3,200 years.</p>
+<p>People born on 29 February have a birthday only in leap years. Most jurisdictions treat 1 March as the legal anniversary in common years, though some use 28 February. It varies by country and by the specific legal context.</p>
+<h2>Different ways of counting age</h2>
+<p>The system most of the world uses &mdash; where you are 0 at birth and gain a year on each birthday &mdash; is not universal.</p>
+<p>The traditional <strong>East Asian age reckoning</strong> counted a newborn as one year old and added a year at Lunar New Year rather than on the birthday, so a baby born in December could be two years old weeks later. South Korea used a version of this in everyday life until officially standardising on international age in 2023.</p>
+<p>Insurance underwriting sometimes uses <strong>age nearest birthday</strong>, rounding to the closest one rather than the last. Someone 34 years and 8 months old is treated as 35, which can affect premiums.</p>
+<p><strong>Gestational age</strong> in medicine is counted from the last menstrual period rather than conception, making it roughly two weeks longer than the actual age of the embryo &mdash; a convention that regularly confuses people encountering it for the first time.</p>
+<h2>Where exact age matters</h2>
+<p><strong>Legal thresholds.</strong> Voting, driving, contracts, and alcohol purchase all turn on exact date, and in most jurisdictions you attain a given age at the start of your birthday.</p>
+<p><strong>Medicine.</strong> Paediatric dosing is frequently age-banded, and developmental milestones are assessed against exact age in months. For premature infants, corrected age &mdash; adjusted for early birth &mdash; is used for the first two years.</p>
+<p><strong>Sport.</strong> Age-group eligibility usually uses a cut-off date rather than the competition date, which is why children born just after a cut-off can be nearly a year older than their youngest competitors.</p>
+<p><strong>Employment and pensions.</strong> Retirement eligibility, benefit calculations, and service length all depend on precise dates rather than approximate years.</p>
+<h2>A note on the larger numbers</h2>
+<p>Seeing an age expressed in days, hours, or minutes tends to land differently than seeing it in years &mdash; 30 years is about 10,950 days, and roughly 262,800 hours. The figures are exact but not more meaningful, and it is worth noticing that the large numbers can feel weightier than the small ones without carrying any additional information.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-list"><div class="faq-item"><h3>How do I calculate my exact age?</h3><p>Subtract the birth year from the current year, then subtract one if your birthday has not yet occurred this year. Count completed months since your last birthday, then the remaining days. Dividing total days by 365 gives a wrong answer because of leap years.</p></div><div class="faq-item"><h3>What are the leap year rules?</h3><p>A year is a leap year if divisible by 4, unless it is divisible by 100, unless it is also divisible by 400. So 2000 was a leap year and 1900 was not.</p></div><div class="faq-item"><h3>When do people born on 29 February have a birthday?</h3><p>In leap years the date exists. In common years, most jurisdictions treat 1 March as the legal anniversary, though some use 28 February. The convention varies by country and legal context.</p></div><div class="faq-item"><h3>Do all countries count age the same way?</h3><p>No. Traditional East Asian reckoning counted a newborn as one year old and added a year at Lunar New Year. South Korea used a version of this in daily life until officially adopting international age in 2023.</p></div></div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+
+function $v(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function $s(id){var e=document.getElementById(id);return e?e.value:'';}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function show(id,title,main,sub,color,grid,note){
+  var g='';
+  if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
+    return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
+  var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
+    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'line-height:1.6">'+note+'</div>'):'';
+  document.getElementById(id).innerHTML=
+    '<div class="res-title">'+title+'</div>'+
+    '<div class="res-main" style="background:'+(color||'#1f3b34')+'">'+
+      '<div class="rl">'+main[0]+'</div><div class="rv">'+main[1]+'</div>'+
+      (sub?'<div class="rsub">'+sub+'</div>':'')+
+    '</div>'+g+n;
+}
+
+function calcAge(){
+  var m=parseInt($s('dobm'))||1, d=$v('dobd'), y=$v('doby');
+  if(y<1||d<1||d>31){return;}
+  var dob=new Date(y,m-1,d);
+  if(dob.getDate()!==d||dob.getMonth()!==m-1){ show('ag-res','Invalid Date',['Age','—'],'','#b5543c',[],
+    'That date does not exist. Check the day for the month selected.');return;}
+  var now=new Date();
+  if(dob>now){ show('ag-res','Future Date',['Age','—'],'','#b5543c',[],
+    'That birth date is in the future.');return;}
+  var yr=now.getFullYear()-dob.getFullYear();
+  var mo=now.getMonth()-dob.getMonth();
+  var dy=now.getDate()-dob.getDate();
+  if(dy<0){ mo--; var pm=new Date(now.getFullYear(),now.getMonth(),0).getDate(); dy+=pm; }
+  if(mo<0){ yr--; mo+=12; }
+  var ms=now-dob;
+  var days=Math.floor(ms/86400000), hours=Math.floor(ms/3600000), mins=Math.floor(ms/60000);
+  var weeks=Math.floor(days/7), totalMonths=yr*12+mo;
+  var nb=new Date(now.getFullYear(),dob.getMonth(),dob.getDate());
+  if(nb<now) nb=new Date(now.getFullYear()+1,dob.getMonth(),dob.getDate());
+  var untilB=Math.ceil((nb-now)/86400000);
+  var leap=function(Y){return (Y%4===0&&Y%100!==0)||Y%400===0;};
+  var note='You are <strong>'+yr+' years, '+mo+' months and '+dy+' days</strong> old &mdash; '+
+    days.toLocaleString('en-US')+' days in total. Your next birthday is in <strong>'+untilB+' days</strong>.';
+  if(leap(y)&&m===2&&d===29){note+=' Born on a leap day &mdash; in common years most jurisdictions treat 1 March as the legal anniversary.';}
+  show('ag-res','Your Exact Age',['Age',yr+' years, '+mo+' months, '+dy+' days'],
+    'Born '+dob.toDateString(),'#6b7d4f',
+    [['Total Days',days.toLocaleString('en-US')],['Total Weeks',weeks.toLocaleString('en-US')],
+     ['Total Months',totalMonths.toLocaleString('en-US')],['Total Hours',hours.toLocaleString('en-US')],
+     ['Total Minutes',mins.toLocaleString('en-US')],['Days to Birthday',untilB]],note);
+}
+</script>
+</body>
+</html>

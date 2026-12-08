@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Sample Size Calculator (Standard Deviation or Proportion)</title>
+<meta name="description" content="Free sample size calculator. Find the sample needed from a standard deviation and margin of error, or for a survey proportion, with population correction.">
+<meta name="keywords" content="sample size calculator, sample size calculator standard deviation, margin of error, survey sample size">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/sample-size-calculator">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Sample Size Calculator", "url": "https://myclacks.com/sample-size-calculator", "description": "Free sample size calculator. Find the sample needed from a standard deviation and margin of error, or for a survey proportion, with population correction.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate sample size with a standard deviation?", "acceptedAnswer": {"@type": "Answer", "text": "Use n = (z times sigma divided by E) squared, where z is the z-score for your confidence level, sigma is the standard deviation and E is the margin of error. Round the result up to the next whole number."}}, {"@type": "Question", "name": "What sample size do I need for 95% confidence and a 5% margin of error?", "acceptedAnswer": {"@type": "Answer", "text": "385 for a large population, using the proportion formula with p = 0.5. For a smaller, known population the finite population correction reduces it, for example to 323 for a population of 2,000."}}, {"@type": "Question", "name": "Why should I use 0.5 when I do not know the proportion?", "acceptedAnswer": {"@type": "Answer", "text": "Because p times (1 minus p) is largest at 0.5, which produces the largest required sample. Any other true proportion would need fewer responses, so 0.5 is the safe choice."}}, {"@type": "Question", "name": "Does a bigger population need a bigger sample?", "acceptedAnswer": {"@type": "Answer", "text": "Only up to a point. Once the population is above about 20,000 the required sample barely changes, because sampling error depends on the size of the sample, not the size of the population."}}, {"@type": "Question", "name": "Why do I always round the sample size up?", "acceptedAnswer": {"@type": "Answer", "text": "Rounding down would give a margin of error slightly wider than the one you specified. Rounding up guarantees the target precision is met."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance">Finance</a>
+      <a href="/#health">Health</a>
+      <a href="/#math" class="active">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#128202; Sample Size Calculator <em>free &amp; instant</em></h1>
+        <p>From a standard deviation or a survey proportion</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational use.</strong> Double-check results that matter &mdash; rounding and input assumptions can shift an answer.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-purple">
+      <div class="chdr-icon">&#128202;</div>
+      <div><h2>Sample Size Calculator</h2><p>From a standard deviation or a survey proportion</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>What are you estimating?</label><select id="ss_type" onchange="ssMode()"><option value="mean" selected>A mean (I have a standard deviation)</option><option value="prop">A proportion / percentage</option></select></div>
+        <div class="fg"><label>Confidence level</label><select id="ss_conf"><option value="1.645">90%</option><option value="1.96" selected>95%</option><option value="2.576">99%</option></select></div>
+        <div class="fg" id="ss_sd_g"><label>Standard deviation (&sigma;)</label><input type="number" id="ss_sd" value="15" step="any" min="0"></div>
+        <div class="fg" id="ss_p_g" style="display:none"><label>Expected proportion (%) &mdash; use 50 if unknown</label><input type="number" id="ss_p" value="50" step="any" min="0" max="100"></div>
+        <div class="fg"><label id="ss_e_l">Margin of error (same units as the data)</label><input type="number" id="ss_e" value="3" step="any" min="0"></div>
+        <div class="fg"><label>Population size (optional)</label><input type="number" id="ss_n" value="" step="1" min="0" placeholder="leave blank if large or unknown"></div>
+        <button class="cbtn" onclick="calcSS()">Calculate</button>
+      </div>
+      <div class="cresults" id="ss-res">
+        <div class="res-empty"><span class="ei">&#128202;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0"><div class="sec-hd"><span class="sec-title">Related Calculators</span></div><div class="tools-grid"><a class="tool-card" href="/standard-deviation-calculator"><div class="t-icon mi">&#128202;</div><div class="t-body"><div class="t-name">Standard Deviation</div><div class="t-desc">Spread of a data set</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/average-calculator"><div class="t-icon mi">&#128207;</div><div class="t-body"><div class="t-name">Average Calculator</div><div class="t-desc">Mean, median &amp; mode</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/percentage-calculator"><div class="t-icon mi">&#37;</div><div class="t-body"><div class="t-name">Percentage Calculator</div><div class="t-desc">Percent of, change &amp; more</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/ratio-calculator"><div class="t-icon mi">&#9878;</div><div class="t-body"><div class="t-name">Ratio Calculator</div><div class="t-desc">Simplify and solve</div></div><span class="t-arrow">&rarr;</span></a></div></div>
+
+<section class="info-sec">
+<h2>What sample size means</h2>
+<p>Sample size is the number of observations you need so that an estimate from the sample lands within a chosen distance of the true population value, with a chosen level of confidence. Too few and the result is noise; too many and you have paid for precision you did not need.</p>
+<p>Three things set the answer: how confident you want to be, how much error you can tolerate, and how variable the thing you are measuring is.</p>
+<h2>Sample size formula with a standard deviation (estimating a mean)</h2>
+<p>When the goal is to estimate an average &mdash; a mean weight, delivery time or test score &mdash; and you have an estimate of the population standard deviation &sigma;:</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>n = (z &times; &sigma; &divide; E)&sup2;</strong></p>
+<p>Here <strong>z</strong> is the z-score for the confidence level, <strong>&sigma;</strong> is the standard deviation and <strong>E</strong> is the margin of error in the same units as the measurement. Always round the result <strong>up</strong>.</p>
+<p>Worked example: test scores have a standard deviation of about 15 points and you want the sample mean within 3 points of the true mean at 95% confidence. n = (1.96 &times; 15 &divide; 3)&sup2; = 9.8&sup2; = 96.04, so you need <strong>97</strong> people.</p>
+<p>Notice the squared term. Halving the margin of error to 1.5 points does not double the sample &mdash; it quadruples it, to 385.</p>
+<h2>Sample size formula for a proportion</h2>
+<p>When the result is a percentage &mdash; the share who answer yes, the defect rate, a conversion rate:</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>n = z&sup2; &times; p &times; (1 &minus; p) &divide; E&sup2;</strong></p>
+<p><strong>p</strong> is the proportion you expect, as a decimal. If you have no idea, use 0.5: it maximises p(1 &minus; p) and so gives the largest, safest sample. At 95% confidence and a &plusmn;5% margin that is 1.96&sup2; &times; 0.25 &divide; 0.05&sup2; = 384.16, rounded up to <strong>385</strong> &mdash; the figure quoted for most opinion surveys.</p>
+<h2>Z-scores for common confidence levels</h2>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:15px"><thead><tr><th style="border:1px solid var(--border-hi);padding:8px 12px;text-align:right;background:var(--surface-2)">Confidence level</th><th style="border:1px solid var(--border-hi);padding:8px 12px;text-align:right;background:var(--surface-2)">z-score</th><th style="border:1px solid var(--border-hi);padding:8px 12px;text-align:right;background:var(--surface-2)">n for &plusmn;5% (p = 0.5)</th><th style="border:1px solid var(--border-hi);padding:8px 12px;text-align:right;background:var(--surface-2)">n for &plusmn;3% (p = 0.5)</th></tr></thead><tbody><tr><td style="border:1px solid var(--border-hi);padding:8px 12px;text-align:right">90%</td><td style="border:1px solid var(--border-hi);padding:8px 12px;text-align:right">1.645</td><td style="border:1px solid var(--border-hi);padding:8px 12px;text-align:right">271</td><td style="border:1px solid var(--border-hi);padding:8px 12px;text-align:right">752</td></tr><tr><td style="border:1px solid var(--border-hi);padding:8px 12px;text-align:right">95%</td><td style="border:1px solid var(--border-hi);padding:8px 12px;text-align:right">1.960</td><td style="border:1px solid var(--border-hi);padding:8px 12px;text-align:right">385</td><td style="border:1px solid var(--border-hi);padding:8px 12px;text-align:right">1,068</td></tr><tr><td style="border:1px solid var(--border-hi);padding:8px 12px;text-align:right">99%</td><td style="border:1px solid var(--border-hi);padding:8px 12px;text-align:right">2.576</td><td style="border:1px solid var(--border-hi);padding:8px 12px;text-align:right">664</td><td style="border:1px solid var(--border-hi);padding:8px 12px;text-align:right">1,844</td></tr></tbody></table></div>
+<h2>Small populations: the finite population correction</h2>
+<p>The formulas above assume the population is very large. When you are sampling from a small, known group &mdash; 800 employees, 2,000 customers &mdash; you need fewer responses, because each one covers a meaningful share of the whole:</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>n = n&#8320; &divide; (1 + (n&#8320; &minus; 1) &divide; N)</strong></p>
+<p>n&#8320; is the uncorrected sample size and N is the population. For N = 2,000 and n&#8320; = 384.16 the corrected sample is 384.16 &divide; 1.1916 = 322.4, so <strong>323</strong>. For populations above roughly 20,000 the correction barely changes the answer, which is why a national poll needs about the same sample as a city poll.</p>
+<h2>Where the standard deviation comes from</h2>
+<p>The formula needs &sigma; before any data has been collected, which looks circular. In practice there are three sources: a previous study of the same measurement, a small pilot sample (calculate it with the <a href="/standard-deviation-calculator">standard deviation calculator</a>), or the range rule of thumb &mdash; roughly (largest plausible value &minus; smallest) &divide; 4.</p>
+<p>If you are unsure, overestimate. A standard deviation that is too large only costs a few extra observations; one that is too small leaves you with a margin of error wider than you planned.</p>
+<h2>What the number does not cover</h2>
+<p>Sample size controls random sampling error only. It does nothing for a biased sample: 5,000 responses from a self-selected group can be less accurate than 400 chosen at random. Also allow for non-response &mdash; if you expect 30% of people to reply, invite n &divide; 0.30. For clinical trials and A/B tests, which compare two groups and need a power calculation, use a method designed for that purpose and consult a statistician.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-list"><div class="faq-item"><h3>How do I calculate sample size with a standard deviation?</h3><p>Use n = (z times sigma divided by E) squared, where z is the z-score for your confidence level, sigma is the standard deviation and E is the margin of error. Round the result up to the next whole number.</p></div><div class="faq-item"><h3>What sample size do I need for 95% confidence and a 5% margin of error?</h3><p>385 for a large population, using the proportion formula with p = 0.5. For a smaller, known population the finite population correction reduces it, for example to 323 for a population of 2,000.</p></div><div class="faq-item"><h3>Why should I use 0.5 when I do not know the proportion?</h3><p>Because p times (1 minus p) is largest at 0.5, which produces the largest required sample. Any other true proportion would need fewer responses, so 0.5 is the safe choice.</p></div><div class="faq-item"><h3>Does a bigger population need a bigger sample?</h3><p>Only up to a point. Once the population is above about 20,000 the required sample barely changes, because sampling error depends on the size of the sample, not the size of the population.</p></div><div class="faq-item"><h3>Why do I always round the sample size up?</h3><p>Rounding down would give a margin of error slightly wider than the one you specified. Rounding up guarantees the target precision is met.</p></div></div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+
+function $v(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function $s(id){var e=document.getElementById(id);return e?e.value:'';}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function show(id,title,main,sub,color,grid,note){
+  var g='';
+  if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
+    return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
+  var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
+    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'line-height:1.6">'+note+'</div>'):'';
+  document.getElementById(id).innerHTML=
+    '<div class="res-title">'+title+'</div>'+
+    '<div class="res-main" style="background:'+(color||'#1f3b34')+'">'+
+      '<div class="rl">'+main[0]+'</div><div class="rv">'+main[1]+'</div>'+
+      (sub?'<div class="rsub">'+sub+'</div>':'')+
+    '</div>'+g+n;
+}
+
+function ssMode(){
+  var m=$s('ss_type')==='mean';
+  document.getElementById('ss_sd_g').style.display=m?'':'none';
+  document.getElementById('ss_p_g').style.display=m?'none':'';
+  document.getElementById('ss_e_l').textContent=m?'Margin of error (same units as the data)':'Margin of error (%)';
+  document.getElementById('ss_e').value=m?'3':'5';
+}
+function calcSS(){
+  var z=parseFloat($s('ss_conf')),mean=$s('ss_type')==='mean',e=$v('ss_e'),N=$v('ss_n'),n0,formula;
+  var res=document.getElementById('ss-res');
+  if(e<=0){res.innerHTML='<div class="res-empty"><span>Margin of error must be greater than zero.</span></div>';return;}
+  if(mean){
+    var sd=$v('ss_sd');
+    if(sd<=0){res.innerHTML='<div class="res-empty"><span>Enter a standard deviation greater than zero.</span></div>';return;}
+    n0=Math.pow(z*sd/e,2);
+    formula='n = (z &times; &sigma; &divide; E)&sup2; = ('+z+' &times; '+sd+' &divide; '+e+')&sup2; = '+n0.toFixed(2);
+  }else{
+    var p=$v('ss_p')/100, E=e/100;
+    if(p<=0||p>=1||E>=1){res.innerHTML='<div class="res-empty"><span>Proportion must be between 0 and 100%, and the margin of error below 100%.</span></div>';return;}
+    n0=z*z*p*(1-p)/(E*E);
+    formula='n = z&sup2; &times; p(1 &minus; p) &divide; E&sup2; = '+z+'&sup2; &times; '+p+' &times; '+(Math.round((1-p)*1e6)/1e6)+' &divide; '+E+'&sup2; = '+n0.toFixed(2);
+  }
+  var n=Math.ceil(n0-1e-9), nf=null;
+  if(N>0){nf=Math.ceil(n0/(1+(n0-1)/N)-1e-9);}
+  var fin=(nf!==null)?nf:n;
+  var note=formula+', rounded up to <strong>'+n.toLocaleString('en-US')+'</strong>.';
+  if(nf!==null){note+=' With the finite population correction for N = '+N.toLocaleString('en-US')+': '+n0.toFixed(2)+' &divide; (1 + '+(n0-1).toFixed(2)+' &divide; '+N+') rounds up to <strong>'+nf.toLocaleString('en-US')+'</strong>.';}
+  note+=' If you expect only some people to respond, divide by the response rate: at 30% you would need to invite about '+Math.ceil(fin/0.3).toLocaleString('en-US')+'.';
+  show('ss-res','Sample Size',['Required Sample Size',fin.toLocaleString('en-US')],
+    $s('ss_conf')==='1.645'?'90% confidence':($s('ss_conf')==='1.96'?'95% confidence':'99% confidence'),'#6b7d4f',
+    [['Before Rounding',n0.toFixed(2)],['Large Population',n.toLocaleString('en-US')],
+     ['With Population Correction',nf!==null?nf.toLocaleString('en-US'):'—'],['z-score',z],
+     ['To Halve the Margin',Math.ceil(n0*4-1e-9).toLocaleString('en-US')],['Invite at 30% Response',Math.ceil(fin/0.3).toLocaleString('en-US')]],note);
+}
+</script>
+</body>
+</html>

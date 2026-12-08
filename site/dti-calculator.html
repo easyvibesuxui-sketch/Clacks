@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Debt-to-Income (DTI) Ratio Calculator — Front-End &amp; Back-End</title>
+<meta name="description" content="Free debt-to-income ratio calculator. Instantly see your front-end and back-end DTI, whether you qualify for a mortgage, and how to improve your ratio.">
+<meta name="keywords" content="debt to income ratio calculator, DTI calculator, mortgage DTI, back-end ratio, front-end ratio">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/dti-calculator">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Debt-to-Income Ratio Calculator","url":"https://myclacks.com/dti-calculator","description":"Calculate your front-end and back-end debt-to-income ratio instantly.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a good debt-to-income ratio?","acceptedAnswer":{"@type":"Answer","text":"A back-end DTI at or below 36% is considered good and comfortably qualifies for most mortgages. Up to 43% is often still acceptable, and some programs allow up to 50%, but higher ratios mean less financial cushion."}},{"@type":"Question","name":"What is the difference between front-end and back-end DTI?","acceptedAnswer":{"@type":"Answer","text":"Front-end DTI counts only your housing payment as a share of gross income. Back-end DTI counts all monthly debt payments (housing plus car, student loans, and credit card minimums). Lenders weigh the back-end ratio most heavily."}},{"@type":"Question","name":"How can I lower my DTI ratio?","acceptedAnswer":{"@type":"Answer","text":"Pay down or pay off debts (especially small loans that remove a whole payment), avoid taking on new debt before applying, or increase your gross income. Paying off a car loan often lowers DTI more than any other single move."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance" class="active">Finance</a>
+      <a href="/#health">Health</a>
+      <a href="/#math">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#128202; Debt-to-Income Calculator <em>free &amp; instant</em></h1>
+        <p>See if you qualify for a mortgage</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational estimates only.</strong> myclacks is an independent tool, not a financial advisor, lender, or tax preparer. Verify important decisions with a qualified professional.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-blue">
+      <div class="chdr-icon">&#128202;</div>
+      <div><h2>Debt-to-Income Ratio Calculator</h2><p>Front-end &amp; back-end DTI, instantly.</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Gross Monthly Income</label>
+          <div class="pw"><span class="pfx">$</span><input type="number" id="inc" value="7000" min="0"></div></div>
+        <div class="fg"><label>Monthly Housing (rent / mortgage)</label>
+          <div class="pw"><span class="pfx">$</span><input type="number" id="house" value="1800" min="0"></div></div>
+        <div class="fg"><label>Car / Auto Loan Payments</label>
+          <div class="pw"><span class="pfx">$</span><input type="number" id="car" value="400" min="0"></div></div>
+        <div class="fg"><label>Student Loan Payments</label>
+          <div class="pw"><span class="pfx">$</span><input type="number" id="student" value="250" min="0"></div></div>
+        <div class="fg"><label>Credit Card Minimums</label>
+          <div class="pw"><span class="pfx">$</span><input type="number" id="cc" value="150" min="0"></div></div>
+        <div class="fg"><label>Other Monthly Debt</label>
+          <div class="pw"><span class="pfx">$</span><input type="number" id="other" value="0" min="0"></div></div>
+        <button class="cbtn" id="dbtn" onclick="calcDTI()">Calculate</button>
+      </div>
+      <div class="cresults" id="dti-res">
+        <div class="res-empty"><span class="ei">&#128202;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0">
+  <div class="sec-hd"><span class="sec-title">Related Calculators</span></div>
+  <div class="tools-grid">
+    <a class="tool-card" href="/mortgage-calculator"><div class="t-icon fi">&#127968;</div><div class="t-body"><div class="t-name">Mortgage Calculator</div><div class="t-desc">Monthly payment &amp; interest</div></div><span class="t-arrow">&rarr;</span></a>
+    <a class="tool-card" href="/loan-calculator"><div class="t-icon fi">&#128176;</div><div class="t-body"><div class="t-name">Loan Calculator</div><div class="t-desc">Personal, auto &amp; student</div></div><span class="t-arrow">&rarr;</span></a>
+    <a class="tool-card" href="/credit-card-payoff"><div class="t-icon fi">&#128179;</div><div class="t-body"><div class="t-name">Credit Card Payoff</div><div class="t-desc">Debt-free date</div></div><span class="t-arrow">&rarr;</span></a>
+    <a class="tool-card" href="/salary-calculator"><div class="t-icon fi">&#128188;</div><div class="t-body"><div class="t-name">Salary Calculator</div><div class="t-desc">Hourly to annual</div></div><span class="t-arrow">&rarr;</span></a>
+  </div>
+</div>
+
+<section class="info-sec">
+  <h2>How to Use the Debt-to-Income Calculator</h2>
+  <p>Enter your gross monthly income (before taxes) and each of your recurring monthly debt payments. The calculator returns two numbers lenders care about: your <strong>front-end ratio</strong> (housing cost as a percentage of income) and your <strong>back-end ratio</strong> (all debt payments as a percentage of income). The back-end ratio is the one mortgage lenders weigh most heavily.</p>
+  <h2>What the Numbers Mean</h2>
+  <p>Your debt-to-income ratio is one of the clearest signals of financial breathing room. A lower ratio means more of your income is free for saving, investing, and handling surprises. Lenders use it to judge how safely you can take on a new loan.</p>
+  <ul style="padding-left:24px">
+    <li style="margin-bottom:6px"><strong>36% or below (back-end):</strong> Considered healthy. You'll comfortably qualify for most mortgages and have margin in your budget.</li>
+    <li style="margin-bottom:6px"><strong>37&ndash;43%:</strong> Often still acceptable to lenders, especially with strong credit, but your budget is getting tight.</li>
+    <li style="margin-bottom:6px"><strong>44&ndash;50%:</strong> Some loan programs allow it, but you have little cushion. Focus on reducing debt before borrowing more.</li>
+    <li style="margin-bottom:6px"><strong>Over 50%:</strong> Most lenders will decline, and more importantly, your finances are strained. Prioritize paying down debt.</li>
+  </ul>
+  <h2>How to Improve Your DTI</h2>
+  <p>Because DTI is a ratio, you improve it by lowering debt payments or raising income. The fastest win is usually eliminating a whole payment &mdash; paying off a car loan or a small personal loan removes that payment entirely from the numerator, which often moves your ratio more than chipping away at several balances at once. Avoid taking on new debt (a new car, financed furniture) in the months before applying for a mortgage.</p>
+  
+<h2>The formula behind your DTI</h2>
+<p>Debt-to-income ratio is deliberately simple arithmetic, which is part of why lenders rely on it so heavily &mdash; there is nothing to interpret or argue about:</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>DTI = (Total monthly debt payments &divide; Gross monthly income) &times; 100</strong></p>
+<p>Two details decide whether your number is accurate. First, <strong>income is gross</strong> &mdash; the figure before tax and deductions, not what lands in your account. Second, only <strong>debt obligations</strong> count in the numerator: mortgage or rent, car loans, student loans, personal loans, and the minimum payments on credit cards. Utilities, groceries, insurance, phone bills, and subscriptions are living costs, not debts, and lenders leave them out entirely.</p>
+<p>Worked example: someone earning $7,000 gross per month with a $1,800 housing payment, a $400 car loan, $250 in student loans, and $150 in card minimums has $2,600 in monthly debt. That is $2,600 &divide; $7,000 = 0.371, or a <strong>37.1% back-end DTI</strong> &mdash; acceptable to most lenders, but without much slack.</p>
+<h2>Why lenders weight this number so heavily</h2>
+<p>A credit score describes how reliably you have repaid debt in the past. DTI describes whether you can plausibly afford the next one. The two answer different questions, which is why a borrower with an excellent score can still be declined: if 55% of gross income is already committed to debt, past reliability does not create room for another payment.</p>
+<p>Regulators reinforced this after the 2008 housing crisis. The Ability-to-Repay rule requires lenders to verify that a borrower can realistically afford a mortgage, and DTI is the primary evidence. That is why the 43% threshold appears so often &mdash; it has been a common ceiling for qualified mortgages, though several programs allow higher with compensating factors like large reserves or a strong credit profile.</p>
+<h2>What the number means for you, not just the bank</h2>
+<p>It is worth reading your DTI as a personal metric rather than a lending hurdle. It tells you what share of your earnings is already spoken for before you have bought food or saved anything. At 20% you have genuine flexibility. At 36% you are comfortable but should be cautious about adding obligations. Above 43%, a single unexpected expense &mdash; a car repair, a medical bill, a month of reduced hours &mdash; has to go on credit, which raises the ratio further. That feedback loop is how manageable debt becomes unmanageable debt.</p>
+<h2>The fastest ways to lower it</h2>
+<p>Because it is a ratio, only two levers exist: reduce the numerator or raise the denominator.</p>
+<ul style="padding-left:24px">
+  <li style="margin-bottom:6px"><strong>Eliminate a whole payment.</strong> Paying off a car loan or a small personal loan removes that entire monthly obligation from the calculation. This almost always moves your DTI more than spreading the same money across several balances, because partial paydowns rarely reduce required minimums.</li>
+  <li style="margin-bottom:6px"><strong>Avoid new debt before applying.</strong> Financing a car or furniture in the months before a mortgage application is the single most common self-inflicted wound. A $500 car payment can cut your affordable home price by $60,000&ndash;$80,000.</li>
+  <li style="margin-bottom:6px"><strong>Pay cards below their minimum-triggering balance.</strong> Card minimums are usually a percentage of the balance, so meaningful paydowns do lower the reported minimum.</li>
+  <li style="margin-bottom:6px"><strong>Document all income.</strong> Bonuses, commission, and consistent side income can count if you can evidence a stable history, which lowers the ratio without touching your debt.</li>
+</ul>
+<h2>Front-end versus back-end, and why both appear</h2>
+<p>The front-end ratio isolates housing alone against gross income; the back-end includes every debt. Lenders look at both because they describe different risks. A borrower at 25% front-end but 48% back-end can afford the house itself but is carrying heavy consumer debt alongside it. A borrower at 33% front-end and 35% back-end has an expensive home but almost nothing else &mdash; a different and often safer profile. The traditional guideline pairs them as <strong>28% front-end and 36% back-end</strong>.</p>
+<h2>Frequently Asked Questions</h2>
+  <div class="faq-list">
+    <div class="faq-item"><h3>What is a good debt-to-income ratio?</h3><p>A back-end DTI at or below 36% is considered good and qualifies for most mortgages. Up to 43% is often still acceptable, and some programs allow up to 50%, but higher ratios leave less financial cushion.</p></div>
+    <div class="faq-item"><h3>What's the difference between front-end and back-end DTI?</h3><p>Front-end DTI counts only your housing payment against gross income. Back-end DTI counts all monthly debt (housing plus car, student loans, and credit card minimums). Lenders focus on the back-end ratio.</p></div>
+    <div class="faq-item"><h3>Does DTI use gross or net income?</h3><p>Lenders use gross (pre-tax) income. When budgeting for real life, though, it's wise to check your payments against your take-home pay too, since a ratio that looks fine on gross income can feel much tighter on net.</p></div>
+    <div class="faq-item"><h3>Do rent and utilities count in DTI?</h3><p>Your rent or mortgage payment counts. Utilities, groceries, insurance, and other living expenses are not part of the DTI ratio &mdash; only debt obligations are.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function calcDTI(){
+  var inc=parseFloat(document.getElementById('inc').value)||0;
+  var house=parseFloat(document.getElementById('house').value)||0;
+  var car=parseFloat(document.getElementById('car').value)||0;
+  var student=parseFloat(document.getElementById('student').value)||0;
+  var cc=parseFloat(document.getElementById('cc').value)||0;
+  var other=parseFloat(document.getElementById('other').value)||0;
+  if(inc<=0){return;}
+  var totalDebt=house+car+student+cc+other;
+  var back=totalDebt/inc*100;
+  var front=house/inc*100;
+  var rating, color;
+  if(back<=36){rating='Healthy — you comfortably qualify for most mortgages.';color='#4d5e36';}
+  else if(back<=43){rating='Acceptable — still within many lenders’ limits, but tight.';color='#b08237';}
+  else if(back<=50){rating='High — allowed by some programs, but little cushion.';color='#bd6a3c';}
+  else{rating='Very high — most lenders will decline. Focus on paying down debt.';color='#b5543c';}
+  document.getElementById('dti-res').innerHTML=
+    '<div class="res-title">Your Debt-to-Income Ratio</div>'+
+    '<div class="res-main" style="background:'+color+'">'+
+      '<div class="rl">Back-End DTI (all debt)</div>'+
+      '<div class="rv">'+back.toFixed(1)+'%</div>'+
+      '<div class="rsub">'+money(totalDebt)+' debt of '+money(inc)+' income</div>'+
+    '</div>'+
+    '<div class="res-grid">'+
+      '<div class="rb"><div class="rl">Front-End DTI (housing)</div><div class="rv">'+front.toFixed(1)+'%</div></div>'+
+      '<div class="rb"><div class="rl">Total Monthly Debt</div><div class="rv">'+money(totalDebt)+'</div></div>'+
+    '</div>'+
+    '<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);line-height:1.6"><strong style="color:'+color+'">'+rating+'</strong></div>';
+}
+</script>
+</body>
+</html>

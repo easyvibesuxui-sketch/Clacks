@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GPA Calculator — Weighted Grade Point Average by Credit Hours</title>
+<meta name="description" content="Free GPA calculator. Work out your weighted grade point average from letter grades and credit hours on the 4.0 scale.">
+<meta name="keywords" content="GPA calculator, grade point average, weighted GPA, 4.0 scale">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/gpa-calculator">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GPA Calculator", "url": "https://myclacks.com/gpa-calculator", "description": "Free GPA calculator. Work out your weighted grade point average from letter grades and credit hours on the 4.0 scale.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is GPA calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply each course's grade points by its credit hours, add those products, then divide by total credit hours. It is a weighted average, so larger courses count for more."}}, {"@type": "Question", "name": "What is the difference between weighted and unweighted GPA?", "acceptedAnswer": {"@type": "Answer", "text": "Unweighted GPA caps at 4.0 regardless of course difficulty. Weighted GPA adds a bonus for honours, AP, or IB courses, which can push the total above 4.0."}}, {"@type": "Question", "name": "Is a 3.0 GPA good?", "acceptedAnswer": {"@type": "Answer", "text": "A 3.0 corresponds to a B average and is generally considered solid. Expectations vary widely by institution, programme, and purpose - competitive graduate programmes often look for considerably higher."}}, {"@type": "Question", "name": "Do pass/fail courses affect GPA?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. They typically award credit hours without grade points, so they neither raise nor lower the average. Policies differ by institution, so check yours."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance">Finance</a>
+      <a href="/#health">Health</a>
+      <a href="/#math" class="active">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#127891; GPA Calculator <em>free &amp; instant</em></h1>
+        <p>Weighted by credit hours, on the 4.0 scale</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational use.</strong> Double-check results that matter &mdash; rounding and input assumptions can shift an answer.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-purple">
+      <div class="chdr-icon">&#127891;</div>
+      <div><h2>GPA Calculator</h2><p>Weighted by credit hours, on the 4.0 scale</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Your Courses — one per line as <em>grade, credits</em></label><textarea id="courses" rows="4" placeholder="A, 3&#10;B+, 4&#10;C, 3" style="width:100%;padding:10px 12px;border:1px solid var(--border-hi);border-radius:6px;background:var(--surface);font-family:'EB Garamond',Georgia,serif;font-size:15px;color:var(--text);resize:vertical;line-height:1.5">A, 3
+B+, 4
+B, 3
+C+, 4
+A-, 2</textarea></div>
+        <button class="cbtn" onclick="calcGPA()">Calculate</button>
+      </div>
+      <div class="cresults" id="gpa-res">
+        <div class="res-empty"><span class="ei">&#127891;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0"><div class="sec-hd"><span class="sec-title">Related Calculators</span></div><div class="tools-grid"><a class="tool-card" href="/average-calculator"><div class="t-icon mi">&#128207;</div><div class="t-body"><div class="t-name">Average Calculator</div><div class="t-desc">Mean, median &amp; mode</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/percentage-calculator"><div class="t-icon mi">&#37;</div><div class="t-body"><div class="t-name">Percentage Calculator</div><div class="t-desc">Percent of, change &amp; more</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/standard-deviation-calculator"><div class="t-icon mi">&#128202;</div><div class="t-body"><div class="t-name">Standard Deviation</div><div class="t-desc">Spread of a data set</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/ratio-calculator"><div class="t-icon mi">&#9878;</div><div class="t-body"><div class="t-name">Ratio Calculator</div><div class="t-desc">Simplify &amp; scale ratios</div></div><span class="t-arrow">&rarr;</span></a></div></div>
+
+<section class="info-sec">
+<h2>How GPA is calculated</h2>
+<p>Grade point average is a weighted mean, not a simple one. Each course contributes in proportion to its credit hours, so a four-credit course affects your GPA twice as much as a two-credit one.</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>GPA = &Sigma;(grade points &times; credits) &divide; &Sigma;credits</strong></p>
+<p>Enter one course per line as a letter grade followed by credit hours. The calculator converts each grade to points, weights it, and divides by total credits.</p>
+<h2>The standard 4.0 scale</h2>
+<p>Most institutions use these values, though variations exist:</p>
+<ul style="padding-left:24px"><li style="margin-bottom:6px"><strong>A = 4.0</strong> &middot; A&minus; = 3.7</li><li style="margin-bottom:6px"><strong>B+ = 3.3</strong> &middot; B = 3.0 &middot; B&minus; = 2.7</li><li style="margin-bottom:6px"><strong>C+ = 2.3</strong> &middot; C = 2.0 &middot; C&minus; = 1.7</li><li style="margin-bottom:6px"><strong>D+ = 1.3</strong> &middot; D = 1.0 &middot; D&minus; = 0.7</li><li style="margin-bottom:6px"><strong>F = 0.0</strong></li></ul>
+<p>Some schools award 4.3 for an A+; many cap at 4.0. A few use plus and minus grades only in some departments. Your institution's published scale is authoritative &mdash; this calculator uses the most common convention.</p>
+<h2>A worked example</h2>
+<p>Five courses: A in a 3-credit, B+ in a 4-credit, B in a 3-credit, C+ in a 4-credit, A&minus; in a 2-credit.</p>
+<p>Grade points: (4.0&times;3) + (3.3&times;4) + (3.0&times;3) + (2.3&times;4) + (3.7&times;2) = 12 + 13.2 + 9 + 9.2 + 7.4 = <strong>50.8</strong></p>
+<p>Total credits: 3 + 4 + 3 + 4 + 2 = <strong>16</strong></p>
+<p>GPA = 50.8 &divide; 16 = <strong>3.175</strong>, usually reported as 3.18 or 3.17 depending on rounding convention.</p>
+<p>Notice that the unweighted average of those five grades would be 3.26 &mdash; higher, because the weaker grades happened to fall in the larger courses. This is exactly why the weighting matters.</p>
+<h2>Weighted, unweighted and cumulative</h2>
+<p><strong>Unweighted GPA</strong> caps at 4.0 regardless of course difficulty. An A in introductory algebra and an A in advanced calculus both count as 4.0.</p>
+<p><strong>Weighted GPA</strong>, used by many high schools, adds a bonus for honours, AP, or IB courses &mdash; often 0.5 or 1.0 extra &mdash; which can push the scale above 4.0. A 4.3 weighted GPA is possible and common.</p>
+<p><strong>Cumulative GPA</strong> covers every term taken. <strong>Term GPA</strong> covers one only. Because cumulative GPA averages across an increasing number of credits, its momentum grows: a strong single term moves it substantially in year one and barely at all in year four.</p>
+<p>Universities receiving applications generally recalculate GPA using their own scale, so a weighted figure from one school is not directly comparable to another's.</p>
+<h2>Raising a GPA realistically</h2>
+<p>The arithmetic is unforgiving in a useful way. With 60 credits completed at a 2.8 GPA, reaching 3.0 requires enough high grades to shift 168 total grade points to at least 180 across a larger denominator &mdash; achievable, but it takes sustained results rather than one strong term.</p>
+<p>Three practical points. Credit-heavy courses move your GPA most, in both directions. Retaking a failed course sometimes replaces the original grade and sometimes averages with it &mdash; policies differ and the distinction matters enormously. And courses graded pass/fail usually contribute credits without grade points, which neither helps nor harms the average.</p>
+<p>Above all, the earlier in a programme a poor grade occurs, the more time there is to dilute it. The same grade in a final term is much harder to offset.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-list"><div class="faq-item"><h3>How is GPA calculated?</h3><p>Multiply each course's grade points by its credit hours, add those products, then divide by total credit hours. It is a weighted average, so larger courses count for more.</p></div><div class="faq-item"><h3>What is the difference between weighted and unweighted GPA?</h3><p>Unweighted GPA caps at 4.0 regardless of course difficulty. Weighted GPA adds a bonus for honours, AP, or IB courses, which can push the total above 4.0.</p></div><div class="faq-item"><h3>Is a 3.0 GPA good?</h3><p>A 3.0 corresponds to a B average and is generally considered solid. Expectations vary widely by institution, programme, and purpose - competitive graduate programmes often look for considerably higher.</p></div><div class="faq-item"><h3>Do pass/fail courses affect GPA?</h3><p>Usually not. They typically award credit hours without grade points, so they neither raise nor lower the average. Policies differ by institution, so check yours.</p></div></div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+
+function $v(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function $s(id){var e=document.getElementById(id);return e?e.value:'';}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function show(id,title,main,sub,color,grid,note){
+  var g='';
+  if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
+    return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
+  var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
+    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'line-height:1.6">'+note+'</div>'):'';
+  document.getElementById(id).innerHTML=
+    '<div class="res-title">'+title+'</div>'+
+    '<div class="res-main" style="background:'+(color||'#1f3b34')+'">'+
+      '<div class="rl">'+main[0]+'</div><div class="rv">'+main[1]+'</div>'+
+      (sub?'<div class="rsub">'+sub+'</div>':'')+
+    '</div>'+g+n;
+}
+
+var GP={'A+':4.0,'A':4.0,'A-':3.7,'B+':3.3,'B':3.0,'B-':2.7,'C+':2.3,'C':2.0,'C-':1.7,
+        'D+':1.3,'D':1.0,'D-':0.7,'F':0.0};
+function calcGPA(){
+  var lines=document.getElementById('courses').value.split(/\n/);
+  var pts=0,cr=0,n=0,bad=0;
+  lines.forEach(function(L){
+    L=L.trim(); if(!L)return;
+    var p=L.split(/[,;\t]+/);
+    if(p.length<2){bad++;return;}
+    var g=p[0].trim().toUpperCase().replace('−','-');
+    var c=parseFloat(p[1]);
+    if(!(g in GP)||isNaN(c)||c<=0){bad++;return;}
+    pts+=GP[g]*c; cr+=c; n++;
+  });
+  if(cr===0){ show('gpa-res','No Valid Courses',['GPA','—'],'','#b5543c',[],
+    'Enter one course per line as a letter grade and credit hours, for example: A, 3');return;}
+  var gpa=pts/cr;
+  var simple=0,cnt=0;
+  lines.forEach(function(L){var p=L.trim().split(/[,;\t]+/);var g=p[0]?p[0].trim().toUpperCase():'';
+    if(g in GP){simple+=GP[g];cnt++;}});
+  var unw=cnt?simple/cnt:0;
+  var color = gpa>=3.5?'#4d5e36':(gpa>=3.0?'#6b7d4f':(gpa>=2.0?'#b08237':'#bd6a3c'));
+  var note='<strong>'+gpa.toFixed(3)+'</strong> across '+n+' courses and '+cr+' credit hours. '+
+    'The unweighted average of the same grades is '+unw.toFixed(2)+
+    (Math.abs(gpa-unw)>0.05?' &mdash; the difference comes from your larger courses carrying more weight.':'.');
+  if(bad>0){note+=' '+bad+' line(s) could not be read &mdash; use the format "A, 3".';}
+  show('gpa-res','Your GPA',['Weighted GPA',gpa.toFixed(3)],
+    n+' courses · '+cr+' credit hours',color,
+    [['Total Grade Points',(Math.round(pts*100)/100)],['Total Credits',cr],
+     ['Unweighted Average',unw.toFixed(2)],['Courses Counted',n]],note);
+}
+</script>
+</body>
+</html>

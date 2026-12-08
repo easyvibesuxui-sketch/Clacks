@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Average Calculator — Mean, Median, Mode and Range | myclacks</title>
+<meta name="description" content="Free average calculator. Enter a list of numbers to get the mean, median, mode, range, sum and count instantly.">
+<meta name="keywords" content="average calculator, mean median mode, calculate average, range calculator">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/average-calculator">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Average Calculator", "url": "https://myclacks.com/average-calculator", "description": "Free average calculator. Enter a list of numbers to get the mean, median, mode, range, sum and count instantly.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between mean and median?", "acceptedAnswer": {"@type": "Answer", "text": "The mean adds all values and divides by the count. The median is the middle value when sorted. The mean is pulled by extreme values; the median is not, which is why income and house prices are usually reported as medians."}}, {"@type": "Question", "name": "Which average should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Use the mean for symmetric data where every value should count. Use the median when outliers or skew are present. Use the mode for categorical data where averaging makes no sense."}}, {"@type": "Question", "name": "Can a data set have more than one mode?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A set with two values tied for most frequent is bimodal, and more than two is multimodal. If every value appears once, the set has no mode."}}, {"@type": "Question", "name": "What does the range tell me?", "acceptedAnswer": {"@type": "Answer", "text": "It is the difference between the largest and smallest values, giving a rough sense of spread. It only reflects the two extremes, so standard deviation is more informative about how the data is distributed."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance">Finance</a>
+      <a href="/#health">Health</a>
+      <a href="/#math" class="active">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#128207; Average Calculator <em>free &amp; instant</em></h1>
+        <p>Mean, median, mode and range together</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational use.</strong> Double-check results that matter &mdash; rounding and input assumptions can shift an answer.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-purple">
+      <div class="chdr-icon">&#128207;</div>
+      <div><h2>Average Calculator</h2><p>Mean, median, mode and range together</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Your Numbers (separated by commas or spaces)</label><textarea id="nums" rows="4" placeholder="e.g. 12, 15, 9, 22, 15, 18" style="width:100%;padding:10px 12px;border:1px solid var(--border-hi);border-radius:6px;background:var(--surface);font-family:'EB Garamond',Georgia,serif;font-size:15px;color:var(--text);resize:vertical;line-height:1.5">12, 15, 9, 22, 15, 18, 11, 27</textarea></div>
+        <button class="cbtn" onclick="calcAvg()">Calculate</button>
+      </div>
+      <div class="cresults" id="avg-res">
+        <div class="res-empty"><span class="ei">&#128207;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0"><div class="sec-hd"><span class="sec-title">Related Calculators</span></div><div class="tools-grid"><a class="tool-card" href="/standard-deviation-calculator"><div class="t-icon mi">&#128202;</div><div class="t-body"><div class="t-name">Standard Deviation</div><div class="t-desc">Spread of a data set</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/percentage-calculator"><div class="t-icon mi">&#37;</div><div class="t-body"><div class="t-name">Percentage Calculator</div><div class="t-desc">Percent of, change &amp; more</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/gpa-calculator"><div class="t-icon mi">&#127891;</div><div class="t-body"><div class="t-name">GPA Calculator</div><div class="t-desc">Weighted grade average</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/ratio-calculator"><div class="t-icon mi">&#9878;</div><div class="t-body"><div class="t-name">Ratio Calculator</div><div class="t-desc">Simplify &amp; scale ratios</div></div><span class="t-arrow">&rarr;</span></a></div></div>
+
+<section class="info-sec">
+<h2>Three different averages</h2>
+<p>&ldquo;Average&rdquo; usually means the arithmetic mean, but there are three common measures of central tendency and they answer different questions.</p>
+<p><strong>Mean</strong> &mdash; add every value and divide by how many there are. It uses all the data, which makes it informative and also sensitive to extremes.</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>Mean = &Sigma;x &divide; n</strong></p>
+<p><strong>Median</strong> &mdash; sort the values and take the middle one. With an even count, average the two middle values. It ignores how extreme the outliers are, only where they sit relative to the centre.</p>
+<p><strong>Mode</strong> &mdash; the value appearing most often. A data set can have one mode, several, or none.</p>
+<h2>When the mean misleads</h2>
+<p>Consider the salaries in a small firm: $38k, $41k, $43k, $45k, and $480k. The mean is <strong>$129,400</strong>. Not one person earns close to that. The median is <strong>$43,000</strong>, which describes a typical employee accurately.</p>
+<p>This is why income, house prices, and wealth are almost always reported as medians. Distributions with a long tail on one side pull the mean toward the tail, away from where most of the data actually sits.</p>
+<p>The mean remains the right choice when values are roughly symmetric and every observation should count &mdash; test scores in a class, daily temperatures, measurement repeats. The practical habit is to calculate both: when they are close, the distribution is fairly even; when they diverge sharply, outliers or skew are present and the median is the safer summary.</p>
+<h2>The range and what it adds</h2>
+<p>Range is simply the largest value minus the smallest. It is the crudest measure of spread and still useful as a first look.</p>
+<p>Two data sets can share a mean of 50 while one runs from 48 to 52 and the other from 0 to 100. The averages are identical; the datasets are not remotely comparable. Range flags that immediately, though it only reflects the two extreme values and says nothing about the distribution in between &mdash; which is what standard deviation measures.</p>
+<h2>Choosing the right one</h2>
+<ul style="padding-left:24px"><li style="margin-bottom:6px"><strong>Use the mean</strong> for symmetric data without extreme outliers, and whenever you need a value that accounts for every observation &mdash; grade averages, average rainfall, mean response time.</li><li style="margin-bottom:6px"><strong>Use the median</strong> for skewed data or where outliers are present but not representative &mdash; income, property prices, waiting times.</li><li style="margin-bottom:6px"><strong>Use the mode</strong> for categorical data where a mean is meaningless &mdash; the most common shoe size stocked, the most frequent survey response.</li></ul>
+<p>None is more correct in general. Each is a different summary, and quoting one without saying which was used is how statistics get misread.</p>
+<h2>A note on weighted averages</h2>
+<p>A plain mean treats every value equally. Often they should not be. If a course grade is 30% coursework and 70% exam, averaging the two marks directly gives the wrong answer.</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>Weighted mean = &Sigma;(value &times; weight) &divide; &Sigma;weight</strong></p>
+<p>With 80 on coursework and 60 on the exam: (80 &times; 0.3) + (60 &times; 0.7) = 24 + 42 = <strong>66</strong>, not the 70 a simple average would give. The same logic applies to GPA calculations, portfolio returns, and any figure where components differ in importance.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-list"><div class="faq-item"><h3>What is the difference between mean and median?</h3><p>The mean adds all values and divides by the count. The median is the middle value when sorted. The mean is pulled by extreme values; the median is not, which is why income and house prices are usually reported as medians.</p></div><div class="faq-item"><h3>Which average should I use?</h3><p>Use the mean for symmetric data where every value should count. Use the median when outliers or skew are present. Use the mode for categorical data where averaging makes no sense.</p></div><div class="faq-item"><h3>Can a data set have more than one mode?</h3><p>Yes. A set with two values tied for most frequent is bimodal, and more than two is multimodal. If every value appears once, the set has no mode.</p></div><div class="faq-item"><h3>What does the range tell me?</h3><p>It is the difference between the largest and smallest values, giving a rough sense of spread. It only reflects the two extremes, so standard deviation is more informative about how the data is distributed.</p></div></div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+
+function $v(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function $s(id){var e=document.getElementById(id);return e?e.value:'';}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function show(id,title,main,sub,color,grid,note){
+  var g='';
+  if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
+    return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
+  var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
+    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'line-height:1.6">'+note+'</div>'):'';
+  document.getElementById(id).innerHTML=
+    '<div class="res-title">'+title+'</div>'+
+    '<div class="res-main" style="background:'+(color||'#1f3b34')+'">'+
+      '<div class="rl">'+main[0]+'</div><div class="rv">'+main[1]+'</div>'+
+      (sub?'<div class="rsub">'+sub+'</div>':'')+
+    '</div>'+g+n;
+}
+
+function calcAvg(){
+  var raw=document.getElementById('nums').value;
+  var arr=raw.split(/[\s,;]+/).map(parseFloat).filter(function(x){return !isNaN(x);});
+  if(arr.length===0){return;}
+  var n=arr.length, sum=arr.reduce(function(a,b){return a+b;},0);
+  var mean=sum/n;
+  var s=arr.slice().sort(function(a,b){return a-b;});
+  var median = n%2 ? s[(n-1)/2] : (s[n/2-1]+s[n/2])/2;
+  var counts={},best=0,modes=[];
+  arr.forEach(function(x){counts[x]=(counts[x]||0)+1; if(counts[x]>best)best=counts[x];});
+  for(var k in counts){ if(counts[k]===best) modes.push(k); }
+  var modeTxt = best<2 ? 'none' : (modes.length>3 ? modes.length+' values' : modes.join(', '));
+  var range=s[n-1]-s[0];
+  var R=function(x){return (Math.round(x*10000)/10000).toLocaleString('en-US');};
+  var note='Mean <strong>'+R(mean)+'</strong>, median <strong>'+R(median)+'</strong>. ';
+  if(Math.abs(mean-median)>Math.abs(mean)*0.15 && mean!==0){
+    note+='These differ noticeably, which suggests outliers or a skewed distribution &mdash; the median is likely the better summary here.';
+  } else { note+='They are close, so the distribution is fairly even and either is a reasonable summary.'; }
+  show('avg-res','Your Statistics',['Mean (Average)',R(mean)],
+    n+' values · sum '+R(sum),'#6b7d4f',
+    [['Median',R(median)],['Mode',modeTxt],['Range',R(range)],
+     ['Count',n],['Sum',R(sum)],['Min / Max',R(s[0])+' / '+R(s[n-1])]],note);
+}
+</script>
+</body>
+</html>

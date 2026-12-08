@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Down Payment Calculator — How Much You Need for a House</title>
+<meta name="description" content="Free down payment calculator. See the cash needed at closing, whether you avoid PMI, and how the deposit changes your monthly mortgage payment.">
+<meta name="keywords" content="down payment calculator, house deposit, PMI calculator, how much down payment">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/down-payment-calculator">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Down Payment Calculator", "url": "https://myclacks.com/down-payment-calculator", "description": "Free down payment calculator. See the cash needed at closing, whether you avoid PMI, and how the deposit changes your monthly mortgage payment.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I really need 20% down to buy a house?", "acceptedAnswer": {"@type": "Answer", "text": "No. Conventional loans start at 3% for many buyers, FHA at 3.5%, and VA and USDA loans can require nothing down. Twenty percent is the level at which most conventional lenders drop private mortgage insurance, not a requirement to purchase."}}, {"@type": "Question", "name": "How much are closing costs?", "acceptedAnswer": {"@type": "Answer", "text": "Typically 2-5% of the purchase price, covering lender fees, appraisal, title insurance, and prepaid escrow items. They are due at closing alongside the deposit, so budget for both together."}}, {"@type": "Question", "name": "Can I get rid of PMI later?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Once you reach 20% equity through payments or appreciation you can request cancellation, and lenders must automatically terminate it at 22% equity on most conventional loans. FHA loans have different rules and often keep the premium for the life of the loan."}}, {"@type": "Question", "name": "Should I put down more or keep cash in savings?", "acceptedAnswer": {"@type": "Answer", "text": "Keep your emergency fund intact. A slightly smaller deposit with reserves in the bank is a safer position than a larger deposit that leaves you unable to handle the first repair after moving in."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance" class="active">Finance</a>
+      <a href="/#health">Health</a>
+      <a href="/#math">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#127974; Down Payment Calculator <em>free &amp; instant</em></h1>
+        <p>The real cash you need at closing</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational estimates only.</strong> myclacks is an independent tool, not a financial advisor, lender, or tax preparer. Verify important decisions with a qualified professional.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-blue">
+      <div class="chdr-icon">&#127974;</div>
+      <div><h2>Down Payment Calculator</h2><p>The real cash you need at closing</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Home Price</label><div class="pw"><span class="pfx">$</span><input type="number" id="price" value="400000" step="any"></div></div>
+        <div class="fg"><label>Down Payment</label><div class="pw pw-s"><input type="number" id="pct" value="10" step="any"><span class="sfx">%</span></div></div>
+        <div class="fg"><label>Interest Rate</label><div class="pw pw-s"><input type="number" id="rate" value="6.5" step="any"><span class="sfx">%</span></div></div>
+        <div class="fg"><label>Loan Term</label><div class="pw pw-s"><input type="number" id="term" value="30" step="any"><span class="sfx">years</span></div></div>
+        <div class="fg"><label>Closing Costs</label><div class="pw pw-s"><input type="number" id="closepct" value="3" step="any"><span class="sfx">%</span></div></div>
+        <button class="cbtn" onclick="calcDown()">Calculate</button>
+      </div>
+      <div class="cresults" id="dp-res">
+        <div class="res-empty"><span class="ei">&#127974;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0"><div class="sec-hd"><span class="sec-title">Related Calculators</span></div><div class="tools-grid"><a class="tool-card" href="/mortgage-calculator"><div class="t-icon fi">&#127968;</div><div class="t-body"><div class="t-name">Mortgage Calculator</div><div class="t-desc">Monthly payment &amp; interest</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/amortization-calculator"><div class="t-icon fi">&#128203;</div><div class="t-body"><div class="t-name">Amortization Schedule</div><div class="t-desc">Payment breakdown</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/dti-calculator"><div class="t-icon fi">&#128202;</div><div class="t-body"><div class="t-name">DTI Calculator</div><div class="t-desc">Debt-to-income ratio</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/compound-interest-calculator"><div class="t-icon fi">&#128200;</div><div class="t-body"><div class="t-name">Compound Interest</div><div class="t-desc">Growth over time</div></div><span class="t-arrow">&rarr;</span></a></div></div>
+
+<section class="info-sec">
+<h2>How much you actually need at closing</h2>
+<p>The deposit is only part of the cash required. Closing costs typically add another 2&ndash;5% of the purchase price, and they are due at the same time. Enter the home price and your intended deposit percentage to see both figures together, along with the resulting monthly payment and whether you avoid mortgage insurance.</p>
+<p>On a $400,000 home with 10% down, the deposit is $40,000 and closing costs at 3% add roughly $12,000 &mdash; so you need about <strong>$52,000 in cash</strong>, not $40,000. Buyers who budget only for the deposit are the ones who find themselves short weeks before completion.</p>
+<h2>The 20% threshold and what it buys</h2>
+<p>Twenty percent is not a legal requirement. It is the point at which most conventional lenders stop requiring private mortgage insurance, and that is worth real money.</p>
+<p>PMI typically costs 0.3&ndash;1.5% of the loan amount annually. On a $360,000 loan at 0.7%, that is about <strong>$210 a month</strong> that buys you nothing &mdash; it protects the lender, not you. Reaching 20% removes it entirely.</p>
+<p>Beyond insurance, a larger deposit lowers the loan amount and therefore both the payment and total interest, and it often earns a slightly better rate because the lender's risk is lower. It also means you start with equity rather than sitting at the edge of negative equity if prices dip.</p>
+<h2>Why smaller deposits still make sense</h2>
+<p>Waiting years to reach 20% is not automatically the better choice, and treating it as a rule can cost more than it saves.</p>
+<p>While you save, you are paying rent and prices may rise. If a home appreciates 4% in a year, a $400,000 house costs $16,000 more &mdash; potentially outpacing what you added to the deposit. PMI can also be removed later: once you reach 20% equity through payments or appreciation, you can request cancellation, and lenders must automatically terminate it at 22% on most conventional loans.</p>
+<p>Low-deposit routes exist for this reason. Conventional loans start at 3% for many buyers, FHA at 3.5%, and VA and USDA loans require nothing down for those who qualify. They cost more monthly, but they get you in.</p>
+<h2>The formula behind the payment</h2>
+<p>Once the deposit is set, the loan amount is simply price minus deposit, and the payment follows the standard amortisation formula:</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>Payment = P &times; [ r(1+r)<sup>n</sup> ] &divide; [ (1+r)<sup>n</sup> &minus; 1 ]</strong></p>
+<p>The sensitivity is useful to see. On a $400,000 home at 6.5% over 30 years, moving from 10% down to 20% down cuts the payment by roughly $250 a month before PMI, and removing PMI saves another $200 or so &mdash; a difference of about <strong>$450 monthly</strong> for $40,000 more upfront.</p>
+<h2>Do not empty your savings</h2>
+<p>The most common mistake is putting every available dollar into the deposit and moving in with no reserves. Homes generate expenses immediately: a failed water heater, a roof repair, appliances, and the furnishing costs nobody budgets for.</p>
+<p>A sensible sequence is to keep your emergency fund intact, budget separately for moving and immediate repairs, and only then decide the deposit from what remains. A 15% deposit with three months of expenses in the bank is a stronger position than 20% with nothing behind it.</p>
+<h2>Where the money can come from</h2>
+<p>Beyond savings, gift funds from family are permitted by most loan programmes with a signed letter confirming the money is not a loan. Some retirement accounts allow first-time buyer withdrawals or loans, though the long-term cost of removing money from a tax-advantaged account deserves careful thought. Many states and cities run down payment assistance programmes with grants or forgivable second loans for buyers under certain income limits &mdash; these are frequently underused simply because people do not know they exist.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-list"><div class="faq-item"><h3>Do I really need 20% down to buy a house?</h3><p>No. Conventional loans start at 3% for many buyers, FHA at 3.5%, and VA and USDA loans can require nothing down. Twenty percent is the level at which most conventional lenders drop private mortgage insurance, not a requirement to purchase.</p></div><div class="faq-item"><h3>How much are closing costs?</h3><p>Typically 2-5% of the purchase price, covering lender fees, appraisal, title insurance, and prepaid escrow items. They are due at closing alongside the deposit, so budget for both together.</p></div><div class="faq-item"><h3>Can I get rid of PMI later?</h3><p>Yes. Once you reach 20% equity through payments or appreciation you can request cancellation, and lenders must automatically terminate it at 22% equity on most conventional loans. FHA loans have different rules and often keep the premium for the life of the loan.</p></div><div class="faq-item"><h3>Should I put down more or keep cash in savings?</h3><p>Keep your emergency fund intact. A slightly smaller deposit with reserves in the bank is a safer position than a larger deposit that leaves you unable to handle the first repair after moving in.</p></div></div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+
+function $v(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function $s(id){var e=document.getElementById(id);return e?e.value:'';}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function show(id,title,main,sub,color,grid,note){
+  var g='';
+  if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
+    return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
+  var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
+    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'line-height:1.6">'+note+'</div>'):'';
+  document.getElementById(id).innerHTML=
+    '<div class="res-title">'+title+'</div>'+
+    '<div class="res-main" style="background:'+(color||'#1f3b34')+'">'+
+      '<div class="rl">'+main[0]+'</div><div class="rv">'+main[1]+'</div>'+
+      (sub?'<div class="rsub">'+sub+'</div>':'')+
+    '</div>'+g+n;
+}
+
+function calcDown(){
+  var price=$v('price'),pct=$v('pct'),rate=$v('rate'),term=$v('term'),cpct=$v('closepct');
+  if(price<=0||term<=0){return;}
+  var down=price*pct/100, loan=price-down, close=price*cpct/100, cash=down+close;
+  var r=rate/100/12,n=term*12;
+  var pay = r===0? loan/n : loan*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
+  var pmi = pct<20 ? loan*0.007/12 : 0;
+  var color = pct>=20?'#4d5e36':(pct>=10?'#b08237':'#bd6a3c');
+  var note='You need <strong>'+money(cash)+'</strong> in cash at closing &mdash; the '+money(down)+
+    ' deposit plus about '+money(close)+' in closing costs.';
+  if(pmi>0){note+=' At '+pct+'% down you will also pay roughly <strong>'+money2(pmi)+
+    '/month in PMI</strong>, which protects the lender rather than you. Reaching 20% ('+money(price*0.2)+
+    ') removes it.';}
+  else{note+=' At 20% or more you avoid private mortgage insurance entirely.';}
+  show('dp-res','Down Payment Summary',['Cash Needed at Closing',money(cash)],
+    money(down)+' deposit + '+money(close)+' closing costs',color,
+    [['Loan Amount',money(loan)],['Monthly P&amp;I',money2(pay)],
+     ['Est. Monthly PMI',pmi>0?money2(pmi):'None'],['Total Monthly',money2(pay+pmi)]],note);
+}
+</script>
+</body>
+</html>

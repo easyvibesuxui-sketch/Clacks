@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Amortization Calculator — Full Loan Payment Schedule</title>
+<meta name="description" content="Free amortization calculator. See how each payment splits between principal and interest, your remaining balance, and the effect of extra payments.">
+<meta name="keywords" content="amortization calculator, amortization schedule, loan schedule, principal vs interest">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/amortization-calculator">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Amortization Calculator", "url": "https://myclacks.com/amortization-calculator", "description": "Free amortization calculator. See how each payment splits between principal and interest, your remaining balance, and the effect of extra payments.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is so much of my early mortgage payment interest?", "acceptedAnswer": {"@type": "Answer", "text": "Interest is charged on the outstanding balance. Early on the balance is at its largest, so the interest portion is at its largest and little is left for principal. As the balance falls, the interest charge falls and more of each identical payment goes to the loan."}}, {"@type": "Question", "name": "Do extra payments really save that much?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, particularly early in the loan. Extra amounts go entirely to principal, removing all the future interest that principal would have generated. On a 30-year mortgage, an extra $200 a month can save tens of thousands and cut several years off the term."}}, {"@type": "Question", "name": "Does refinancing restart amortisation?", "acceptedAnswer": {"@type": "Answer", "text": "Refinancing into a new 30-year term does restart the schedule, returning you to the interest-heavy early payments. A lower rate can still be worthwhile, but compare total remaining interest rather than monthly payments, or refinance into a shorter term."}}, {"@type": "Question", "name": "What is the difference between amortisation and simple interest?", "acceptedAnswer": {"@type": "Answer", "text": "Amortisation describes how a fixed payment is split between interest and principal over a schedule. Simple interest describes how the interest itself is calculated. An amortising loan can use simple interest accrual."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance" class="active">Finance</a>
+      <a href="/#health">Health</a>
+      <a href="/#math">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#128203; Amortization Calculator <em>free &amp; instant</em></h1>
+        <p>Where every payment actually goes</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational estimates only.</strong> myclacks is an independent tool, not a financial advisor, lender, or tax preparer. Verify important decisions with a qualified professional.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-blue">
+      <div class="chdr-icon">&#128203;</div>
+      <div><h2>Amortization Calculator</h2><p>Where every payment actually goes</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Loan Amount</label><div class="pw"><span class="pfx">$</span><input type="number" id="amt" value="300000" step="any"></div></div>
+        <div class="fg"><label>Interest Rate</label><div class="pw pw-s"><input type="number" id="rate" value="6.5" step="any"><span class="sfx">%</span></div></div>
+        <div class="fg"><label>Loan Term</label><div class="pw pw-s"><input type="number" id="years" value="30" step="any"><span class="sfx">years</span></div></div>
+        <div class="fg"><label>Extra Monthly Payment</label><div class="pw"><span class="pfx">$</span><input type="number" id="extra" value="0" step="any"></div></div>
+        <button class="cbtn" onclick="calcAmort()">Calculate</button>
+      </div>
+      <div class="cresults" id="am-res">
+        <div class="res-empty"><span class="ei">&#128203;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0"><div class="sec-hd"><span class="sec-title">Related Calculators</span></div><div class="tools-grid"><a class="tool-card" href="/mortgage-calculator"><div class="t-icon fi">&#127968;</div><div class="t-body"><div class="t-name">Mortgage Calculator</div><div class="t-desc">Monthly payment &amp; interest</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/loan-calculator"><div class="t-icon fi">&#128176;</div><div class="t-body"><div class="t-name">Loan Calculator</div><div class="t-desc">Personal, auto &amp; student</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/car-loan-calculator"><div class="t-icon fi">&#128663;</div><div class="t-body"><div class="t-name">Car Loan Calculator</div><div class="t-desc">Auto payment &amp; interest</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/dti-calculator"><div class="t-icon fi">&#128202;</div><div class="t-body"><div class="t-name">DTI Calculator</div><div class="t-desc">Debt-to-income ratio</div></div><span class="t-arrow">&rarr;</span></a></div></div>
+
+<section class="info-sec">
+<h2>What amortisation actually means</h2>
+<p>An amortising loan is one where each fixed payment covers the interest accrued that month, with whatever remains going to principal. Because the interest is charged on a balance that shrinks over time, the split between interest and principal changes with every single payment &mdash; even though the payment amount never moves.</p>
+<p>Enter your loan amount, rate, and term to see the payment, the year-by-year split, and how much of the loan is still outstanding at any point. Add an extra monthly amount to see how sharply that changes the picture.</p>
+<h2>Why early payments are almost all interest</h2>
+<p>This is the part that surprises most borrowers. Take a $300,000 mortgage at 6.5% over 30 years. The payment is about $1,896. In month one, interest is 300,000 &times; (0.065 &divide; 12) = <strong>$1,625</strong>. Only <strong>$271</strong> reduces the loan.</p>
+<p>The reason is not a trick by the lender &mdash; it follows directly from charging interest on the outstanding balance. When the balance is large, the interest charge is large, so little is left over. As principal falls, the interest charge falls with it and more of each identical payment attacks the balance.</p>
+<p>The crossover point, where a payment finally puts more toward principal than interest, arrives surprisingly late. On this loan it is around <strong>year 18 of 30</strong>. After ten years of payments totalling roughly $228,000, the balance has fallen by only about $46,000.</p>
+<h2>The formula</h2>
+<p>The fixed payment comes from the standard amortisation formula:</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>Payment = P &times; [ r(1+r)<sup>n</sup> ] &divide; [ (1+r)<sup>n</sup> &minus; 1 ]</strong></p>
+<p>The schedule is then built one month at a time. For each month: interest = balance &times; r; principal = payment &minus; interest; new balance = balance &minus; principal. Repeat until the balance reaches zero. Everything about amortisation follows from those three lines.</p>
+<h2>Why extra payments work so well</h2>
+<p>An extra payment goes entirely to principal, because the scheduled interest has already been covered by the regular payment. That means it does not just reduce the balance &mdash; it eliminates every future interest charge that dollar would have generated for the remaining life of the loan.</p>
+<p>On the $300,000 example, adding <strong>$200 a month</strong> clears the mortgage roughly <strong>five years early</strong> and saves approximately <strong>$85,000 in interest</strong>. Adding $500 a month cuts around ten years and saves well over $140,000. The leverage comes from acting early, when the remaining interest stream is longest.</p>
+<p>A word of caution: instruct your lender to apply extra amounts <strong>to principal</strong>. Left unspecified, many will hold the money toward next month's payment, which does almost nothing.</p>
+<h2>Reading a schedule for decisions</h2>
+<p>The schedule answers questions a monthly payment alone cannot. How much will I still owe if I sell in five years? Which is worth more, a slightly lower rate or a shorter term? What does refinancing at year seven actually reset?</p>
+<p>That last one deserves attention. Refinancing into a fresh 30-year term after seven years of payments restarts the amortisation clock &mdash; you return to the front of the curve where payments are mostly interest. A lower rate can still be worth it, but comparing monthly payments alone hides the reset. Compare total remaining interest instead, or refinance into a shorter term.</p>
+<h2>Where amortisation applies</h2>
+<p>Mortgages, car loans, student loans, and most personal loans amortise this way. Credit cards do not &mdash; they use revolving credit with a minimum payment recalculated from the balance, which is why they can persist almost indefinitely. Interest-only loans do not amortise during the interest-only period either, leaving the full principal due later.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-list"><div class="faq-item"><h3>Why is so much of my early mortgage payment interest?</h3><p>Interest is charged on the outstanding balance. Early on the balance is at its largest, so the interest portion is at its largest and little is left for principal. As the balance falls, the interest charge falls and more of each identical payment goes to the loan.</p></div><div class="faq-item"><h3>Do extra payments really save that much?</h3><p>Yes, particularly early in the loan. Extra amounts go entirely to principal, removing all the future interest that principal would have generated. On a 30-year mortgage, an extra $200 a month can save tens of thousands and cut several years off the term.</p></div><div class="faq-item"><h3>Does refinancing restart amortisation?</h3><p>Refinancing into a new 30-year term does restart the schedule, returning you to the interest-heavy early payments. A lower rate can still be worthwhile, but compare total remaining interest rather than monthly payments, or refinance into a shorter term.</p></div><div class="faq-item"><h3>What is the difference between amortisation and simple interest?</h3><p>Amortisation describes how a fixed payment is split between interest and principal over a schedule. Simple interest describes how the interest itself is calculated. An amortising loan can use simple interest accrual.</p></div></div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+
+function $v(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function $s(id){var e=document.getElementById(id);return e?e.value:'';}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function show(id,title,main,sub,color,grid,note){
+  var g='';
+  if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
+    return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
+  var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
+    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'line-height:1.6">'+note+'</div>'):'';
+  document.getElementById(id).innerHTML=
+    '<div class="res-title">'+title+'</div>'+
+    '<div class="res-main" style="background:'+(color||'#1f3b34')+'">'+
+      '<div class="rl">'+main[0]+'</div><div class="rv">'+main[1]+'</div>'+
+      (sub?'<div class="rsub">'+sub+'</div>':'')+
+    '</div>'+g+n;
+}
+
+function calcAmort(){
+  var P=$v('amt'),rate=$v('rate'),years=$v('years'),extra=$v('extra');
+  if(P<=0||years<=0){return;}
+  var n=years*12, r=rate/100/12;
+  var pay = r===0 ? P/n : P*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
+  var m1i=P*r, m1p=pay-m1i;
+  var b=P, months=0, totalInt=0, cross=0;
+  while(b>0&&months<n*2+12){
+    var i=b*r, pr=pay+extra-i;
+    if(pr<=0)break;
+    if(pr>b)pr=b;
+    b-=pr; totalInt+=i; months++;
+    if(!cross&&pr>i)cross=months;
+  }
+  var baseTotal = pay*n - P;
+  var saved = baseTotal-totalInt, faster=n-months;
+  var note='Your first payment is <strong>'+money2(m1i)+' interest</strong> and only <strong>'+money2(m1p)+
+    ' principal</strong>. Principal overtakes interest at around <strong>month '+cross+'</strong>.';
+  if(extra>0){note+=' Paying <strong>'+money(extra)+'</strong> extra clears the loan <strong>'+
+    Math.floor(faster/12)+'y '+(faster%12)+'m early</strong>, saving <strong>'+money(saved)+'</strong>.';}
+  else{note+=' Try entering an extra $100&ndash;$500 above to see how sharply that shifts.';}
+  show('am-res','Amortization Summary',['Monthly Payment',money2(pay)],
+    money(P)+' at '+rate+'% over '+years+' years','#1f3b34',
+    [['Total Interest',money(totalInt)],['Payoff Time',Math.floor(months/12)+'y '+(months%12)+'m'],
+     ['First Payment Interest',money2(m1i)],['First Payment Principal',money2(m1p)]],note);
+}
+</script>
+</body>
+</html>

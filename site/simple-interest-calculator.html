@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Simple Interest Calculator — I = PRT Formula with Examples</title>
+<meta name="description" content="Free simple interest calculator using I = P x R x T. See interest earned, final balance, and how simple interest differs from compound interest.">
+<meta name="keywords" content="simple interest calculator, I=PRT, simple interest formula, interest calculator">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/simple-interest-calculator">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Simple Interest Calculator", "url": "https://myclacks.com/simple-interest-calculator", "description": "Free simple interest calculator using I = P x R x T. See interest earned, final balance, and how simple interest differs from compound interest.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the simple interest formula?", "acceptedAnswer": {"@type": "Answer", "text": "I = P x R x T, where I is interest, P is principal, R is the annual rate as a decimal, and T is time in years. The final balance is P + I."}}, {"@type": "Question", "name": "Is simple or compound interest better?", "acceptedAnswer": {"@type": "Answer", "text": "It depends which side you are on. As a saver or investor you want compound interest, because it earns returns on previous returns. As a borrower you want simple interest, because your debt does not accelerate."}}, {"@type": "Question", "name": "Do car loans use simple interest?", "acceptedAnswer": {"@type": "Answer", "text": "Most do. Interest accrues on the outstanding balance without compounding, which is why paying extra or paying early genuinely reduces the total interest you pay."}}, {"@type": "Question", "name": "How do I calculate simple interest for months?", "acceptedAnswer": {"@type": "Answer", "text": "Convert months to years by dividing by 12. Six months is 0.5 years, nine months is 0.75. For days, divide by 365."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance" class="active">Finance</a>
+      <a href="/#health">Health</a>
+      <a href="/#math">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#128181; Simple Interest Calculator <em>free &amp; instant</em></h1>
+        <p>I = P &times; R &times; T, worked out instantly</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational estimates only.</strong> myclacks is an independent tool, not a financial advisor, lender, or tax preparer. Verify important decisions with a qualified professional.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-blue">
+      <div class="chdr-icon">&#128181;</div>
+      <div><h2>Simple Interest Calculator</h2><p>I = P &times; R &times; T, worked out instantly</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Principal Amount</label><div class="pw"><span class="pfx">$</span><input type="number" id="p" value="10000" step="any"></div></div>
+        <div class="fg"><label>Annual Interest Rate</label><div class="pw pw-s"><input type="number" id="r" value="5" step="any"><span class="sfx">%</span></div></div>
+        <div class="fg"><label>Time Period</label><div class="pw pw-s"><input type="number" id="t" value="3" step="any"><span class="sfx">years</span></div></div>
+        <button class="cbtn" onclick="calcSimple()">Calculate</button>
+      </div>
+      <div class="cresults" id="si-res">
+        <div class="res-empty"><span class="ei">&#128181;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0"><div class="sec-hd"><span class="sec-title">Related Calculators</span></div><div class="tools-grid"><a class="tool-card" href="/compound-interest-calculator"><div class="t-icon fi">&#128200;</div><div class="t-body"><div class="t-name">Compound Interest</div><div class="t-desc">Growth over time</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/loan-calculator"><div class="t-icon fi">&#128176;</div><div class="t-body"><div class="t-name">Loan Calculator</div><div class="t-desc">Personal, auto &amp; student</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/mortgage-calculator"><div class="t-icon fi">&#127968;</div><div class="t-body"><div class="t-name">Mortgage Calculator</div><div class="t-desc">Monthly payment &amp; interest</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/retirement-calculator"><div class="t-icon fi">&#127958;</div><div class="t-body"><div class="t-name">Retirement Calculator</div><div class="t-desc">Are you on track?</div></div><span class="t-arrow">&rarr;</span></a></div></div>
+
+<section class="info-sec">
+<h2>How simple interest works</h2>
+<p>Simple interest is calculated only on the original principal. It never earns interest on previously earned interest, which is the single feature separating it from compound interest. Enter your principal, annual rate, and time in years to see the interest earned and the final balance.</p>
+<p>The formula is the most direct in finance:</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>I = P &times; R &times; T</strong></p>
+<p>Where <strong>I</strong> is interest, <strong>P</strong> is principal, <strong>R</strong> is the annual rate as a decimal, and <strong>T</strong> is time in years. The final balance is simply P + I.</p>
+<p>Worked example: $10,000 at 5% for 3 years produces 10,000 &times; 0.05 &times; 3 = <strong>$1,500</strong> in interest, for a final balance of <strong>$11,500</strong>. Each year earns exactly $500 &mdash; no more, no less, regardless of how long the money sits.</p>
+<h2>Simple versus compound: the difference over time</h2>
+<p>Over short periods the two are close. Over long ones they diverge dramatically, because compound interest earns interest on interest while simple interest does not.</p>
+<p>Take $10,000 at 5%. Under simple interest it earns $500 every single year forever. Under annual compounding it earns $500 in year one, $525 in year two, $551 in year three, and so on. After 10 years simple interest yields $5,000 while compounding yields about $6,289. After 30 years the gap is stark: $15,000 versus roughly $33,219 &mdash; more than double.</p>
+<p>The practical lesson is directional. You want compound interest when you are the lender or saver, and simple interest when you are the borrower.</p>
+<h2>Where you actually encounter simple interest</h2>
+<p>It is less common than compound interest but appears in specific places:</p>
+<ul style="padding-left:24px"><li style="margin-bottom:6px"><strong>Most car loans</strong> &mdash; interest accrues on the outstanding balance without compounding, which is why paying early genuinely reduces total interest.</li><li style="margin-bottom:6px"><strong>Many personal loans</strong> and short-term consumer credit.</li><li style="margin-bottom:6px"><strong>Some bonds and certificates</strong> that pay interest out rather than reinvesting it.</li><li style="margin-bottom:6px"><strong>Court judgments and late-payment terms</strong>, where statutes often specify simple interest.</li><li style="margin-bottom:6px"><strong>Short-term business lending</strong> and bridging finance.</li></ul>
+<p>Savings accounts, credit cards, mortgages, and investment returns essentially all use compounding.</p>
+<h2>Rearranging the formula</h2>
+<p>Because I = PRT has four variables, knowing any three gives you the fourth:</p>
+<ul style="padding-left:24px"><li style="margin-bottom:6px"><strong>Principal:</strong> P = I &divide; (R &times; T)</li><li style="margin-bottom:6px"><strong>Rate:</strong> R = I &divide; (P &times; T)</li><li style="margin-bottom:6px"><strong>Time:</strong> T = I &divide; (P &times; R)</li></ul>
+<p>These are useful for checking a lender's figures. If you are told a $5,000 loan will cost $900 in interest over 2 years, then R = 900 &divide; (5,000 &times; 2) = 0.09, or 9% &mdash; which you can then compare directly against other offers.</p>
+<h2>Common mistakes</h2>
+<p><strong>Mixing up time units.</strong> The formula expects T in years when R is annual. Six months is 0.5, not 6. Ninety days is 90/365, roughly 0.247.</p>
+<p><strong>Using the percentage instead of the decimal.</strong> R must be 0.05, not 5. Entering the percentage inflates the answer by a factor of one hundred.</p>
+<p><strong>Assuming a loan is simple interest because the lender said so.</strong> Verify how interest accrues and whether unpaid interest is capitalised. A loan described as simple interest can still compound if missed interest is added to principal.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-list"><div class="faq-item"><h3>What is the simple interest formula?</h3><p>I = P x R x T, where I is interest, P is principal, R is the annual rate as a decimal, and T is time in years. The final balance is P + I.</p></div><div class="faq-item"><h3>Is simple or compound interest better?</h3><p>It depends which side you are on. As a saver or investor you want compound interest, because it earns returns on previous returns. As a borrower you want simple interest, because your debt does not accelerate.</p></div><div class="faq-item"><h3>Do car loans use simple interest?</h3><p>Most do. Interest accrues on the outstanding balance without compounding, which is why paying extra or paying early genuinely reduces the total interest you pay.</p></div><div class="faq-item"><h3>How do I calculate simple interest for months?</h3><p>Convert months to years by dividing by 12. Six months is 0.5 years, nine months is 0.75. For days, divide by 365.</p></div></div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+
+function $v(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function $s(id){var e=document.getElementById(id);return e?e.value:'';}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function show(id,title,main,sub,color,grid,note){
+  var g='';
+  if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
+    return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
+  var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
+    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'line-height:1.6">'+note+'</div>'):'';
+  document.getElementById(id).innerHTML=
+    '<div class="res-title">'+title+'</div>'+
+    '<div class="res-main" style="background:'+(color||'#1f3b34')+'">'+
+      '<div class="rl">'+main[0]+'</div><div class="rv">'+main[1]+'</div>'+
+      (sub?'<div class="rsub">'+sub+'</div>':'')+
+    '</div>'+g+n;
+}
+
+function calcSimple(){
+  var p=$v('p'),r=$v('r'),t=$v('t');
+  if(p<=0){return;}
+  var i=p*(r/100)*t, tot=p+i;
+  var comp=p*Math.pow(1+r/100,t), cint=comp-p, diff=cint-i;
+  var note='Simple interest earns <strong>'+money2(p*(r/100))+'</strong> every year, never more. '+
+    'The same money compounding annually would earn <strong>'+money2(cint)+'</strong> over '+t+
+    ' years &mdash; a difference of <strong>'+money2(diff)+'</strong>.';
+  show('si-res','Simple Interest Result',['Interest Earned',money2(i)],
+    money(p)+' at '+r+'% for '+t+' years','#1f3b34',
+    [['Final Balance',money2(tot)],['Interest Per Year',money2(p*(r/100))],
+     ['If Compounded',money2(comp)],['Compounding Gains',money2(diff)]],note);
+}
+</script>
+</body>
+</html>

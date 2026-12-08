@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Loan Calculator — Personal, Auto &amp; Student Loan Payments</title>
+<meta name="description" content="Free loan calculator for personal loans, auto loans, and student loans. Calculate monthly payment, total interest, and total cost instantly.">
+<meta name="keywords" content="loan calculator, personal loan calculator, auto loan calculator, student loan calculator, monthly payment calculator">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/loan-calculator">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Loan Calculator","url":"https://myclacks.com/loan-calculator","description":"Free personal loan calculator. Calculate monthly payments, total interest, and payoff schedule for any loan.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate a loan payment?","acceptedAnswer":{"@type":"Answer","text":"Loan payments are calculated using the principal amount, annual interest rate, and loan term in months. The monthly payment formula is: M = P[r(1+r)^n]/[(1+r)^n-1]."}},{"@type":"Question","name":"What is a good personal loan interest rate?","acceptedAnswer":{"@type":"Answer","text":"Personal loan rates typically range from 6% to 36% APR depending on your credit score. Borrowers with excellent credit (750+) usually qualify for rates under 12%."}},{"@type":"Question","name":"Should I pay off my loan early?","acceptedAnswer":{"@type":"Answer","text":"Paying off a loan early saves money on interest and improves your debt-to-income ratio. Check if your lender charges prepayment penalties before making extra payments."}}]}]}</script>
+</head>
+<body>
+
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance" class="active" data-key="navFin">Finance</a>
+      <a href="/#health" data-key="navHlt">Health</a>
+      <a href="/#math" data-key="navMth">Math</a>
+      <a href="/" data-key="navAll">All Tools</a>
+    </nav>
+    <div class="hdr-right"><div class="lang-wrap">
+      <button class="lang-btn" onclick="toggleMenu()"><span id="cf">🇺🇸</span><span id="cn">English</span><span style="opacity:.5;font-size:11px">▾</span></button>
+      <div class="lang-menu" id="lang-menu">
+        <div class="lang-opt" onclick="setLang('en','🇺🇸')"><span class="flg">🇺🇸</span> English (US)</div>
+        <div class="lang-opt" onclick="setLang('en-CA','🇨🇦')"><span class="flg">🇨🇦</span> English (Canada)</div>
+        <div class="lang-opt" onclick="setLang('en-GB','🇬🇧')"><span class="flg">🇬🇧</span> English (UK)</div>
+        <div class="lang-div"></div>
+        <div class="lang-opt" onclick="setLang('fr','🇫🇷')"><span class="flg">🇫🇷</span> Français</div>
+        <div class="lang-opt" onclick="setLang('de','🇩🇪')"><span class="flg">🇩🇪</span> Deutsch</div>
+        <div class="lang-opt" onclick="setLang('es','🇪🇸')"><span class="flg">🇪🇸</span> Español</div>
+        <div class="lang-opt" onclick="setLang('it','🇮🇹')"><span class="flg">🇮🇹</span> Italiano</div>
+        <div class="lang-opt" onclick="setLang('nl','🇳🇱')"><span class="flg">🇳🇱</span> Nederlands</div>
+        <div class="lang-div"></div>
+        <div class="lang-opt" onclick="setLang('pl','🇵🇱')"><span class="flg">🇵🇱</span> Polski</div>
+        <div class="lang-opt" onclick="setLang('cs','🇨🇿')"><span class="flg">🇨🇿</span> Čeština</div>
+        <div class="lang-opt" onclick="setLang('ru','🇷🇺')"><span class="flg">🇷🇺</span> Русский</div>
+        <div class="lang-opt" onclick="setLang('uk','🇺🇦')"><span class="flg">🇺🇦</span> Українська</div>
+        <div class="lang-opt" onclick="setLang('bg','🇧🇬')"><span class="flg">🇧🇬</span> Български</div>
+        <div class="lang-opt" onclick="setLang('hr','🇭🇷')"><span class="flg">🇭🇷</span> Hrvatski</div>
+      </div>
+    </div></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>💰 <span data-key="toolLoan">Loan Calculator</span> <em>— Personal, Auto &amp; Student</em></h1>
+        <p data-key="descLoan">Personal, auto &amp; student loan payments.</p>
+      </div>
+      <div class="hero-badge"><span class="dot"></span>No signup · 100% private</div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational estimates only.</strong> myclacks is an independent tool, not a financial advisor, lender, or tax preparer. Formulas are sourced from the IRS, Federal Reserve, and published research (see <a href="/about" style="color:#9c5128">About</a>). Verify important decisions with a qualified professional.</div></div>
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-orange">
+      <div class="chdr-icon">💰</div>
+      <div><h2 data-key="toolLoan">Loan Calculator</h2><p data-key="descLoan">Personal, auto &amp; student loan payments.</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Loan Type</label>
+          <select id="lt"><option value="personal">Personal Loan</option><option value="auto">Auto Loan</option><option value="student">Student Loan</option></select></div>
+        <div class="fg"><label data-key="mLoanAmt">Loan Amount</label>
+          <div class="pw"><span class="pfx" id="ls1">$</span><input type="number" id="la" value="25000" min="0"></div></div>
+        <div class="fg"><label data-key="mRate">Annual Interest Rate (%)</label>
+          <input type="number" id="lr" value="8.5" step="0.1" min="0" max="50"></div>
+        <div class="fg"><label>Loan Term (Months)</label>
+          <select id="lm"><option value="12">12 mo (1 yr)</option><option value="24">24 mo (2 yr)</option><option value="36" selected>36 mo (3 yr)</option><option value="48">48 mo (4 yr)</option><option value="60">60 mo (5 yr)</option><option value="72">72 mo (6 yr)</option><option value="84">84 mo (7 yr)</option></select></div>
+        <button class="cbtn cbtn-orange" id="lbtn" onclick="calcLoan()" data-key="btnCalc">Calculate</button>
+      </div>
+      <div class="cresults" id="loan-res">
+        <div class="res-empty"><span class="ei">💰</span><span data-key="resEmpty">Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0">
+  <div class="sec-hd"><h2 class="sec-title">🔗 Related Calculators</h2></div>
+  <div class="tools-grid">
+    <a class="tool-card" href="/mortgage-calculator"><div class="t-icon fi">🏠</div><div class="t-body"><div class="t-name">Mortgage Calculator</div><div class="t-desc">Home loan monthly payments</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/credit-card-payoff"><div class="t-icon fi">💳</div><div class="t-body"><div class="t-name">Credit Card Payoff</div><div class="t-desc">Debt-free date &amp; total interest</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/salary-calculator"><div class="t-icon fi">💼</div><div class="t-body"><div class="t-name">Salary Calculator</div><div class="t-desc">Understand your take-home pay</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/percentage-calculator"><div class="t-icon mi">%</div><div class="t-body"><div class="t-name">Percentage Calculator</div><div class="t-desc">Discount &amp; interest rates</div></div><span class="t-arrow">→</span></a>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<section class="info-sec">
+  <h2>How to Use This Loan Calculator</h2>
+  <p>Enter the total loan amount, the annual interest rate, and the repayment term in months or years. The calculator instantly shows your fixed monthly payment, the total amount repaid over the life of the loan, and the total interest cost. Use this for personal loans, auto loans, student loans, or any fixed-rate installment debt.</p>
+  <p>The formula behind this calculator is standard amortization — each payment is the same size, but the interest/principal split shifts each month. Early payments are mostly interest; later ones are mostly principal. Understanding this helps you see why paying off loans early — or refinancing at a lower rate — saves so much money.</p>
+
+  <h2>What Drives Your Monthly Payment</h2>
+  <p>Three variables determine your payment: loan amount, interest rate, and term. Of the three, <strong>interest rate</strong> has the largest long-run effect on total cost, while <strong>term length</strong> has the largest effect on monthly affordability. A longer term lowers your payment but dramatically increases total interest paid.</p>
+  <p>Example: A $20,000 personal loan at 12% interest over 3 years costs $664/month and $3,900 total interest. Extend that to 5 years and the payment drops to $445/month — but total interest jumps to $6,700. You pay $2,800 more for the same loan simply by taking longer to repay.</p>
+
+  <h2>Auto Loans vs. Personal Loans vs. Student Loans</h2>
+  <p>The type of loan matters for the rate you'll get:</p>
+  <ul style="padding-left:24px">
+    <li style="margin-bottom:6px"><strong>Auto loans (2025 avg):</strong> 5–10% for new cars, 8–15% for used. Secured by the vehicle, so rates are lower than unsecured debt.</li>
+    <li style="margin-bottom:6px"><strong>Personal loans:</strong> Typically 8–25%, depending heavily on credit score. Used for debt consolidation, home improvement, medical bills.</li>
+    <li style="margin-bottom:6px"><strong>Federal student loans:</strong> Fixed 5.5–8.05% depending on loan type and year.</li>
+    <li style="margin-bottom:6px"><strong>Private student loans:</strong> Variable or fixed; rates range from 4–16%, heavily influenced by your (or your cosigner's) credit.</li>
+  </ul>
+
+  <h2>How to Lower Your Total Loan Cost</h2>
+  <p>The most powerful lever is your credit score — improving it before applying for any major loan is almost always worth the wait. Going from a 650 to a 720 credit score might drop your personal loan rate from 18% to 11%, saving thousands on a $15,000 loan. Other strategies: make biweekly payments instead of monthly (effectively making one extra payment per year), pay even $25–$50 extra per month, or refinance if rates have dropped since you borrowed.</p>
+
+  
+<h2>How an amortising loan works</h2>
+<p>Each fixed payment covers the interest accrued since the last one, with whatever remains reducing the principal. Because interest is charged on a shrinking balance, the split between interest and principal changes with every payment &mdash; even though the payment itself never moves.</p>
+<p>Early payments are mostly interest. On a $20,000 loan at 8% over five years, the first payment of about $406 includes roughly $133 of interest. By the final payment, interest is under $3. The crossover comes surprisingly late on longer terms.</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>Payment = P &times; [ r(1+r)<sup>n</sup> ] &divide; [ (1+r)<sup>n</sup> &minus; 1 ]</strong></p>
+<h2>APR is the number to compare</h2>
+<p>The interest rate is the cost of borrowing the money. The <strong>APR</strong> includes lender fees, so it reflects what the loan actually costs you.</p>
+<p>Comparing a headline rate against an APR is not a like-for-like comparison. A 6.5% rate with a 3% origination fee can be more expensive than a 7.2% rate with none. Lenders are generally required to disclose APR precisely so that borrowers can compare on a consistent basis &mdash; it is worth using.</p>
+<p>Also check for prepayment penalties. A loan that charges for early repayment removes your ability to reduce total interest by paying ahead, which can matter more than a small rate difference.</p>
+<h2>Term length is the lever people underuse</h2>
+<p>Extending a term lowers the monthly payment and raises total interest, often substantially. The same $20,000 at 8% costs about $4,332 in interest over five years and $8,076 over ten &mdash; nearly double, for a payment that is only $164 lower.</p>
+<p>That trade can be the right call when cash flow is genuinely tight. It is worth making it consciously rather than defaulting to whichever term produces the payment you were quoted.</p>
+<p>In the other direction, extra payments go entirely to principal and remove every future interest charge that principal would have generated. Instruct your lender in writing to apply overpayments <strong>to principal</strong> &mdash; left unspecified, many will simply credit next month's instalment, which achieves very little.</p>
+<h2>Frequently Asked Questions</h2>
+  <div class="faq-list">
+    <div class="faq-item"><h3>What is APR vs. interest rate?</h3><p>The interest rate is the base cost of borrowing. APR (Annual Percentage Rate) includes the interest rate plus fees, origination charges, and other costs — it's the true annual cost of the loan. Always compare APR when shopping loans, not just the stated rate.</p></div>
+    <div class="faq-item"><h3>Is there a penalty for paying off a loan early?</h3><p>Some lenders charge prepayment penalties — typically 1–3% of the remaining balance — if you pay off early. Always check your loan agreement before making extra payments. Most personal and student loans have no prepayment penalty.</p></div>
+    <div class="faq-item"><h3>What's a good debt-to-income ratio?</h3><p>Lenders generally want your total monthly debt payments (including this new loan) to be under 36% of your gross monthly income. Above 43% significantly reduces your chances of loan approval. Use this calculator to check if the monthly payment fits within that range before applying.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">m myclacks</div>
+    <p class="fp"><span class="lk">🔒</span><span data-key="footerPrivacy">All calculations are performed locally in your browser. We never store your data.</span></p>
+    <div class="flinks">
+      <a href="/">Home</a><a href="/mortgage-calculator">Mortgage</a><a href="/compound-interest-calculator">Compound Interest</a><a href="/retirement-calculator">Retirement</a><a href="/tax-calculator">Tax</a><a href="/salary-calculator">Salary</a><a href="/percentage-calculator">Percentage</a><a href="/bmi-calculator">BMI</a><a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p data-key="footerCopy">© 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@latest/dist/motion.js"></script>
+<script src="calchub-shared.js"></script>
+<script>
+function calcLoan(){
+  const t=T[curLang]||T.en;
+  const amount=parseFloat(document.getElementById('la').value)||0;
+  const annualRate=parseFloat(document.getElementById('lr').value)||0;
+  const months=parseInt(document.getElementById('lm').value)||36;
+  if(amount<=0||annualRate<=0) return;
+  const r=annualRate/100/12;
+  const monthly=amount*(r*Math.pow(1+r,months))/(Math.pow(1+r,months)-1);
+  const totalPaid=monthly*months;
+  const totalInt=totalPaid-amount;
+  const intPct=Math.round(totalInt/totalPaid*100);
+  document.getElementById('loan-res').innerHTML=`
+    <div class="res-title">${t.mResTitle||'Your Results'}</div>
+    <div class="res-main" style="background:#D97706">
+      <div class="rl">${t.mMonthly||'Monthly Payment'}</div>
+      <div class="rv" id="loan-mp">—</div>
+      <div class="rsub">${months} payments · ${annualRate}% APR</div>
+    </div>
+    <div class="res-grid">
+      <div class="rb"><div class="rl">${t.mTotalInt||'Total Interest'}</div><div class="rv" id="loan-int">—</div></div>
+      <div class="rb"><div class="rl">${t.mTotalCost||'Total Cost'}</div><div class="rv" id="loan-tot">—</div></div>
+    </div>
+    <div class="rb-green rb" style="margin-top:10px">
+      <div class="rl">Interest Share</div>
+      <div class="rv">Interest = ${intPct}% of total cost — ${100-intPct}% is principal</div>
+    </div>`;
+  countUp(document.getElementById('loan-mp'),monthly,curLang);
+  countUp(document.getElementById('loan-int'),totalInt,curLang);
+  countUp(document.getElementById('loan-tot'),totalPaid,curLang);
+  if(typeof Motion!=='undefined'){const{animate,stagger}=Motion;animate('#loan-res .res-title,#loan-res .res-main,#loan-res .res-grid,#loan-res .rb-green',{opacity:[0,1],y:[18,0]},{duration:.4,delay:stagger(.07),easing:[.16,1,.3,1]});animate('#lbtn',{scale:[.96,1.02,1]},{duration:.4,easing:[.16,1,.3,1]});}
+}
+</script>
+</body>
+</html>

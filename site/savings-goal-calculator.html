@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Savings Goal Calculator — How Much to Save Each Month</title>
+<meta name="description" content="Free savings goal calculator. Find out how much to set aside monthly to reach a target amount by a given date, including interest earned.">
+<meta name="keywords" content="savings goal calculator, how much to save monthly, savings target calculator">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/savings-goal-calculator">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Savings Goal Calculator", "url": "https://myclacks.com/savings-goal-calculator", "description": "Free savings goal calculator. Find out how much to set aside monthly to reach a target amount by a given date, including interest earned.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much should I save each month?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your goal and timeline rather than a universal figure. Enter both above to get the specific number. As a general baseline, many people aim to save 15-20% of gross income across all goals combined."}}, {"@type": "Question", "name": "Where should I keep short-term savings?", "acceptedAnswer": {"@type": "Answer", "text": "For goals under two years, a high-yield savings account or CD is usually right. The priority is that the money is intact and available when you need it, which rules out anything that can fall in value."}}, {"@type": "Question", "name": "Should I save or pay off debt first?", "acceptedAnswer": {"@type": "Answer", "text": "Build a small emergency buffer first, then prioritise high-interest debt above 7-8%, since paying it is a guaranteed return at that rate. Lower-interest debt can reasonably run alongside saving."}}, {"@type": "Question", "name": "Does the interest rate matter much for short goals?", "acceptedAnswer": {"@type": "Answer", "text": "Less than most people expect. Over one to two years the difference between a 3% and 4% account on a modest balance is small. Over five or more years it becomes significant."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance" class="active">Finance</a>
+      <a href="/#health">Health</a>
+      <a href="/#math">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#127919; Savings Goal Calculator <em>free &amp; instant</em></h1>
+        <p>What it takes each month to get there</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational estimates only.</strong> myclacks is an independent tool, not a financial advisor, lender, or tax preparer. Verify important decisions with a qualified professional.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-blue">
+      <div class="chdr-icon">&#127919;</div>
+      <div><h2>Savings Goal Calculator</h2><p>What it takes each month to get there</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Savings Goal</label><div class="pw"><span class="pfx">$</span><input type="number" id="goal" value="20000" step="any"></div></div>
+        <div class="fg"><label>Amount Already Saved</label><div class="pw"><span class="pfx">$</span><input type="number" id="have" value="2000" step="any"></div></div>
+        <div class="fg"><label>Time to Reach Goal</label><div class="pw pw-s"><input type="number" id="years" value="3" step="any"><span class="sfx">years</span></div></div>
+        <div class="fg"><label>Annual Interest Rate</label><div class="pw pw-s"><input type="number" id="rate" value="4" step="any"><span class="sfx">%</span></div></div>
+        <button class="cbtn" onclick="calcGoal()">Calculate</button>
+      </div>
+      <div class="cresults" id="goal-res">
+        <div class="res-empty"><span class="ei">&#127919;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0"><div class="sec-hd"><span class="sec-title">Related Calculators</span></div><div class="tools-grid"><a class="tool-card" href="/compound-interest-calculator"><div class="t-icon fi">&#128200;</div><div class="t-body"><div class="t-name">Compound Interest</div><div class="t-desc">Growth over time</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/retirement-calculator"><div class="t-icon fi">&#127958;</div><div class="t-body"><div class="t-name">Retirement Calculator</div><div class="t-desc">Are you on track?</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/dti-calculator"><div class="t-icon fi">&#128202;</div><div class="t-body"><div class="t-name">DTI Calculator</div><div class="t-desc">Debt-to-income ratio</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/salary-calculator"><div class="t-icon fi">&#128188;</div><div class="t-body"><div class="t-name">Salary Calculator</div><div class="t-desc">Hourly to annual</div></div><span class="t-arrow">&rarr;</span></a></div></div>
+
+<section class="info-sec">
+<h2>How this works</h2>
+<p>Enter your target amount, what you have already put aside, how long you have, and the interest rate your savings account pays. The calculator returns the monthly contribution required, how much of the goal comes from your own deposits, and how much the interest contributes.</p>
+<p>The interest portion is the part people usually underestimate. At a realistic high-yield savings rate, interest can cover a meaningful slice of a multi-year goal &mdash; money you did not have to earn.</p>
+<h2>The formula</h2>
+<p>This is a future-value-of-an-annuity problem solved backwards. The required monthly deposit is:</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>PMT = (FV &minus; PV(1+r)<sup>n</sup>) &times; r &divide; [ (1+r)<sup>n</sup> &minus; 1 ]</strong></p>
+<p>Where <strong>FV</strong> is your goal, <strong>PV</strong> is what you already have, <strong>r</strong> is the monthly rate, and <strong>n</strong> is the number of months. The first term accounts for the fact that your existing savings keep growing on their own, reducing what you need to add.</p>
+<p>Worked example: a $20,000 goal in 3 years with $2,000 saved at 4% needs roughly <strong>$470 a month</strong>. You contribute about $16,900 of your own money; interest supplies the remaining $1,100.</p>
+<h2>Making the number achievable</h2>
+<p>If the required monthly figure looks impossible, there are four honest levers &mdash; and only four:</p>
+<ul style="padding-left:24px"><li style="margin-bottom:6px"><strong>Extend the timeline.</strong> The most powerful lever. Moving that $20,000 goal from 3 years to 4 drops the monthly requirement from about $470 to roughly $345.</li><li style="margin-bottom:6px"><strong>Lower the target.</strong> Worth interrogating whether the number is a real requirement or an estimate that grew.</li><li style="margin-bottom:6px"><strong>Increase the starting amount</strong> with a windfall, tax refund, or bonus &mdash; every dollar added early compounds for the full period.</li><li style="margin-bottom:6px"><strong>Find a better rate.</strong> Moving from a 0.5% account to a 4% one is free money for a goal like this.</li></ul>
+<h2>Choosing where to keep the money</h2>
+<p>The right account depends almost entirely on the timeline, because volatility is only tolerable when you have time to recover from it.</p>
+<p><strong>Under 2 years:</strong> a high-yield savings account or short-term CD. Capital preservation matters more than return &mdash; you cannot afford a bad month right before you need the money.</p>
+<p><strong>2 to 5 years:</strong> high-yield savings, CDs, or short-term Treasury instruments. Some people add a small conservative investment allocation, accepting modest risk for a better expected return.</p>
+<p><strong>Over 5 years:</strong> investing becomes reasonable for goals that are flexible in timing. For fixed deadlines &mdash; a house deposit on a known date &mdash; staying in cash equivalents remains the safer choice regardless of horizon.</p>
+<h2>Automate it, then leave it alone</h2>
+<p>The most reliable predictor of whether a savings goal is met is not the interest rate or the exact monthly figure. It is whether the transfer happens automatically. A standing order timed for the day after payday removes the monthly decision entirely, and money that never lands in your current account is far harder to spend.</p>
+<p>It also helps to keep goal savings in a separate, named account. The friction of moving money back is small but real, and the label does genuine psychological work.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-list"><div class="faq-item"><h3>How much should I save each month?</h3><p>It depends on your goal and timeline rather than a universal figure. Enter both above to get the specific number. As a general baseline, many people aim to save 15-20% of gross income across all goals combined.</p></div><div class="faq-item"><h3>Where should I keep short-term savings?</h3><p>For goals under two years, a high-yield savings account or CD is usually right. The priority is that the money is intact and available when you need it, which rules out anything that can fall in value.</p></div><div class="faq-item"><h3>Should I save or pay off debt first?</h3><p>Build a small emergency buffer first, then prioritise high-interest debt above 7-8%, since paying it is a guaranteed return at that rate. Lower-interest debt can reasonably run alongside saving.</p></div><div class="faq-item"><h3>Does the interest rate matter much for short goals?</h3><p>Less than most people expect. Over one to two years the difference between a 3% and 4% account on a modest balance is small. Over five or more years it becomes significant.</p></div></div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+
+function $v(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function $s(id){var e=document.getElementById(id);return e?e.value:'';}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function show(id,title,main,sub,color,grid,note){
+  var g='';
+  if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
+    return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
+  var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
+    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'line-height:1.6">'+note+'</div>'):'';
+  document.getElementById(id).innerHTML=
+    '<div class="res-title">'+title+'</div>'+
+    '<div class="res-main" style="background:'+(color||'#1f3b34')+'">'+
+      '<div class="rl">'+main[0]+'</div><div class="rv">'+main[1]+'</div>'+
+      (sub?'<div class="rsub">'+sub+'</div>':'')+
+    '</div>'+g+n;
+}
+
+function calcGoal(){
+  var goal=$v('goal'),have=$v('have'),years=$v('years'),rate=$v('rate');
+  if(goal<=0||years<=0){return;}
+  var n=years*12, r=rate/100/12;
+  var grown=have*Math.pow(1+r,n);
+  var need=goal-grown;
+  var pmt;
+  if(need<=0){ show('goal-res','Already On Track',['Monthly Needed','$0'],
+    'Your existing savings grow to '+money(grown)+' on their own','#4d5e36',
+    [['Projected Balance',money(grown)],['Goal',money(goal)]],
+    'Your current savings alone reach the goal within this timeframe.');return;}
+  if(r===0){pmt=need/n;}else{pmt=need*r/(Math.pow(1+r,n)-1);}
+  var contrib=pmt*n, interest=goal-have-contrib;
+  show('goal-res','Your Savings Plan',['Save Each Month',money2(pmt)],
+    'to reach '+money(goal)+' in '+years+' years','#1f3b34',
+    [['Your Contributions',money(contrib)],['Interest Earned',money(interest>0?interest:0)],
+     ['Starting Amount',money(have)],['Total at Goal',money(goal)]],
+    'You deposit <strong>'+money(contrib)+'</strong> of your own money. Interest supplies about <strong>'+
+    money(interest>0?interest:0)+'</strong>. Set up an automatic transfer the day after payday &mdash; it is the single strongest predictor of reaching a savings goal.');
+}
+</script>
+</body>
+</html>

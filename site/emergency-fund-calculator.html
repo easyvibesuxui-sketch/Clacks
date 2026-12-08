@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Emergency Fund Calculator — How Much Should You Save?</title>
+<meta name="description" content="Free emergency fund calculator. Work out how many months of expenses you should hold in cash, and how long it will take to build it.">
+<meta name="keywords" content="emergency fund calculator, how much emergency fund, rainy day fund, months of expenses">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/emergency-fund-calculator">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Emergency Fund Calculator", "url": "https://myclacks.com/emergency-fund-calculator", "description": "Free emergency fund calculator. Work out how many months of expenses you should hold in cash, and how long it will take to build it.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much should I have in an emergency fund?", "acceptedAnswer": {"@type": "Answer", "text": "Three to six months of essential expenses suits most people. Go higher if you are self-employed, work on commission, have a single income supporting dependants, or work in a field where roles take a long time to find."}}, {"@type": "Question", "name": "Should I build an emergency fund before paying off debt?", "acceptedAnswer": {"@type": "Answer", "text": "Build a small starter buffer of around $1,000 first so an unexpected cost does not push you further into debt. Then attack high-interest debt, and return to completing the full fund afterwards."}}, {"@type": "Question", "name": "Where should I keep my emergency fund?", "acceptedAnswer": {"@type": "Answer", "text": "A high-yield savings account. It stays liquid, is protected by deposit insurance, and earns interest. Avoid investing it in stocks, since emergencies often coincide with market downturns."}}, {"@type": "Question", "name": "Does an emergency fund include rent or mortgage?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Housing is the largest essential expense for most households and belongs in the calculation. What you exclude is discretionary spending you would pause during a difficult month."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance" class="active">Finance</a>
+      <a href="/#health">Health</a>
+      <a href="/#math">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#128737; Emergency Fund Calculator <em>free &amp; instant</em></h1>
+        <p>How much cash you actually need on hand</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational estimates only.</strong> myclacks is an independent tool, not a financial advisor, lender, or tax preparer. Verify important decisions with a qualified professional.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-blue">
+      <div class="chdr-icon">&#128737;</div>
+      <div><h2>Emergency Fund Calculator</h2><p>How much cash you actually need on hand</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Monthly Housing</label><div class="pw"><span class="pfx">$</span><input type="number" id="housing" value="1600" step="any"></div></div>
+        <div class="fg"><label>Food &amp; Groceries</label><div class="pw"><span class="pfx">$</span><input type="number" id="food" value="600" step="any"></div></div>
+        <div class="fg"><label>Transport</label><div class="pw"><span class="pfx">$</span><input type="number" id="transport" value="400" step="any"></div></div>
+        <div class="fg"><label>Insurance &amp; Healthcare</label><div class="pw"><span class="pfx">$</span><input type="number" id="insurance" value="350" step="any"></div></div>
+        <div class="fg"><label>Minimum Debt Payments</label><div class="pw"><span class="pfx">$</span><input type="number" id="debt" value="450" step="any"></div></div>
+        <div class="fg"><label>Other Essentials</label><div class="pw"><span class="pfx">$</span><input type="number" id="otherexp" value="300" step="any"></div></div>
+        <div class="fg"><label>Months of Coverage Wanted</label><div class="pw pw-s"><input type="number" id="months" value="6" step="any"><span class="sfx">months</span></div></div>
+        <div class="fg"><label>Already Saved</label><div class="pw"><span class="pfx">$</span><input type="number" id="saved" value="3000" step="any"></div></div>
+        <div class="fg"><label>Monthly Contribution</label><div class="pw"><span class="pfx">$</span><input type="number" id="monthly" value="500" step="any"></div></div>
+        <button class="cbtn" onclick="calcEF()">Calculate</button>
+      </div>
+      <div class="cresults" id="ef-res">
+        <div class="res-empty"><span class="ei">&#128737;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0"><div class="sec-hd"><span class="sec-title">Related Calculators</span></div><div class="tools-grid"><a class="tool-card" href="/dti-calculator"><div class="t-icon fi">&#128202;</div><div class="t-body"><div class="t-name">DTI Calculator</div><div class="t-desc">Debt-to-income ratio</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/salary-calculator"><div class="t-icon fi">&#128188;</div><div class="t-body"><div class="t-name">Salary Calculator</div><div class="t-desc">Hourly to annual</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/credit-card-payoff"><div class="t-icon fi">&#128179;</div><div class="t-body"><div class="t-name">Credit Card Payoff</div><div class="t-desc">Debt-free date</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/compound-interest-calculator"><div class="t-icon fi">&#128200;</div><div class="t-body"><div class="t-name">Compound Interest</div><div class="t-desc">Growth over time</div></div><span class="t-arrow">&rarr;</span></a></div></div>
+
+<section class="info-sec">
+<h2>What an emergency fund is for</h2>
+<p>An emergency fund covers <em>essential</em> expenses if income stops or an unexpected cost arrives. Enter only the spending you could not avoid during a difficult month &mdash; housing, food, transport, insurance, minimum debt payments, and other necessities. Leave out dining out, subscriptions, holidays, and discretionary shopping, because those are the first things to pause in a genuine emergency.</p>
+<p>This distinction matters. Sizing the fund against your full lifestyle spending produces a target so large it discourages people from starting at all. Sizing it against survival spending produces a target that is achievable and genuinely protective.</p>
+<h2>How many months you actually need</h2>
+<p>The common advice of three to six months is a starting point, not a rule. The right figure depends on how quickly your income could be replaced and how many people depend on it.</p>
+<ul style="padding-left:24px"><li style="margin-bottom:6px"><strong>3 months</strong> &mdash; dual stable incomes, in-demand skills, no dependants, good insurance. The risk of a long gap is low.</li><li style="margin-bottom:6px"><strong>6 months</strong> &mdash; the default for most single-income households and anyone with dependants.</li><li style="margin-bottom:6px"><strong>9&ndash;12 months</strong> &mdash; self-employed, commission-based, seasonal, or working in a specialised field where the next role takes time to find. Also sensible if you own a home with ageing systems.</li></ul>
+<p>Realistically, senior and specialised roles often take three to six months to replace. If that describes your work, the higher end is not excessive caution &mdash; it is proportionate.</p>
+<h2>Where to keep it</h2>
+<p>An emergency fund has one job: to be there, in full, on the day you need it. That makes the choice narrow.</p>
+<p><strong>Good:</strong> a high-yield savings account. Immediately accessible, protected by deposit insurance, and currently paying a real rate of interest. Money market accounts work similarly.</p>
+<p><strong>Workable with care:</strong> a short CD ladder for a portion of the fund, keeping at least one month liquid at all times.</p>
+<p><strong>Not suitable:</strong> stocks or stock funds. Emergencies correlate with recessions, which is precisely when markets fall &mdash; you would be selling at the worst possible moment. Also avoid anything with withdrawal penalties or a settlement delay.</p>
+<h2>Building it without stalling</h2>
+<p>A six-month fund is a large number when you are starting from nothing, and staring at the total is how people give up. Break it into stages instead.</p>
+<p><strong>Stage one:</strong> $1,000, or one month of essentials. This alone covers the majority of common emergencies &mdash; a car repair, an appliance failure, an insurance excess &mdash; and stops them becoming credit card debt.</p>
+<p><strong>Stage two:</strong> three months of essentials. At this point a job loss becomes a manageable problem rather than an immediate crisis.</p>
+<p><strong>Stage three:</strong> your full target. Reached gradually, often alongside other financial goals rather than instead of them.</p>
+<p>Windfalls accelerate this more than monthly discipline does. Tax refunds, bonuses, and gifts directed straight into the fund can compress a two-year build into one.</p>
+<h2>When to use it, and what happens next</h2>
+<p>The fund is for genuine emergencies: loss of income, urgent medical costs, essential home or car repairs, emergency travel. It is not for foreseeable expenses, opportunities, or things that are merely inconvenient to pay for otherwise. A predictable annual bill belongs in a sinking fund, saved for separately.</p>
+<p>When you do use it, that is the fund working as designed &mdash; not a failure. Rebuild it as the next priority once the situation stabilises, and treat the replenishment with the same automatic transfer that built it the first time.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-list"><div class="faq-item"><h3>How much should I have in an emergency fund?</h3><p>Three to six months of essential expenses suits most people. Go higher if you are self-employed, work on commission, have a single income supporting dependants, or work in a field where roles take a long time to find.</p></div><div class="faq-item"><h3>Should I build an emergency fund before paying off debt?</h3><p>Build a small starter buffer of around $1,000 first so an unexpected cost does not push you further into debt. Then attack high-interest debt, and return to completing the full fund afterwards.</p></div><div class="faq-item"><h3>Where should I keep my emergency fund?</h3><p>A high-yield savings account. It stays liquid, is protected by deposit insurance, and earns interest. Avoid investing it in stocks, since emergencies often coincide with market downturns.</p></div><div class="faq-item"><h3>Does an emergency fund include rent or mortgage?</h3><p>Yes. Housing is the largest essential expense for most households and belongs in the calculation. What you exclude is discretionary spending you would pause during a difficult month.</p></div></div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+
+function $v(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function $s(id){var e=document.getElementById(id);return e?e.value:'';}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function show(id,title,main,sub,color,grid,note){
+  var g='';
+  if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
+    return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
+  var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
+    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'line-height:1.6">'+note+'</div>'):'';
+  document.getElementById(id).innerHTML=
+    '<div class="res-title">'+title+'</div>'+
+    '<div class="res-main" style="background:'+(color||'#1f3b34')+'">'+
+      '<div class="rl">'+main[0]+'</div><div class="rv">'+main[1]+'</div>'+
+      (sub?'<div class="rsub">'+sub+'</div>':'')+
+    '</div>'+g+n;
+}
+
+function calcEF(){
+  var ess=$v('housing')+$v('food')+$v('transport')+$v('insurance')+$v('debt')+$v('otherexp');
+  var months=$v('months'),saved=$v('saved'),monthly=$v('monthly');
+  if(ess<=0||months<=0){return;}
+  var target=ess*months, gap=target-saved;
+  var pct=Math.min(100,saved/target*100);
+  var timeTxt='—';
+  if(gap<=0){timeTxt='Complete';}
+  else if(monthly>0){var m=Math.ceil(gap/monthly);timeTxt=Math.floor(m/12)+'y '+(m%12)+'m';}
+  var color = pct>=100?'#4d5e36':(pct>=50?'#b08237':'#bd6a3c');
+  var note;
+  if(gap<=0){note='Your emergency fund is fully funded at <strong>'+months+' months</strong> of essential expenses. Keep it in a high-yield savings account and leave it alone.';}
+  else{note='You need <strong>'+money(gap)+'</strong> more. If a full '+months+
+    '-month fund feels distant, aim first at <strong>'+money(ess)+'</strong> &mdash; one month of essentials &mdash; which already covers most common emergencies.';}
+  show('ef-res','Your Emergency Fund',['Target Amount',money(target)],
+    months+' months of '+money(ess)+' essential expenses',color,
+    [['Monthly Essentials',money(ess)],['Still Needed',money(gap>0?gap:0)],
+     ['Progress',pct.toFixed(0)+'%'],['Time to Complete',timeTxt]],note);
+}
+</script>
+</body>
+</html>

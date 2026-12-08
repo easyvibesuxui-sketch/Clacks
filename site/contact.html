@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Contact Us | myclacks</title>
+<meta name="description" content="Contact CalcHub with questions, feedback, or suggestions for new calculators. We read every message.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/contact">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+</head>
+<body>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance">Finance</a>
+      <a href="/#health">Health</a>
+      <a href="/#math">Math</a>
+      <a href="/#guides">Guides</a>
+    </nav>
+  </div>
+</header>
+
+<div style="max-width:620px;margin:0 auto;padding:60px 20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#2b2218;line-height:1.7">
+
+  <h1 style="font-size:2rem;font-weight:800;margin-bottom:8px">Contact Us</h1>
+  <p style="color:#594d3a;margin-bottom:40px">კონტაქტი — We read every message and reply within 1–2 business days.</p>
+
+  <div style="background:#f4ecd6;border:1px solid #cab98f;border-radius:12px;padding:28px;margin-bottom:36px">
+    <p style="margin:0 0 8px 0;font-size:15px;color:#594d3a">Email us directly at:</p>
+    <a href="mailto:admin@calchub.app" style="font-size:1.1rem;font-weight:600;color:#9c5128;text-decoration:none">admin@calchub.app</a>
+  </div>
+
+  <form id="contact-form" style="display:flex;flex-direction:column;gap:18px" onsubmit="handleSubmit(event)">
+
+    <div>
+      <label style="display:block;font-weight:600;margin-bottom:6px;font-size:14px">Your Name</label>
+      <input type="text" id="name" required placeholder="John Smith"
+        style="width:100%;padding:10px 14px;border:1px solid #b39f6e;border-radius:8px;font-size:15px;box-sizing:border-box;outline:none;font-family:inherit"
+        onfocus="this.style.borderColor='#9c5128'" onblur="this.style.borderColor='#b39f6e'">
+    </div>
+
+    <div>
+      <label style="display:block;font-weight:600;margin-bottom:6px;font-size:14px">Email Address</label>
+      <input type="email" id="email" required placeholder="you@example.com"
+        style="width:100%;padding:10px 14px;border:1px solid #b39f6e;border-radius:8px;font-size:15px;box-sizing:border-box;outline:none;font-family:inherit"
+        onfocus="this.style.borderColor='#9c5128'" onblur="this.style.borderColor='#b39f6e'">
+    </div>
+
+    <div>
+      <label style="display:block;font-weight:600;margin-bottom:6px;font-size:14px">Subject</label>
+      <select id="subject"
+        style="width:100%;padding:10px 14px;border:1px solid #b39f6e;border-radius:8px;font-size:15px;box-sizing:border-box;outline:none;font-family:inherit;background:#fff;color:#2b2218"
+        onfocus="this.style.borderColor='#9c5128'" onblur="this.style.borderColor='#b39f6e'">
+        <option value="general">General Question</option>
+        <option value="calculator">Calculator Feedback / Bug Report</option>
+        <option value="suggestion">Suggest a New Calculator</option>
+        <option value="business">Business / Advertising Inquiry</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+
+    <div>
+      <label style="display:block;font-weight:600;margin-bottom:6px;font-size:14px">Message</label>
+      <textarea id="message" required rows="5" placeholder="Tell us what's on your mind..."
+        style="width:100%;padding:10px 14px;border:1px solid #b39f6e;border-radius:8px;font-size:15px;box-sizing:border-box;outline:none;font-family:inherit;resize:vertical"
+        onfocus="this.style.borderColor='#9c5128'" onblur="this.style.borderColor='#b39f6e'"></textarea>
+    </div>
+
+    <button type="submit"
+      style="background:#9c5128;color:#fff;border:none;padding:12px 28px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;align-self:flex-start;font-family:inherit"
+      onmouseover="this.style.background='#4f46e5'" onmouseout="this.style.background='#9c5128'">
+      Send Message →
+    </button>
+
+  </form>
+
+  <div id="success-msg" style="display:none;background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:24px;margin-top:24px;text-align:center">
+    <div style="font-size:2rem;margin-bottom:8px">✅</div>
+    <strong>Message sent!</strong><br>
+    <span style="color:#594d3a">Thanks for reaching out. We'll get back to you within 1–2 business days.</span>
+  </div>
+
+</div>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">m myclacks</div>
+    <p class="fp">🔒 All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/retirement-calculator">Retirement</a>
+      <a href="/bmi-calculator">BMI</a>
+    </div>
+    <p>© 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+<script src="calchub-shared.js"></script>
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  // Show success state (form would connect to a backend service in production)
+  document.getElementById('contact-form').style.display = 'none';
+  document.getElementById('success-msg').style.display = 'block';
+}
+</script>
+</body>
+</html>

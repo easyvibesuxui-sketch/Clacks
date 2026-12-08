@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>myclacks — Free Online Calculators Mortgage, Tax, BMI</title>
+<meta name="description" content="Free online calculators for mortgage, loan, compound interest, retirement, income tax, salary, BMI, percentage and credit card payoff. Works in 14 languages. No signup required.">
+<meta name="keywords" content="free online calculator, mortgage calculator, loan calculator, tax calculator, BMI calculator, salary calculator, percentage calculator, retirement calculator, compound interest calculator, credit card payoff calculator">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/">
+<meta name="google-site-verification" content="fO3vMdZbJlOtiGWPUqfXy2Q3WvQqMbU82O7XggVvlNw">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://myclacks.com/">
+<meta property="og:title" content="myclacks — Free Online Calculators Mortgage, Tax, BMI">
+<meta property="og:description" content="Free, fast & private calculators for mortgage, loan, tax, BMI, salary, retirement and more. Works in 14 languages. No signup needed.">
+<meta property="og:image" content="https://myclacks.com/favicon.png">
+<meta property="og:site_name" content="myclacks">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="myclacks — Free Online Calculators">
+<meta name="twitter:description" content="Free, fast & private calculators for mortgage, loan, tax, BMI, salary, retirement and more. Works in 14 languages.">
+<meta name="twitter:image" content="https://myclacks.com/favicon.png">
+
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://myclacks.com/#website",
+      "name": "myclacks",
+      "url": "https://myclacks.com/",
+      "description": "Free online calculators for mortgage, loan, BMI, tax, retirement, compound interest, salary, percentage, and credit card payoff. Works in 14 languages.",
+      "inLanguage": ["en","fr","de","es","it","nl","pl","cs","ru","uk","bg","hr"],
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://myclacks.com/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://myclacks.com/#organization",
+      "name": "myclacks",
+      "url": "https://myclacks.com/",
+      "logo": "https://myclacks.com/favicon.png",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "url": "https://myclacks.com/contact"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://myclacks.com/#calculators",
+      "name": "Free Online Calculators",
+      "description": "A suite of free financial and health calculators",
+      "numberOfItems": 9,
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"Mortgage Calculator","url":"https://myclacks.com/mortgage-calculator"},
+        {"@type":"ListItem","position":2,"name":"Loan Calculator","url":"https://myclacks.com/loan-calculator"},
+        {"@type":"ListItem","position":3,"name":"Compound Interest Calculator","url":"https://myclacks.com/compound-interest-calculator"},
+        {"@type":"ListItem","position":4,"name":"Retirement Calculator","url":"https://myclacks.com/retirement-calculator"},
+        {"@type":"ListItem","position":5,"name":"Tax Calculator","url":"https://myclacks.com/tax-calculator"},
+        {"@type":"ListItem","position":6,"name":"Salary Calculator","url":"https://myclacks.com/salary-calculator"},
+        {"@type":"ListItem","position":7,"name":"Percentage Calculator","url":"https://myclacks.com/percentage-calculator"},
+        {"@type":"ListItem","position":8,"name":"BMI Calculator","url":"https://myclacks.com/bmi-calculator"},
+        {"@type":"ListItem","position":9,"name":"Credit Card Payoff Calculator","url":"https://myclacks.com/credit-card-payoff"}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="#finance" data-key="navFin">Finance</a>
+      <a href="#health" data-key="navHlt">Health</a>
+      <a href="#math" data-key="navMth">Math</a>
+      <a href="#guides">Guides</a>
+    </nav>
+    <div class="hdr-right">
+      <div class="lang-wrap">
+        <button class="lang-btn" onclick="toggleMenu()"><span id="cf">🇺🇸</span><span id="cn">English</span><span style="opacity:.5;font-size:11px">▾</span></button>
+        <div class="lang-menu" id="lang-menu">
+          <div class="lang-opt" onclick="setLang('en','🇺🇸')"><span class="flg">🇺🇸</span> English (US)</div>
+          <div class="lang-opt" onclick="setLang('en-CA','🇨🇦')"><span class="flg">🇨🇦</span> English (Canada)</div>
+          <div class="lang-opt" onclick="setLang('en-GB','🇬🇧')"><span class="flg">🇬🇧</span> English (UK)</div>
+          <div class="lang-div"></div>
+          <div class="lang-opt" onclick="setLang('fr','🇫🇷')"><span class="flg">🇫🇷</span> Français</div>
+          <div class="lang-opt" onclick="setLang('de','🇩🇪')"><span class="flg">🇩🇪</span> Deutsch</div>
+          <div class="lang-opt" onclick="setLang('es','🇪🇸')"><span class="flg">🇪🇸</span> Español</div>
+          <div class="lang-opt" onclick="setLang('it','🇮🇹')"><span class="flg">🇮🇹</span> Italiano</div>
+          <div class="lang-opt" onclick="setLang('nl','🇳🇱')"><span class="flg">🇳🇱</span> Nederlands</div>
+          <div class="lang-div"></div>
+          <div class="lang-opt" onclick="setLang('pl','🇵🇱')"><span class="flg">🇵🇱</span> Polski</div>
+          <div class="lang-opt" onclick="setLang('cs','🇨🇿')"><span class="flg">🇨🇿</span> Čeština</div>
+          <div class="lang-opt" onclick="setLang('ru','🇷🇺')"><span class="flg">🇷🇺</span> Русский</div>
+          <div class="lang-opt" onclick="setLang('uk','🇺🇦')"><span class="flg">🇺🇦</span> Українська</div>
+          <div class="lang-opt" onclick="setLang('bg','🇧🇬')"><span class="flg">🇧🇬</span> Български</div>
+          <div class="lang-opt" onclick="setLang('hr','🇭🇷')"><span class="flg">🇭🇷</span> Hrvatski</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-orb-1"></div>
+  <div class="hero-orb-2"></div>
+  <div class="hero-orb-3"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span><span data-key="heroBadge">Free · No Signup</span></div>
+    <h1 data-key="heroTitle">Smart Financial Calculators</h1>
+    <p data-key="heroDesc">Free, fast &amp; private — all calculations run in your browser.</p>
+    <a class="hero-cta" href="#finance" data-key="heroCta">Explore Tools <span aria-hidden="true">→</span></a>
+    <div class="hero-stats">
+      <div class="stat"><span class="num">9+</span><span class="lbl" data-key="statTools">Free Tools</span></div>
+      <div class="divider"></div>
+      <div class="stat"><span class="num">14</span><span class="lbl" data-key="statLangs">Languages</span></div>
+      <div class="divider"></div>
+      <div class="stat"><span class="num">100%</span><span class="lbl" data-key="statPrivate">Private</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ad-wrap" style="padding:10px 24px"><div class="ad-slot ad-banner"></div></div>
+
+<!-- FINANCE -->
+<div class="sec reveal" id="finance">
+  <div class="sec-hd">
+    <h2 class="sec-title">💰 <span data-key="secFinance">Finance Calculators</span></h2>
+    
+  </div>
+  <div class="tools-grid">
+    <a class="tool-card" href="/mortgage-calculator">
+      <div class="t-icon fi">🏠</div>
+      <div class="t-body"><div class="t-name" data-key="toolMortgage">Mortgage Calculator</div><div class="t-desc" data-key="descMortgage">Monthly payments, total interest, amortization.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/credit-card-payoff">
+      <div class="t-icon fi">💳</div>
+      <div class="t-body"><div class="t-name" data-key="toolCreditcard">Credit Card Payoff</div><div class="t-desc" data-key="descCreditcard">Debt-free date and total interest paid.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/loan-calculator">
+      <div class="t-icon fi">💰</div>
+      <div class="t-body"><div class="t-name" data-key="toolLoan">Loan Calculator</div><div class="t-desc" data-key="descLoan">Personal, auto &amp; student loan payments.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/compound-interest-calculator">
+      <div class="t-icon fi">📈</div>
+      <div class="t-body"><div class="t-name" data-key="toolCompound">Compound Interest</div><div class="t-desc" data-key="descCompound">Watch your investments grow over time.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/retirement-calculator">
+      <div class="t-icon fi">👴</div>
+      <div class="t-body"><div class="t-name" data-key="toolRetirement">Retirement Calculator</div><div class="t-desc" data-key="descRetirement">Plan your 401k, IRA and savings goals.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/tax-calculator">
+      <div class="t-icon fi">📋</div>
+      <div class="t-body"><div class="t-name" data-key="toolTax">Tax Calculator</div><div class="t-desc" data-key="descTax">Estimate income tax and paycheck.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/salary-calculator">
+      <div class="t-icon fi">💼</div>
+      <div class="t-body"><div class="t-name" data-key="toolSalary">Salary Calculator</div><div class="t-desc" data-key="descSalary">Hourly to annual, gross to net.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/annual-income-calculator">
+      <div class="t-icon fi">&#128181;</div>
+      <div class="t-body"><div class="t-name">Annual Income Calculator</div><div class="t-desc">Hourly wage to yearly pay.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/dti-calculator">
+      <div class="t-icon fi">📊</div>
+      <div class="t-body"><div class="t-name">Debt-to-Income Calculator</div><div class="t-desc">Front-end &amp; back-end DTI ratio.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/percentage-calculator">
+      <div class="t-icon mi">%</div>
+      <div class="t-body"><div class="t-name" data-key="toolPercent">Percentage Calculator</div><div class="t-desc" data-key="descPercent">Discount, tip, increase and tax.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/car-loan-calculator">
+      <div class="t-icon fi">&#128663;</div>
+      <div class="t-body"><div class="t-name">Car Loan Calculator</div><div class="t-desc">Auto payment, interest and true cost.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/student-loan-calculator">
+      <div class="t-icon fi">&#127891;</div>
+      <div class="t-body"><div class="t-name">Student Loan Calculator</div><div class="t-desc">Payment, payoff date and extra payments.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/amortization-calculator">
+      <div class="t-icon fi">&#128203;</div>
+      <div class="t-body"><div class="t-name">Amortization Calculator</div><div class="t-desc">Full principal and interest schedule.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/refinance-calculator">
+      <div class="t-icon fi">&#128260;</div>
+      <div class="t-body"><div class="t-name">Refinance Calculator</div><div class="t-desc">Break-even point and lifetime savings.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/down-payment-calculator">
+      <div class="t-icon fi">&#127974;</div>
+      <div class="t-body"><div class="t-name">Down Payment Calculator</div><div class="t-desc">Cash needed at closing and PMI.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/rent-vs-buy-calculator">
+      <div class="t-icon fi">&#9878;</div>
+      <div class="t-body"><div class="t-name">Rent vs Buy Calculator</div><div class="t-desc">The honest cost comparison over time.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/emergency-fund-calculator">
+      <div class="t-icon fi">&#128737;</div>
+      <div class="t-body"><div class="t-name">Emergency Fund Calculator</div><div class="t-desc">How many months of cash you need.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/savings-goal-calculator">
+      <div class="t-icon fi">&#127919;</div>
+      <div class="t-body"><div class="t-name">Savings Goal Calculator</div><div class="t-desc">What to set aside each month.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/cd-calculator">
+      <div class="t-icon fi">&#127974;</div>
+      <div class="t-body"><div class="t-name">CD Calculator</div><div class="t-desc">Certificate of deposit maturity value.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/roi-calculator">
+      <div class="t-icon fi">&#128200;</div>
+      <div class="t-body"><div class="t-name">ROI Calculator</div><div class="t-desc">Return on investment and annualised rate.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/simple-interest-calculator">
+      <div class="t-icon fi">&#128181;</div>
+      <div class="t-body"><div class="t-name">Simple Interest Calculator</div><div class="t-desc">The I = P x R x T formula.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/inflation-calculator">
+      <div class="t-icon fi">&#128201;</div>
+      <div class="t-body"><div class="t-name">Inflation Calculator</div><div class="t-desc">What your money will really buy.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/net-worth-calculator">
+      <div class="t-icon fi">&#128188;</div>
+      <div class="t-body"><div class="t-name">Net Worth Calculator</div><div class="t-desc">Assets minus liabilities, broken down.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+
+  </div>
+</div>
+
+<!-- HEALTH -->
+<div class="sec reveal" id="health" style="padding-top:36px">
+  <div class="sec-hd"><h2 class="sec-title">🏥 <span data-key="secHealth">Health Calculators</span></h2></div>
+  <div class="tools-grid">
+    <a class="tool-card" href="/bmi-calculator">
+      <div class="t-icon hi">⚖️</div>
+      <div class="t-body"><div class="t-name" data-key="toolBmi">BMI / TDEE Calculator</div><div class="t-desc" data-key="descBmi">Body mass index and daily calorie needs.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/calorie-calculator">
+      <div class="t-icon hi">&#128293;</div>
+      <div class="t-body"><div class="t-name">Calorie Calculator (TDEE)</div><div class="t-desc">Daily calorie needs for your goal.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/bmr-calculator">
+      <div class="t-icon hi">&#128168;</div>
+      <div class="t-body"><div class="t-name">BMR Calculator</div><div class="t-desc">Calories burned at complete rest.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/macro-calculator">
+      <div class="t-icon hi">&#127859;</div>
+      <div class="t-body"><div class="t-name">Macro Calculator</div><div class="t-desc">Protein, carbs and fat in grams.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/protein-intake-calculator">
+      <div class="t-icon hi">&#129385;</div>
+      <div class="t-body"><div class="t-name">Protein Intake Calculator</div><div class="t-desc">Your daily protein target.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/body-fat-calculator">
+      <div class="t-icon hi">&#128170;</div>
+      <div class="t-body"><div class="t-name">Body Fat Calculator</div><div class="t-desc">US Navy tape-measure estimate.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/ideal-weight-calculator">
+      <div class="t-icon hi">&#127919;</div>
+      <div class="t-body"><div class="t-name">Ideal Weight Calculator</div><div class="t-desc">Healthy ranges, and why they differ.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/water-intake-calculator">
+      <div class="t-icon hi">&#128167;</div>
+      <div class="t-body"><div class="t-name">Water Intake Calculator</div><div class="t-desc">Realistic daily hydration target.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/heart-rate-zone-calculator">
+      <div class="t-icon hi">&#10084;</div>
+      <div class="t-body"><div class="t-name">Heart Rate Zone Calculator</div><div class="t-desc">Five training zones from your max HR.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+
+  </div>
+</div>
+
+<!-- MATH -->
+<div class="sec reveal" id="math" style="padding-top:36px">
+  <div class="sec-hd"><h2 class="sec-title">🔢 Math</h2></div>
+  <div class="tools-grid">
+    <a class="tool-card" href="/percentage-calculator">
+      <div class="t-icon mi">%</div>
+      <div class="t-body"><div class="t-name" data-key="toolPercent">Percentage Calculator</div><div class="t-desc" data-key="descPercent">Discount, tip, increase and tax.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/tip-calculator">
+      <div class="t-icon mi">&#127869;</div>
+      <div class="t-body"><div class="t-name">Tip Calculator</div><div class="t-desc">Gratuity and per-person split.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/sales-tax-calculator">
+      <div class="t-icon mi">&#129534;</div>
+      <div class="t-body"><div class="t-name">Sales Tax Calculator</div><div class="t-desc">Add tax or work backwards from a total.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/discount-calculator">
+      <div class="t-icon mi">&#127991;</div>
+      <div class="t-body"><div class="t-name">Discount Calculator</div><div class="t-desc">Sale price and stacked discounts.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/average-calculator">
+      <div class="t-icon mi">&#128207;</div>
+      <div class="t-body"><div class="t-name">Average Calculator</div><div class="t-desc">Mean, median, mode and range.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/standard-deviation-calculator">
+      <div class="t-icon mi">&#128202;</div>
+      <div class="t-body"><div class="t-name">Standard Deviation Calculator</div><div class="t-desc">Sample, population and variance.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/sample-size-calculator">
+      <div class="t-icon mi">&#128202;</div>
+      <div class="t-body"><div class="t-name">Sample Size Calculator</div><div class="t-desc">From std. deviation or proportion.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/fraction-calculator">
+      <div class="t-icon mi">&#189;</div>
+      <div class="t-body"><div class="t-name">Fraction Calculator</div><div class="t-desc">Add, subtract, multiply and divide.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/ratio-calculator">
+      <div class="t-icon mi">&#9878;</div>
+      <div class="t-body"><div class="t-name">Ratio Calculator</div><div class="t-desc">Simplify, scale and solve proportions.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/gpa-calculator">
+      <div class="t-icon mi">&#127891;</div>
+      <div class="t-body"><div class="t-name">GPA Calculator</div><div class="t-desc">Weighted average by credit hours.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+    <a class="tool-card" href="/age-calculator">
+      <div class="t-icon mi">&#127874;</div>
+      <div class="t-body"><div class="t-name">Age Calculator</div><div class="t-desc">Exact age in years, days and minutes.</div></div>
+      <span class="t-arrow">&rarr;</span>
+    </a>
+
+  </div>
+</div>
+
+<!-- GUIDES -->
+<div class="sec reveal" id="guides" style="padding-top:36px">
+  <div class="sec-hd"><h2 class="sec-title">📖 Guides &amp; Articles</h2></div>
+  <div class="tools-grid">
+    <a class="tool-card" href="/guides/how-much-house-can-i-afford-100k-salary"><div class="t-icon fi">🏠</div><div class="t-body"><div class="t-name">How Much House on a $100k Salary?</div><div class="t-desc">The exact affordability math.</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/guides/is-refinancing-your-mortgage-worth-it-2026"><div class="t-icon fi">🏦</div><div class="t-body"><div class="t-name">Is Refinancing Worth It in 2026?</div><div class="t-desc">The break-even calculation.</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/guides/personal-loan-vs-credit-card-debt-consolidation"><div class="t-icon fi">💳</div><div class="t-body"><div class="t-name">Personal Loan vs Credit Card</div><div class="t-desc">Which consolidation is cheaper.</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/guides/how-much-to-retire-at-55-60-65"><div class="t-icon fi">👴</div><div class="t-body"><div class="t-name">Retire at 55, 60, or 65?</div><div class="t-desc">Nest-egg targets by age.</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/guides/roth-ira-vs-401k-where-to-start"><div class="t-icon fi">📈</div><div class="t-body"><div class="t-name">Roth IRA vs 401(k)</div><div class="t-desc">Where your first dollars go.</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/guides/50-30-20-budget-rule-explained"><div class="t-icon fi">🧮</div><div class="t-body"><div class="t-name">The 50/30/20 Budget Rule</div><div class="t-desc">And why it breaks on low income.</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/guides/gross-vs-net-pay-real-take-home"><div class="t-icon fi">💵</div><div class="t-body"><div class="t-name">Gross vs Net Pay</div><div class="t-desc">Your real take-home explained.</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/guides/credit-score-needed-to-buy-a-house-2026"><div class="t-icon fi">📋</div><div class="t-body"><div class="t-name">Credit Score to Buy a House</div><div class="t-desc">What each loan type needs.</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/guides/high-yield-savings-vs-cd-vs-money-market-2026"><div class="t-icon fi">🏆</div><div class="t-body"><div class="t-name">HYSA vs CD vs Money Market</div><div class="t-desc">Where to park cash in 2026.</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/guides/biweekly-mortgage-payments-worth-it"><div class="t-icon fi">🗓️</div><div class="t-body"><div class="t-name">Biweekly Mortgage Payments</div><div class="t-desc">Do they really save money?</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/guides/how-to-pay-off-credit-card-debt">
+      <div class="t-icon fi">💳</div>
+      <div class="t-body"><div class="t-name">How to Pay Off Credit Card Debt Fast</div><div class="t-desc">Avalanche vs snowball method, balance transfers, and your debt-free date.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/guides/how-to-calculate-mortgage-payment">
+      <div class="t-icon fi">🏠</div>
+      <div class="t-body"><div class="t-name">How to Calculate Your Mortgage Payment</div><div class="t-desc">The formula, PITI breakdown, 30 vs 15-year, and how to lower your payment.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/guides/how-much-to-save-for-retirement">
+      <div class="t-icon fi">👴</div>
+      <div class="t-body"><div class="t-name">How Much Do You Need to Retire?</div><div class="t-desc">The 4% rule, savings targets by age, and how to catch up if you're behind.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/guides/what-is-a-healthy-bmi">
+      <div class="t-icon hi">⚖️</div>
+      <div class="t-body"><div class="t-name">What Is a Healthy BMI?</div><div class="t-desc">BMI chart, healthy weight by height, BMI limitations, and what else to measure.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/guides/average-ceo-salary">
+      <div class="t-icon fi">💼</div>
+      <div class="t-body"><div class="t-name">Average CEO Salary in 2026</div><div class="t-desc">Realistic CEO pay by company size, industry, and state — from small business to Fortune 500.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/guides/what-is-a-good-credit-score">
+      <div class="t-icon fi">💳</div>
+      <div class="t-body"><div class="t-name">What Is a Good Credit Score?</div><div class="t-desc">Credit score ranges, what they mean for loans, and proven ways to improve your number.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/guides/how-much-house-can-i-afford">
+      <div class="t-icon fi">🏠</div>
+      <div class="t-body"><div class="t-name">How Much House Can I Afford?</div><div class="t-desc">The 28/36 rule, what lenders actually approve, and the costs first-time buyers forget.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/guides/average-american-salary">
+      <div class="t-icon fi">📊</div>
+      <div class="t-body"><div class="t-name">Average American Salary in 2026</div><div class="t-desc">Median income by age, state, education level, and occupation — how does your pay compare?</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/guides/how-much-should-i-have-in-savings">
+      <div class="t-icon fi">🏦</div>
+      <div class="t-body"><div class="t-name">How Much Should I Have in Savings?</div><div class="t-desc">Savings benchmarks by age, emergency fund targets, and the savings rate that actually matters.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/guides/what-is-debt-to-income-ratio">
+      <div class="t-icon fi">📉</div>
+      <div class="t-body"><div class="t-name">What Is Debt-to-Income Ratio?</div><div class="t-desc">How to calculate your DTI, what lenders want to see, and how to lower it before applying.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/guides/how-to-calculate-net-worth">
+      <div class="t-icon fi">💰</div>
+      <div class="t-body"><div class="t-name">How to Calculate Your Net Worth</div><div class="t-desc">Assets vs. liabilities, average net worth by age, and how to track your financial progress.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/guides/what-is-a-good-salary">
+      <div class="t-icon fi">💵</div>
+      <div class="t-body"><div class="t-name">What Is a Good Salary in 2026?</div><div class="t-desc">Comfortable salary by city and life stage — what you actually need to live well.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/guides/how-many-calories-should-i-eat">
+      <div class="t-icon hi">🍎</div>
+      <div class="t-body"><div class="t-name">How Many Calories Should I Eat?</div><div class="t-desc">Calculate your TDEE and daily calorie target for weight loss, maintenance, or gain.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/guides/how-to-calculate-income-tax">
+      <div class="t-icon fi">📋</div>
+      <div class="t-body"><div class="t-name">How to Calculate Income Tax</div><div class="t-desc">2026 tax brackets explained, marginal vs. effective rate, and how deductions reduce your bill.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/guides/how-to-build-emergency-fund">
+      <div class="t-icon fi">🛡️</div>
+      <div class="t-body"><div class="t-name">How to Build an Emergency Fund</div><div class="t-desc">How much to save, where to keep it, and how to get there faster even on a tight budget.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/guides/how-compound-interest-works">
+      <div class="t-icon fi">📈</div>
+      <div class="t-body"><div class="t-name">How Compound Interest Works</div><div class="t-desc">The math that makes savings grow exponentially — and works against you with debt.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/guides/how-to-negotiate-salary">
+      <div class="t-icon fi">🤝</div>
+      <div class="t-body"><div class="t-name">How to Negotiate Your Salary</div><div class="t-desc">Scripts, tactics, and what really works — for job offers and raise conversations.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/guides/rent-vs-buy-a-home">
+      <div class="t-icon fi">🏠</div>
+      <div class="t-body"><div class="t-name">Rent vs. Buy: The Honest Math</div><div class="t-desc">Everyone says buying beats renting. Here's what the numbers actually say.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/guides/how-to-start-investing-with-little-money">
+      <div class="t-icon fi">📈</div>
+      <div class="t-body"><div class="t-name">How to Start Investing With Little Money</div><div class="t-desc">$50/month beats waiting years to start with $500/month. Here's how to begin now.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/guides/true-cost-of-owning-a-car">
+      <div class="t-icon fi">🚗</div>
+      <div class="t-body"><div class="t-name">The True Cost of Owning a Car</div><div class="t-desc">The payment is just the start. Your car probably costs $1,000+/month all-in.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/guides/why-your-budget-keeps-failing">
+      <div class="t-icon fi">📊</div>
+      <div class="t-body"><div class="t-name">Why Your Budget Keeps Failing</div><div class="t-desc">It's not a willpower problem. Here's the real reason — and a simpler system.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/guides/how-to-build-credit-from-scratch">
+      <div class="t-icon fi">💳</div>
+      <div class="t-body"><div class="t-name">How to Build Credit From Scratch</div><div class="t-desc">No credit history? Step-by-step guide to a solid score starting from zero.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+    <a class="tool-card" href="/guides/how-to-make-extra-money-on-the-side">
+      <div class="t-icon fi">💰</div>
+      <div class="t-body"><div class="t-name">How to Make Extra Money on the Side</div><div class="t-desc">Side income ranked by real hourly rate — not hype. What's actually worth your time.</div></div>
+      <span class="t-arrow">→</span>
+    </a>
+  </div>
+</div>
+
+<div class="ad-wrap" style="padding-top:36px;padding-bottom:16px"><div class="ad-slot ad-banner"></div></div>
+
+<section class="info-sec">
+  <h2>Free Online Calculators — Fast, Private &amp; Accurate</h2>
+  <p>myclacks provides free, browser-based financial and health calculators that work instantly without any sign-up, download, or data collection. Every calculation runs entirely on your device — your numbers never leave your browser.</p>
+  <p>Whether you're planning a home purchase, paying down debt, estimating your taxes, or tracking your retirement savings, our tools give you clear, accurate answers in seconds. Available in 14 languages for users across the US, EU, Canada, and beyond.</p>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">m myclacks</div>
+    <p class="fp"><span class="lk">🔒</span><span data-key="footerPrivacy">All calculations are performed locally in your browser. We never store your data.</span></p>
+    <div class="flinks">
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/compound-interest-calculator">Compound Interest</a>
+      <a href="/retirement-calculator">Retirement</a>
+      <a href="/tax-calculator">Tax</a>
+      <a href="/salary-calculator">Salary</a>
+      <a href="/percentage-calculator">Percentage</a>
+      <a href="/bmi-calculator">BMI</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+    </div>
+    <p data-key="footerCopy">© 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@latest/dist/motion.js"></script>
+<script src="calchub-shared.js"></script>
+</body>
+</html>

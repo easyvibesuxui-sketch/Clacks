@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Mortgage Calculator — Monthly Payment, Interest &amp; Amortization</title>
+<meta name="description" content="Free mortgage calculator. Instantly calculate your monthly payment, total interest paid, and full amortization schedule. Works for 30-year, 15-year, and adjustable loans.">
+<meta name="keywords" content="mortgage calculator, home loan calculator, monthly mortgage payment, amortization calculator, mortgage interest calculator">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/mortgage-calculator">
+<link rel="stylesheet" href="calchub-shared.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FinancialProduct","name":"Mortgage Calculator","description":"Calculate monthly mortgage payments, total interest, and amortization schedule.","provider":{"@type":"Organization","name":"myclacks","url":"https://myclacks.com"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Mortgage Calculator","url":"https://myclacks.com/mortgage-calculator","description":"Free mortgage calculator. Calculate monthly payments, total interest, and amortization schedule for any home loan.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is a mortgage payment calculated?","acceptedAnswer":{"@type":"Answer","text":"A mortgage payment is calculated using the principal, annual interest rate, and loan term. The formula uses compound interest to spread payments evenly across all months."}},{"@type":"Question","name":"What is a good mortgage interest rate?","acceptedAnswer":{"@type":"Answer","text":"A good mortgage rate varies by market conditions. As of 2026, rates for 30-year fixed mortgages range from 6-8%. Your credit score, down payment, and loan type all affect your rate."}},{"@type":"Question","name":"What is PMI and when do I need it?","acceptedAnswer":{"@type":"Answer","text":"Private Mortgage Insurance (PMI) is required when your down payment is less than 20% of the home price. It typically costs 0.5-1.5% of the loan amount per year."}}]}]}</script>
+</head>
+<body>
+
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance" class="active" data-key="navFin">Finance</a>
+      <a href="/#health" data-key="navHlt">Health</a>
+      <a href="/#math" data-key="navMth">Math</a>
+      <a href="/" data-key="navAll">All Tools</a>
+    </nav>
+    <div class="hdr-right"><div class="lang-wrap">
+      <button class="lang-btn" onclick="toggleMenu()"><span id="cf">🇺🇸</span><span id="cn">English</span><span style="opacity:.5;font-size:11px">▾</span></button>
+      <div class="lang-menu" id="lang-menu">
+        <div class="lang-opt" onclick="setLang('en','🇺🇸')"><span class="flg">🇺🇸</span> English (US)</div>
+        <div class="lang-opt" onclick="setLang('en-CA','🇨🇦')"><span class="flg">🇨🇦</span> English (Canada)</div>
+        <div class="lang-opt" onclick="setLang('en-GB','🇬🇧')"><span class="flg">🇬🇧</span> English (UK)</div>
+        <div class="lang-div"></div>
+        <div class="lang-opt" onclick="setLang('fr','🇫🇷')"><span class="flg">🇫🇷</span> Français</div>
+        <div class="lang-opt" onclick="setLang('de','🇩🇪')"><span class="flg">🇩🇪</span> Deutsch</div>
+        <div class="lang-opt" onclick="setLang('es','🇪🇸')"><span class="flg">🇪🇸</span> Español</div>
+        <div class="lang-opt" onclick="setLang('it','🇮🇹')"><span class="flg">🇮🇹</span> Italiano</div>
+        <div class="lang-opt" onclick="setLang('nl','🇳🇱')"><span class="flg">🇳🇱</span> Nederlands</div>
+        <div class="lang-div"></div>
+        <div class="lang-opt" onclick="setLang('pl','🇵🇱')"><span class="flg">🇵🇱</span> Polski</div>
+        <div class="lang-opt" onclick="setLang('cs','🇨🇿')"><span class="flg">🇨🇿</span> Čeština</div>
+        <div class="lang-opt" onclick="setLang('ru','🇷🇺')"><span class="flg">🇷🇺</span> Русский</div>
+        <div class="lang-opt" onclick="setLang('uk','🇺🇦')"><span class="flg">🇺🇦</span> Українська</div>
+        <div class="lang-opt" onclick="setLang('bg','🇧🇬')"><span class="flg">🇧🇬</span> Български</div>
+        <div class="lang-opt" onclick="setLang('hr','🇭🇷')"><span class="flg">🇭🇷</span> Hrvatski</div>
+      </div>
+    </div></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>🏠 <span data-key="toolMortgage">Mortgage Calculator</span> <em>— Free &amp; Instant</em></h1>
+        <p data-key="descMortgage">Monthly payments, total interest, amortization.</p>
+      </div>
+      <div class="hero-badge"><span class="dot"></span>No signup · 100% private</div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational estimates only.</strong> myclacks is an independent tool, not a financial advisor, lender, or tax preparer. Formulas are sourced from the IRS, Federal Reserve, and published research (see <a href="/about" style="color:#9c5128">About</a>). Verify important decisions with a qualified professional.</div></div>
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-blue">
+      <div class="chdr-icon">🏠</div>
+      <div><h2 data-key="toolMortgage">Mortgage Calculator</h2><p data-key="descMortgage">Monthly payments, total interest, amortization.</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label data-key="mLoanAmt">Loan Amount</label>
+          <div class="pw"><span class="pfx" id="ms1">$</span><input type="number" id="ma" value="300000" min="0"></div></div>
+        <div class="fg"><label data-key="mRate">Annual Interest Rate (%)</label>
+          <input type="number" id="mr" value="7.5" step="0.1" min="0" max="30"></div>
+        <div class="fg"><label data-key="mTerm">Loan Term (Years)</label>
+          <select id="mt"><option value="10">10 years</option><option value="15">15 years</option><option value="20">20 years</option><option value="25">25 years</option><option value="30" selected>30 years</option></select></div>
+        <div class="fg"><label data-key="mDown">Down Payment</label>
+          <div class="pw"><span class="pfx" id="ms2">$</span><input type="number" id="md" value="60000" min="0"></div></div>
+        <button class="cbtn" id="mbtn" onclick="calcMort()" data-key="btnCalc">Calculate</button>
+      </div>
+      <div class="cresults" id="mort-res">
+        <div class="res-empty"><span class="ei">🏠</span><span data-key="resEmpty">Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<!-- RELATED TOOLS -->
+<div class="sec" style="padding-top:0">
+  <div class="sec-hd"><h2 class="sec-title">🔗 Related Calculators</h2></div>
+  <div class="tools-grid">
+    <a class="tool-card" href="/loan-calculator"><div class="t-icon fi">💰</div><div class="t-body"><div class="t-name">Loan Calculator</div><div class="t-desc">Personal, auto &amp; student loans</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/credit-card-payoff"><div class="t-icon fi">💳</div><div class="t-body"><div class="t-name">Credit Card Payoff</div><div class="t-desc">Debt-free date &amp; total interest</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/compound-interest-calculator"><div class="t-icon fi">📈</div><div class="t-body"><div class="t-name">Compound Interest</div><div class="t-desc">Investment growth calculator</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/tax-calculator"><div class="t-icon fi">📋</div><div class="t-body"><div class="t-name">Tax Calculator</div><div class="t-desc">Estimate your take-home pay</div></div><span class="t-arrow">→</span></a>
+  </div>
+</div>
+
+<!-- INFO + FAQ -->
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<section class="info-sec">
+  <h2>How to Use This Mortgage Calculator</h2>
+  <p>Enter the home purchase price, your planned down payment, the annual interest rate your lender quoted, and your preferred loan term. Hit <strong>Calculate</strong> to instantly see three key numbers: your fixed monthly payment, the total interest you'll pay over the life of the loan, and a complete amortization breakdown showing how each payment splits between principal and interest.</p>
+  <p>The calculator uses the standard fixed-rate amortization formula. In the early years, the majority of each payment goes toward interest — not principal. As the balance shrinks, more of each payment chips away at the loan itself. This is why extra payments in year 1–5 save dramatically more interest than extra payments in year 20.</p>
+
+  <h2>Understanding Your Monthly Payment</h2>
+  <p>Your monthly mortgage payment (principal + interest) is just one part of your true housing cost. Most lenders collect three additional costs in the same payment via an escrow account:</p>
+  <ul style="padding-left:24px">
+    <li style="margin-bottom:6px"><strong>Property taxes:</strong> Typically 0.5–2% of home value per year, collected monthly. A $400,000 home at a 1.2% tax rate adds $400/month.</li>
+    <li style="margin-bottom:6px"><strong>Homeowner's insurance:</strong> Usually $1,000–$2,500/year ($83–$208/month) depending on location and coverage.</li>
+    <li style="margin-bottom:6px"><strong>PMI (Private Mortgage Insurance):</strong> Required if your down payment is under 20%. Typically 0.5–1.5% of the loan annually — on a $350,000 loan, that's $145–$438/month until you hit 20% equity.</li>
+  </ul>
+  <p>Add these to your P&I number for a realistic picture of what you'll actually owe each month.</p>
+
+  <h2>How Interest Rate Affects Your Total Cost</h2>
+  <p>Even small rate changes have enormous effects over a 30-year term. On a $350,000 loan, the difference between a 6.5% and 7.5% rate is about $214/month — but over 30 years, that's nearly $77,000 in additional interest paid. This is why improving your credit score before applying can be one of the highest-return financial moves you make. Moving from a 680 credit score to a 740 can drop your rate by 0.5–0.75%, easily saving $40,000–$60,000 on a typical mortgage.</p>
+
+  <h2>15-Year vs. 30-Year Mortgage</h2>
+  <p>The 30-year mortgage dominates because of its lower monthly payment — but the 15-year version wins on total cost by a wide margin. On a $300,000 loan at current rates, a 15-year mortgage might cost $2,100/month vs $1,800 for a 30-year — a $300 difference. But the 30-year borrower pays roughly $180,000 more in interest over the life of the loan. If you can comfortably handle the higher 15-year payment, the long-term savings are substantial.</p>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-list">
+    <div class="faq-item"><h3>What is PMI and when can I remove it?</h3><p>PMI protects the lender if you default when your equity is below 20%. You can request removal once you reach 20% equity through payments or appreciation. Under the Homeowners Protection Act, lenders must automatically cancel PMI when you reach 22% equity based on your original amortization schedule.</p></div>
+    <div class="faq-item"><h3>Should I pay extra on my mortgage?</h3><p>If your mortgage rate is above 5–6%, extra principal payments deliver a guaranteed return equal to your interest rate — often better than a savings account. Even one extra payment per year on a 30-year mortgage can cut 4–6 years off the loan and save tens of thousands in interest.</p></div>
+    <div class="faq-item"><h3>What credit score do I need for a mortgage?</h3><p>Conventional loans typically require a minimum 620 score, but you'll get the best rates with 740+. FHA loans accept scores as low as 580 with 3.5% down. The higher your score, the lower your rate — and the lower your rate, the more house you can afford.</p></div>
+    <div class="faq-item"><h3>How much down payment do I need?</h3><p>Conventional loans require as little as 3% down, FHA loans 3.5%, and VA/USDA loans can be 0% down for qualified buyers. However, putting down less than 20% means paying PMI. A 20% down payment eliminates PMI and lowers your monthly cost significantly.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">m myclacks</div>
+    <p class="fp"><span class="lk">🔒</span><span data-key="footerPrivacy">All calculations are performed locally in your browser. We never store your data.</span></p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/compound-interest-calculator">Compound Interest</a>
+      <a href="/retirement-calculator">Retirement</a>
+      <a href="/tax-calculator">Tax</a>
+      <a href="/salary-calculator">Salary</a>
+      <a href="/percentage-calculator">Percentage</a>
+      <a href="/bmi-calculator">BMI</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p data-key="footerCopy">© 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@latest/dist/motion.js"></script>
+<script src="calchub-shared.js"></script>
+<script>
+function calcMort(){
+  const t=T[curLang]||T.en;
+  const principal=parseFloat(document.getElementById('ma').value)||0;
+  const down=parseFloat(document.getElementById('md').value)||0;
+  const annualRate=parseFloat(document.getElementById('mr').value)||0;
+  const years=parseInt(document.getElementById('mt').value)||30;
+  const loan=principal-down;
+  if(loan<=0||annualRate<=0) return;
+  const r=annualRate/100/12,n=years*12;
+  const monthly=loan*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
+  const totalPaid=monthly*n,totalInterest=totalPaid-loan;
+  const intPct=Math.round(totalInterest/totalPaid*100);
+  const circ=2*Math.PI*44;
+  const dashOffset=circ*(1-intPct/100);
+  document.getElementById('mort-res').innerHTML=`
+    <div class="res-title">${t.mResTitle}</div>
+    <div class="res-main" style="background:#2f5349">
+      <div class="rl">${t.mMonthly}</div>
+      <div class="rv" id="mr-monthly">—</div>
+      <div class="rsub">${years} years · ${annualRate}% APR</div>
+    </div>
+    <div class="res-grid">
+      <div class="rb"><div class="rl">${t.mTotalInt}</div><div class="rv" id="mr-int">—</div></div>
+      <div class="rb"><div class="rl">${t.mTotalCost}</div><div class="rv" id="mr-cost">—</div></div>
+    </div>
+    <div class="donut-wrap">
+      <svg class="donut-svg" viewBox="0 0 96 96" width="96" height="96">
+        <circle cx="48" cy="48" r="44" fill="none" stroke="#cab98f" stroke-width="14"/>
+        <circle cx="48" cy="48" r="44" fill="none" stroke="#10B981" stroke-width="14" stroke-dasharray="${circ}" stroke-dashoffset="0" transform="rotate(-90 48 48)" stroke-linecap="round"/>
+        <circle id="donut-arc" cx="48" cy="48" r="44" fill="none" stroke="#9c5128" stroke-width="14" stroke-dasharray="${circ}" stroke-dashoffset="${circ}" transform="rotate(-90 48 48)" stroke-linecap="round" style="transition:stroke-dashoffset 1.2s cubic-bezier(.16,1,.3,1)"/>
+        <text x="48" y="44" text-anchor="middle" font-size="14" fill="#2b2218" font-weight="900" font-family="Inter,sans-serif">${intPct}%</text>
+        <text x="48" y="58" text-anchor="middle" font-size="9" fill="#8a795c" font-weight="700" font-family="Inter,sans-serif">INTEREST</text>
+      </svg>
+      <div class="donut-legend">
+        <div class="dl-item"><span class="dl-dot" style="background:#10B981"></span><div><div>${t.mLoanAmt}</div><div class="dl-amt">${fmt(loan,curLang)}</div></div></div>
+        <div class="dl-item"><span class="dl-dot" style="background:#9c5128"></span><div><div>${t.mTotalInt}</div><div class="dl-amt" id="mr-int2">—</div></div></div>
+      </div>
+    </div>`;
+  countUp(document.getElementById('mr-monthly'),monthly,curLang,800);
+  countUp(document.getElementById('mr-int'),totalInterest,curLang,900);
+  countUp(document.getElementById('mr-cost'),totalPaid+down,curLang,950);
+  countUp(document.getElementById('mr-int2'),totalInterest,curLang,900);
+  requestAnimationFrame(()=>{const arc=document.getElementById('donut-arc');if(arc)setTimeout(()=>arc.style.strokeDashoffset=dashOffset,60);});
+  if(typeof Motion!=='undefined'){const{animate,stagger}=Motion;animate('#mort-res .res-title,#mort-res .res-main,#mort-res .res-grid,#mort-res .donut-wrap',{opacity:[0,1],y:[18,0]},{duration:.4,delay:stagger(.07),easing:[.16,1,.3,1]});animate('#mbtn',{scale:[.96,1.02,1]},{duration:.4,easing:[.16,1,.3,1]});}
+}
+</script>
+</body>
+</html>

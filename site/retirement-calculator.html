@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Retirement Calculator — 401k, IRA &amp; Savings Goal Planner</title>
+<meta name="description" content="Free retirement calculator. See your projected retirement balance, monthly income using the 4% rule, and how employer match accelerates your savings. Plan your 401k and IRA.">
+<meta name="keywords" content="retirement calculator, 401k calculator, IRA calculator, retirement savings calculator, retirement planner, RRSP calculator">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/retirement-calculator">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Retirement Calculator","url":"https://myclacks.com/retirement-calculator","description":"Free retirement savings calculator. Find out if you are on track to retire comfortably based on your savings and goals.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much do I need to retire?","acceptedAnswer":{"@type":"Answer","text":"A common rule is to save 25x your annual expenses (the 4% rule). If you spend $50,000/year, you need $1.25 million saved to sustain withdrawals for 30+ years."}},{"@type":"Question","name":"When should I start saving for retirement?","acceptedAnswer":{"@type":"Answer","text":"The earlier the better due to compound interest. Starting at 25 vs 35 can result in twice the savings by retirement, even with the same monthly contributions."}},{"@type":"Question","name":"What is a 401k contribution limit?","acceptedAnswer":{"@type":"Answer","text":"In 2026, the 401k contribution limit is $23,500 per year ($31,000 if you are 50 or older with catch-up contributions). Employer matches do not count toward your limit."}}]}]}</script>
+</head>
+<body>
+
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance" class="active" data-key="navFin">Finance</a>
+      <a href="/#health" data-key="navHlt">Health</a>
+      <a href="/#math" data-key="navMth">Math</a>
+      <a href="/" data-key="navAll">All Tools</a>
+    </nav>
+    <div class="hdr-right"><div class="lang-wrap">
+      <button class="lang-btn" onclick="toggleMenu()"><span id="cf">🇺🇸</span><span id="cn">English</span><span style="opacity:.5;font-size:11px">▾</span></button>
+      <div class="lang-menu" id="lang-menu">
+        <div class="lang-opt" onclick="setLang('en','🇺🇸')"><span class="flg">🇺🇸</span> English (US)</div>
+        <div class="lang-opt" onclick="setLang('en-CA','🇨🇦')"><span class="flg">🇨🇦</span> English (Canada)</div>
+        <div class="lang-opt" onclick="setLang('en-GB','🇬🇧')"><span class="flg">🇬🇧</span> English (UK)</div>
+        <div class="lang-div"></div>
+        <div class="lang-opt" onclick="setLang('fr','🇫🇷')"><span class="flg">🇫🇷</span> Français</div>
+        <div class="lang-opt" onclick="setLang('de','🇩🇪')"><span class="flg">🇩🇪</span> Deutsch</div>
+        <div class="lang-opt" onclick="setLang('es','🇪🇸')"><span class="flg">🇪🇸</span> Español</div>
+        <div class="lang-opt" onclick="setLang('it','🇮🇹')"><span class="flg">🇮🇹</span> Italiano</div>
+        <div class="lang-opt" onclick="setLang('nl','🇳🇱')"><span class="flg">🇳🇱</span> Nederlands</div>
+        <div class="lang-div"></div>
+        <div class="lang-opt" onclick="setLang('pl','🇵🇱')"><span class="flg">🇵🇱</span> Polski</div>
+        <div class="lang-opt" onclick="setLang('cs','🇨🇿')"><span class="flg">🇨🇿</span> Čeština</div>
+        <div class="lang-opt" onclick="setLang('ru','🇷🇺')"><span class="flg">🇷🇺</span> Русский</div>
+        <div class="lang-opt" onclick="setLang('uk','🇺🇦')"><span class="flg">🇺🇦</span> Українська</div>
+        <div class="lang-opt" onclick="setLang('bg','🇧🇬')"><span class="flg">🇧🇬</span> Български</div>
+        <div class="lang-opt" onclick="setLang('hr','🇭🇷')"><span class="flg">🇭🇷</span> Hrvatski</div>
+      </div>
+    </div></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>👴 <span data-key="toolRetirement">Retirement Calculator</span> <em>— Plan Your Future</em></h1>
+        <p data-key="descRetirement">Plan your 401k, IRA and savings goals.</p>
+      </div>
+      <div class="hero-badge"><span class="dot"></span>No signup · 100% private</div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational estimates only.</strong> myclacks is an independent tool, not a financial advisor, lender, or tax preparer. Formulas are sourced from the IRS, Federal Reserve, and published research (see <a href="/about" style="color:#9c5128">About</a>). Verify important decisions with a qualified professional.</div></div>
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-purple">
+      <div class="chdr-icon">👴</div>
+      <div><h2 data-key="toolRetirement">Retirement Calculator</h2><p data-key="descRetirement">Plan your 401k, IRA and savings goals.</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="two-col">
+          <div class="fg"><label>Current Age</label><input type="number" id="rage" value="30" min="18" max="80"></div>
+          <div class="fg"><label>Retire At Age</label><input type="number" id="retage" value="65" min="40" max="90"></div>
+        </div>
+        <div class="fg"><label>Current Savings</label>
+          <div class="pw"><span class="pfx" id="rs1">$</span><input type="number" id="rsav" value="25000" min="0"></div></div>
+        <div class="fg"><label>Monthly Contribution</label>
+          <div class="pw"><span class="pfx" id="rs2">$</span><input type="number" id="rcon" value="800" min="0"></div></div>
+        <div class="fg"><label>Employer Match (%)</label>
+          <input type="number" id="rmatch" value="50" min="0" max="200"></div>
+        <div class="fg"><label>Expected Annual Return (%)</label>
+          <input type="number" id="rrate" value="7" step="0.1" min="0" max="30"></div>
+        <button class="cbtn cbtn-purple" id="rbtn2" onclick="calcRetirement()" data-key="btnCalc">Calculate</button>
+      </div>
+      <div class="cresults" id="retirement-res">
+        <div class="res-empty"><span class="ei">👴</span><span data-key="resEmpty">Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0">
+  <div class="sec-hd"><h2 class="sec-title">🔗 Related Calculators</h2></div>
+  <div class="tools-grid">
+    <a class="tool-card" href="/compound-interest-calculator"><div class="t-icon fi">📈</div><div class="t-body"><div class="t-name">Compound Interest</div><div class="t-desc">Investment growth projections</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/salary-calculator"><div class="t-icon fi">💼</div><div class="t-body"><div class="t-name">Salary Calculator</div><div class="t-desc">Know your take-home pay</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/tax-calculator"><div class="t-icon fi">📋</div><div class="t-body"><div class="t-name">Tax Calculator</div><div class="t-desc">Estimate your tax burden</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/mortgage-calculator"><div class="t-icon fi">🏠</div><div class="t-body"><div class="t-name">Mortgage Calculator</div><div class="t-desc">Biggest expense to plan around</div></div><span class="t-arrow">→</span></a>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<section class="info-sec">
+  <h2>How to Use This Retirement Calculator</h2>
+  <p>Enter your current age, target retirement age, current savings balance, monthly contribution, and expected annual return. The calculator projects your estimated portfolio value at retirement and shows whether you're on track to meet a chosen income goal. Adjust the inputs to model different scenarios — retiring earlier, saving more, or using a more conservative return assumption.</p>
+  <p>This calculator uses compound growth projections and standard retirement income rules of thumb. Results are estimates based on consistent inputs — real-world returns vary year to year. Use this as a planning tool, not a guarantee.</p>
+
+  <h2>The 4% Rule and How Much You Need</h2>
+  <p>A widely used guideline is the <strong>4% rule</strong>: in retirement, you can withdraw 4% of your portfolio per year with a high probability of your money lasting 30 years. To find your target retirement number, multiply your desired annual income by 25. Want $60,000/year in retirement? Target $1,500,000. Want $80,000/year? Target $2,000,000.</p>
+  <p>This rule originated from the Trinity Study (1998) which analyzed historical market returns. While not a guarantee, it has held up through most 30-year historical windows. Some planners now use 3.3%–3.5% for retirements longer than 30 years.</p>
+
+  <h2>Why Starting Early Matters More Than Saving More Later</h2>
+  <p>Investor A starts saving $300/month at 25 and stops at 35 — contributing for just 10 years ($36,000 total). Investor B starts at 35 and saves $300/month until age 65 — contributing for 30 years ($108,000 total). At retirement, with 8% average returns, Investor A ends up with more money. Why? Investor A's contributions had 30–40 years to compound. Time in the market consistently beats amount in the market.</p>
+
+  <h2>Employer Match — Never Leave It Behind</h2>
+  <p>If your employer offers a 401(k) match, contribute at least enough to capture the full match before doing anything else. A 50% match up to 6% of salary is effectively a 50% instant return on your investment — no market can consistently beat that. An employee earning $60,000 with a 3% match who doesn't contribute is leaving $1,800/year in free money on the table.</p>
+
+  <h2>Social Security in the Equation</h2>
+  <p>Social Security can cover a meaningful portion of retirement income — the average benefit in 2025 is about $1,900/month ($22,800/year). Delaying Social Security from age 62 to 70 increases your benefit by roughly 77%. If you're in good health, waiting often makes financial sense and reduces the amount you need to save personally.</p>
+
+  
+<h2>The two numbers that matter most</h2>
+<p>Retirement projections rest on assumptions, and two of them dominate everything else.</p>
+<p><strong>Your savings rate.</strong> Over long horizons this matters more than investment returns, because it is the input you fully control. Increasing contributions by a few percent of salary early in a career compounds into a very large difference by retirement.</p>
+<p><strong>Time.</strong> Money invested at 25 has forty years to compound; money invested at 45 has twenty. A modest amount started early routinely beats a much larger amount started later &mdash; which is the single strongest argument for starting before the numbers feel meaningful.</p>
+<h2>Why the return assumption deserves scepticism</h2>
+<p>Long-run stock market returns have historically averaged somewhere around 7&ndash;10% annually before inflation, but averages conceal a great deal. Real sequences include multi-year declines, and the order in which returns arrive matters enormously near retirement.</p>
+<p>This is <strong>sequence of returns risk</strong>: a large market fall in the first few years of drawing down a portfolio does far more damage than the same fall a decade later, because you are selling assets to fund living costs while prices are depressed. Two retirees with identical average returns can end up in very different positions depending purely on the order.</p>
+<p>The practical response is to hold several years of expenses in lower-volatility assets as you approach retirement, so you are not forced to sell equities during a downturn.</p>
+<h2>Inflation is the assumption people forget</h2>
+<p>A retirement target expressed in today's money is misleading. At 3% inflation, prices roughly double every 24 years &mdash; so a sum that sounds comfortable now buys about half as much in three decades.</p>
+<p>What matters is the <strong>real return</strong>: nominal return minus inflation. A 7% return during 3% inflation is 4% in purchasing power. Projections quoting nominal figures without adjusting look considerably more reassuring than they should.</p>
+<p>Any projection is a planning tool rather than a forecast. Revisit it every few years, adjust for what has actually happened, and treat the output as a direction of travel rather than a promise.</p>
+<h2>Frequently Asked Questions</h2>
+  <div class="faq-list">
+    <div class="faq-item"><h3>How much should I have saved at each age?</h3><p>Fidelity's benchmarks: 1× salary by 30, 3× by 40, 6× by 50, 8× by 60, 10× by 67. These are targets, not rules — someone starting late can still catch up with higher contributions, especially after kids are through college and the mortgage is paid down.</p></div>
+    <div class="faq-item"><h3>What rate of return should I use?</h3><p>Use 6–7% for a diversified portfolio that includes bonds, or 7–8% for a stock-heavy portfolio. Use 5–6% if you're conservative or within 10 years of retirement. Avoid using historical stock market averages (10%) as your base case — sequence-of-returns risk means the timing of downturns matters greatly near retirement.</p></div>
+    <div class="faq-item"><h3>Should I use a Roth or Traditional retirement account?</h3><p>Traditional contributions reduce your taxable income now; you pay taxes in retirement. Roth contributions are after-tax; withdrawals are tax-free. If you expect to be in a higher tax bracket in retirement, Roth wins. If you expect lower taxes in retirement, Traditional wins. Many advisors recommend having both for flexibility.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">m myclacks</div>
+    <p class="fp"><span class="lk">🔒</span><span data-key="footerPrivacy">All calculations are performed locally in your browser. We never store your data.</span></p>
+    <div class="flinks">
+      <a href="/">Home</a><a href="/mortgage-calculator">Mortgage</a><a href="/loan-calculator">Loan</a><a href="/compound-interest-calculator">Compound Interest</a><a href="/tax-calculator">Tax</a><a href="/salary-calculator">Salary</a><a href="/percentage-calculator">Percentage</a><a href="/bmi-calculator">BMI</a><a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p data-key="footerCopy">© 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@latest/dist/motion.js"></script>
+<script src="calchub-shared.js"></script>
+<script>
+function calcRetirement(){
+  const t=T[curLang]||T.en;
+  const curAge=parseInt(document.getElementById('rage').value)||30;
+  const retAge=parseInt(document.getElementById('retage').value)||65;
+  const curSav=parseFloat(document.getElementById('rsav').value)||0;
+  const monthly=parseFloat(document.getElementById('rcon').value)||0;
+  const matchPct=parseFloat(document.getElementById('rmatch').value)||0;
+  const rate=parseFloat(document.getElementById('rrate').value)||7;
+  if(retAge<=curAge) return;
+  const years=retAge-curAge;
+  const r=rate/100/12;
+  const months=years*12;
+  const employerMatch=monthly*(matchPct/100);
+  const totalMonthly=monthly+employerMatch;
+  const fvSavings=curSav*Math.pow(1+r,months);
+  const fvContrib=r>0?totalMonthly*((Math.pow(1+r,months)-1)/r):totalMonthly*months;
+  const total=fvSavings+fvContrib;
+  const totalContrib=curSav+totalMonthly*months;
+  const totalGrowth=total-totalContrib;
+  const monthlyIncome=total*0.04/12;
+  document.getElementById('retirement-res').innerHTML=`
+    <div class="res-title">Projected at Age ${retAge} (${years} years)</div>
+    <div class="res-main" style="background:#7C3AED">
+      <div class="rl">Retirement Balance</div>
+      <div class="rv" id="ret-bal">—</div>
+      <div class="rsub">📅 Monthly income (4% rule): <strong id="ret-inc">—</strong></div>
+    </div>
+    <div class="res-grid">
+      <div class="rb"><div class="rl">Your Contributions</div><div class="rv" id="ret-cont">—</div></div>
+      <div class="rb rb-green"><div class="rl">Investment Growth</div><div class="rv" id="ret-grow">—</div></div>
+    </div>
+    ${matchPct>0?`<div class="rb rb-orange" style="margin-top:10px"><div class="rl">💼 Employer Match Total</div><div class="rv">+${fmt(employerMatch*months,curLang)} over ${years} years</div></div>`:''}`;
+  countUp(document.getElementById('ret-bal'),total,curLang);
+  document.getElementById('ret-inc').textContent=fmt(monthlyIncome,curLang)+'/mo';
+  countUp(document.getElementById('ret-cont'),totalContrib,curLang);
+  countUp(document.getElementById('ret-grow'),totalGrowth,curLang);
+  if(typeof Motion!=='undefined'){const{animate,stagger}=Motion;animate('#retirement-res .res-title,#retirement-res .res-main,#retirement-res .res-grid',{opacity:[0,1],y:[18,0]},{duration:.4,delay:stagger(.07),easing:[.16,1,.3,1]});animate('#rbtn2',{scale:[.96,1.02,1]},{duration:.4,easing:[.16,1,.3,1]});}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Macro Calculator — Daily Protein, Carbs &amp; Fat Targets</title>
+<meta name="description" content="Free macro calculator. Get daily protein, carbohydrate, and fat targets in grams based on your calories and goal.">
+<meta name="keywords" content="macro calculator, macronutrient calculator, protein carbs fat, IIFYM">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/macro-calculator">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Macro Calculator", "url": "https://myclacks.com/macro-calculator", "description": "Free macro calculator. Get daily protein, carbohydrate, and fat targets in grams based on your calories and goal.", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much protein do I need per day?", "acceptedAnswer": {"@type": "Answer", "text": "Roughly 0.7-1.0 grams per pound of body weight for most active adults, with the higher end useful during fat loss to preserve muscle. Someone at 180 lb would target around 145-180 grams."}}, {"@type": "Question", "name": "What is the best macro split?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single best split. At matched calories and adequate protein, different carbohydrate and fat ratios produce broadly similar results. Choose the split you can adhere to consistently and that supports your training."}}, {"@type": "Question", "name": "Do I need to hit my macros exactly?", "acceptedAnswer": {"@type": "Answer", "text": "No. Within about 10 grams of protein and 50 calories of your target is close enough for any practical goal. Precision beyond that adds stress without adding results."}}, {"@type": "Question", "name": "Can I eat carbs and still lose fat?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Fat loss depends on being in a calorie deficit, not on avoiding any particular macronutrient. Carbohydrate intake affects training performance and appetite, not whether fat loss is possible."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance">Finance</a>
+      <a href="/#health" class="active">Health</a>
+      <a href="/#math">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#127859; Macro Calculator <em>free &amp; instant</em></h1>
+        <p>Protein, carbs and fat in grams</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For general information only.</strong> myclacks is not a medical provider. These estimates use population-level formulas and cannot account for your individual health. Speak with a doctor or registered dietitian before changing your diet or exercise.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-green">
+      <div class="chdr-icon">&#127859;</div>
+      <div><h2>Macro Calculator</h2><p>Protein, carbs and fat in grams</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Daily Calories</label><div class="pw pw-s"><input type="number" id="cals" value="2200" step="any"><span class="sfx">cal</span></div></div>
+        <div class="fg"><label>Body Weight</label><div class="pw pw-s"><input type="number" id="wt" value="180" step="any"><span class="sfx">lb</span></div></div>
+        <div class="fg"><label>Goal</label><select id="goal"><option value="loss">Fat loss</option><option value="maint" selected>Maintenance</option><option value="gain">Muscle gain</option></select></div>
+        <button class="cbtn" onclick="calcMacro()">Calculate</button>
+      </div>
+      <div class="cresults" id="mac-res">
+        <div class="res-empty"><span class="ei">&#127859;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0"><div class="sec-hd"><span class="sec-title">Related Calculators</span></div><div class="tools-grid"><a class="tool-card" href="/calorie-calculator"><div class="t-icon hi">&#128293;</div><div class="t-body"><div class="t-name">Calorie Calculator</div><div class="t-desc">Daily energy needs</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/protein-intake-calculator"><div class="t-icon hi">&#129385;</div><div class="t-body"><div class="t-name">Protein Intake</div><div class="t-desc">Daily protein target</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/bmr-calculator"><div class="t-icon hi">&#128168;</div><div class="t-body"><div class="t-name">BMR Calculator</div><div class="t-desc">Resting metabolism</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/bmi-calculator"><div class="t-icon hi">&#9878;</div><div class="t-body"><div class="t-name">BMI Calculator</div><div class="t-desc">Body mass index</div></div><span class="t-arrow">&rarr;</span></a></div></div>
+
+<section class="info-sec">
+<h2>What macros are and why they are split</h2>
+<p>Macronutrients are the three components of food that supply energy: protein, carbohydrate, and fat. Total calories determine whether you gain or lose weight; the split between macros influences what that change is made of, how full you feel, and how you perform.</p>
+<p>The energy values are fixed:</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>Protein: 4 cal/g &nbsp;&middot;&nbsp; Carbohydrate: 4 cal/g &nbsp;&middot;&nbsp; Fat: 9 cal/g</strong></p>
+<p>This calculator sets protein from your body weight, sets fat at a level sufficient for hormone function, and allocates the remaining calories to carbohydrate.</p>
+<h2>Why protein is anchored to body weight</h2>
+<p>Protein is the one macro worth setting first, and it is set per pound of body weight rather than as a percentage of calories. The reason is that your protein requirement depends on how much tissue you are maintaining, not on how much you happen to be eating.</p>
+<p>Common targets sit between <strong>0.7 and 1.0 grams per pound</strong> of body weight, with the higher end during fat loss. In a deficit, adequate protein is what preserves muscle while fat is lost &mdash; without it, a meaningful share of the weight lost comes from lean tissue. It is also the most satiating macronutrient, which makes a deficit easier to hold.</p>
+<p>For someone at 180 lb, that is roughly 145&ndash;180 grams daily. Spreading it across three or four meals appears to support muscle protein synthesis better than concentrating it in one.</p>
+<h2>Fat has a floor</h2>
+<p>Fat is not optional. It is required for hormone production, absorption of vitamins A, D, E, and K, and cell membrane structure. Very low fat intakes sustained over time are associated with hormonal disruption.</p>
+<p>A practical minimum is around <strong>0.3 grams per pound</strong> of body weight, or roughly 20&ndash;25% of total calories &mdash; whichever is higher. Going below that to make room for other macros is a false economy.</p>
+<h2>Carbohydrate fills the remainder</h2>
+<p>Once protein and fat are set, carbohydrate takes whatever calories are left. This is deliberate: carbohydrate is the most flexible macro, and the right amount depends heavily on how you train.</p>
+<p>Higher carbohydrate intakes support high-intensity and endurance training, where glycogen is the limiting fuel. Lower intakes suit sedentary days and some people simply prefer them for appetite reasons. Neither is inherently superior for weight change &mdash; studies comparing low-carb and low-fat diets at matched calories and protein generally find similar outcomes.</p>
+<p>The practical question is which split you can actually adhere to. A diet you follow imperfectly for a year beats a theoretically optimal one you abandon in three weeks.</p>
+<h2>Turning grams into meals</h2>
+<p>Rough reference points, per typical serving:</p>
+<ul style="padding-left:24px"><li style="margin-bottom:6px"><strong>Protein:</strong> 6 oz chicken breast ~50 g &middot; 6 oz salmon ~34 g &middot; 1 cup Greek yoghurt ~20 g &middot; 3 eggs ~18 g &middot; 1 cup lentils ~18 g</li><li style="margin-bottom:6px"><strong>Carbohydrate:</strong> 1 cup cooked rice ~45 g &middot; 1 medium potato ~37 g &middot; 1 cup oats ~54 g &middot; 1 banana ~27 g</li><li style="margin-bottom:6px"><strong>Fat:</strong> 1 tbsp olive oil ~14 g &middot; 1 oz almonds ~14 g &middot; half an avocado ~15 g</li></ul>
+<p>Most people find hitting protein the hard part, and it usually requires deliberately building meals around a protein source rather than adding one afterwards.</p>
+<h2>How precise to be</h2>
+<p>Hitting macros to the gram is neither necessary nor useful. Landing within about 10 grams of protein and within roughly 50 calories of your target is more than adequate for any realistic goal.</p>
+<p>Tracking is a tool for learning what food contains, not a permanent obligation. Many people track for a few weeks, develop a reliable intuition for portions, and then track only occasionally. If detailed tracking becomes distressing or feels compulsive, that is a good reason to stop and speak with a professional &mdash; the numbers are supposed to serve you rather than the reverse.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-list"><div class="faq-item"><h3>How much protein do I need per day?</h3><p>Roughly 0.7-1.0 grams per pound of body weight for most active adults, with the higher end useful during fat loss to preserve muscle. Someone at 180 lb would target around 145-180 grams.</p></div><div class="faq-item"><h3>What is the best macro split?</h3><p>There is no single best split. At matched calories and adequate protein, different carbohydrate and fat ratios produce broadly similar results. Choose the split you can adhere to consistently and that supports your training.</p></div><div class="faq-item"><h3>Do I need to hit my macros exactly?</h3><p>No. Within about 10 grams of protein and 50 calories of your target is close enough for any practical goal. Precision beyond that adds stress without adding results.</p></div><div class="faq-item"><h3>Can I eat carbs and still lose fat?</h3><p>Yes. Fat loss depends on being in a calorie deficit, not on avoiding any particular macronutrient. Carbohydrate intake affects training performance and appetite, not whether fat loss is possible.</p></div></div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+
+function $v(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function $s(id){var e=document.getElementById(id);return e?e.value:'';}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function show(id,title,main,sub,color,grid,note){
+  var g='';
+  if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
+    return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
+  var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
+    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'line-height:1.6">'+note+'</div>'):'';
+  document.getElementById(id).innerHTML=
+    '<div class="res-title">'+title+'</div>'+
+    '<div class="res-main" style="background:'+(color||'#1f3b34')+'">'+
+      '<div class="rl">'+main[0]+'</div><div class="rv">'+main[1]+'</div>'+
+      (sub?'<div class="rsub">'+sub+'</div>':'')+
+    '</div>'+g+n;
+}
+
+function calcMacro(){
+  var cals=$v('cals'),wt=$v('wt'),goal=$s('goal');
+  if(cals<=0||wt<=0){return;}
+  var pPer = goal==='loss'?1.0:(goal==='gain'?0.85:0.8);
+  var protein=Math.round(wt*pPer);
+  var fat=Math.round(Math.max(wt*0.35, cals*0.22/9));
+  var pc=protein*4, fc=fat*9;
+  var carbs=Math.round((cals-pc-fc)/4);
+  if(carbs<50){carbs=50; fat=Math.round((cals-pc-carbs*4)/9);}
+  var pctP=(protein*4/cals*100).toFixed(0),pctC=(carbs*4/cals*100).toFixed(0),pctF=(fat*9/cals*100).toFixed(0);
+  var note='Protein is anchored to body weight at <strong>'+pPer+'g per pound</strong> because your requirement '+
+    'depends on the tissue you are maintaining, not on your calorie total. Fat is held at a functional minimum, '+
+    'and carbohydrate takes the remainder. Split '+pctP+'% / '+pctC+'% / '+pctF+'% protein-carb-fat.';
+  show('mac-res','Your Daily Macros',['Protein',protein+' g'],
+    cals.toLocaleString('en-US')+' calories · '+goal,'#4d5e36',
+    [['Carbohydrate',carbs+' g'],['Fat',fat+' g'],
+     ['Protein Calories',pc.toLocaleString('en-US')],['Split (P/C/F)',pctP+'/'+pctC+'/'+pctF+'%']],note);
+}
+</script>
+</body>
+</html>

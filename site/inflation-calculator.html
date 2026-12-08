@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Inflation Calculator — What Your Money Is Really Worth</title>
+<meta name="description" content="Free inflation calculator. See how inflation erodes purchasing power over time, and what a sum today will be worth in future dollars.">
+<meta name="keywords" content="inflation calculator, purchasing power calculator, real value of money, inflation impact">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/inflation-calculator">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Inflation Calculator", "url": "https://myclacks.com/inflation-calculator", "description": "Free inflation calculator. See how inflation erodes purchasing power over time, and what a sum today will be worth in future dollars.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a normal inflation rate?", "acceptedAnswer": {"@type": "Answer", "text": "Many central banks target around 2% annually as a stable long-run rate. Actual inflation varies considerably year to year, and has been both far higher and occasionally negative during different periods."}}, {"@type": "Question", "name": "How does inflation affect savings?", "acceptedAnswer": {"@type": "Answer", "text": "If your savings rate is below the inflation rate, you are losing purchasing power even though the balance grows. A 1% account during 3% inflation loses roughly 2% of real value each year."}}, {"@type": "Question", "name": "Is inflation good for anyone?", "acceptedAnswer": {"@type": "Answer", "text": "It benefits holders of fixed-rate debt, since future repayments are made with money worth less than what was borrowed. It harms savers holding cash and anyone on a fixed income that does not adjust."}}, {"@type": "Question", "name": "How do I protect against inflation?", "acceptedAnswer": {"@type": "Answer", "text": "Historically, assets that grow over time - broadly diversified investments, and property in some markets - have outpaced inflation over long horizons. Inflation-linked government bonds adjust directly. Cash held long term does not keep pace."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance" class="active">Finance</a>
+      <a href="/#health">Health</a>
+      <a href="/#math">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#128201; Inflation Calculator <em>free &amp; instant</em></h1>
+        <p>What your money will actually buy later</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational estimates only.</strong> myclacks is an independent tool, not a financial advisor, lender, or tax preparer. Verify important decisions with a qualified professional.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-blue">
+      <div class="chdr-icon">&#128201;</div>
+      <div><h2>Inflation Calculator</h2><p>What your money will actually buy later</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Amount Today</label><div class="pw"><span class="pfx">$</span><input type="number" id="amount" value="50000" step="any"></div></div>
+        <div class="fg"><label>Annual Inflation Rate</label><div class="pw pw-s"><input type="number" id="infl" value="3" step="any"><span class="sfx">%</span></div></div>
+        <div class="fg"><label>Years</label><div class="pw pw-s"><input type="number" id="yrs" value="20" step="any"><span class="sfx">years</span></div></div>
+        <div class="fg"><label>Your Investment Return</label><div class="pw pw-s"><input type="number" id="ret" value="7" step="any"><span class="sfx">%</span></div></div>
+        <button class="cbtn" onclick="calcInfl()">Calculate</button>
+      </div>
+      <div class="cresults" id="inf-res">
+        <div class="res-empty"><span class="ei">&#128201;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0"><div class="sec-hd"><span class="sec-title">Related Calculators</span></div><div class="tools-grid"><a class="tool-card" href="/compound-interest-calculator"><div class="t-icon fi">&#128200;</div><div class="t-body"><div class="t-name">Compound Interest</div><div class="t-desc">Growth over time</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/retirement-calculator"><div class="t-icon fi">&#127958;</div><div class="t-body"><div class="t-name">Retirement Calculator</div><div class="t-desc">Are you on track?</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/salary-calculator"><div class="t-icon fi">&#128188;</div><div class="t-body"><div class="t-name">Salary Calculator</div><div class="t-desc">Hourly to annual</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/mortgage-calculator"><div class="t-icon fi">&#127968;</div><div class="t-body"><div class="t-name">Mortgage Calculator</div><div class="t-desc">Monthly payment &amp; interest</div></div><span class="t-arrow">&rarr;</span></a></div></div>
+
+<section class="info-sec">
+<h2>What inflation does to money</h2>
+<p>Inflation is the rate at which prices rise, which is the same as saying it is the rate at which each unit of currency buys less. Enter an amount, an assumed inflation rate, and a number of years to see what that sum will be worth in today's purchasing power, and what you would need in future dollars to match it.</p>
+<p>The effect is quiet and cumulative, which is why it is so easily underestimated. A rate of 3% sounds trivial in any single year. Over decades it is one of the largest forces acting on your finances.</p>
+<h2>The formula</h2>
+<p>Future purchasing power of a fixed sum:</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>Real value = Amount &divide; (1 + i)<sup>n</sup></strong></p>
+<p>And the amount needed later to match today's buying power is the same relationship reversed: <strong>Amount &times; (1 + i)<sup>n</sup></strong>.</p>
+<p>Worked example: $50,000 at 3% inflation over 20 years retains the purchasing power of about <strong>$27,684</strong> in today's terms. To buy in 20 years what $50,000 buys now, you would need roughly <strong>$90,306</strong>. Nearly half the value of idle cash disappears across a normal working lifetime.</p>
+<h2>The rule of 72, applied to inflation</h2>
+<p>Dividing 72 by the inflation rate gives roughly the number of years for prices to double. At 3%, that is 24 years. At 6%, just 12. Turned around, it is also how long it takes for money under a mattress to lose half its value.</p>
+<p>This is the clearest argument against holding large sums in cash indefinitely. A savings account paying 0.5% during 3% inflation is losing 2.5% of real value annually &mdash; a guaranteed loss that never appears on a statement, because the nominal balance only ever goes up.</p>
+<h2>Real return versus nominal return</h2>
+<p>The number that actually matters is the real return: what you earned after inflation.</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>Real return &asymp; Nominal return &minus; Inflation</strong></p>
+<p>A 7% investment return during 3% inflation is a real return of about 4%. A 5% savings rate during 6% inflation is a real return of &minus;1% &mdash; you are getting poorer while your balance grows. Any discussion of returns that omits inflation is incomplete.</p>
+<p>This is also why long-horizon money is usually invested rather than saved. Over thirty years, the gap between a 4% real return and a &minus;2% real return is not a matter of optimisation; it is the difference between reaching a goal and not.</p>
+<h2>What inflation does to debt</h2>
+<p>One place inflation helps you: fixed-rate debt. If you owe $300,000 on a 30-year fixed mortgage, inflation erodes the real value of those future payments while your obligation stays nominally fixed. You repay with money that is worth less than the money you borrowed.</p>
+<p>This does not apply to variable-rate debt, where rates typically rise alongside inflation, nor to credit card balances at rates far above any plausible inflation figure. But it is a genuine reason why aggressively overpaying a low fixed-rate mortgage during an inflationary period is less obviously optimal than it appears.</p>
+<h2>Planning around it</h2>
+<p>Three practical implications. First, retirement targets must be stated in future dollars &mdash; a figure that sounds comfortable today will not be in thirty years. Second, income needs to keep pace; a salary without an inflation-matching raise is a real-terms pay cut. Third, long-term savings held entirely in cash will not reach long-term goals, regardless of how disciplined the saving is.</p>
+<p>Historically, broad stock market returns have outpaced inflation over long periods, which is the underlying reason long-horizon money is generally invested. That comes with volatility and no guarantees, and it is a poor fit for money needed soon. Matching the time horizon to the vehicle is the whole discipline.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-list"><div class="faq-item"><h3>What is a normal inflation rate?</h3><p>Many central banks target around 2% annually as a stable long-run rate. Actual inflation varies considerably year to year, and has been both far higher and occasionally negative during different periods.</p></div><div class="faq-item"><h3>How does inflation affect savings?</h3><p>If your savings rate is below the inflation rate, you are losing purchasing power even though the balance grows. A 1% account during 3% inflation loses roughly 2% of real value each year.</p></div><div class="faq-item"><h3>Is inflation good for anyone?</h3><p>It benefits holders of fixed-rate debt, since future repayments are made with money worth less than what was borrowed. It harms savers holding cash and anyone on a fixed income that does not adjust.</p></div><div class="faq-item"><h3>How do I protect against inflation?</h3><p>Historically, assets that grow over time - broadly diversified investments, and property in some markets - have outpaced inflation over long horizons. Inflation-linked government bonds adjust directly. Cash held long term does not keep pace.</p></div></div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+
+function $v(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function $s(id){var e=document.getElementById(id);return e?e.value:'';}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function show(id,title,main,sub,color,grid,note){
+  var g='';
+  if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
+    return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
+  var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
+    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'line-height:1.6">'+note+'</div>'):'';
+  document.getElementById(id).innerHTML=
+    '<div class="res-title">'+title+'</div>'+
+    '<div class="res-main" style="background:'+(color||'#1f3b34')+'">'+
+      '<div class="rl">'+main[0]+'</div><div class="rv">'+main[1]+'</div>'+
+      (sub?'<div class="rsub">'+sub+'</div>':'')+
+    '</div>'+g+n;
+}
+
+function calcInfl(){
+  var a=$v('amount'),i=$v('infl')/100,n=$v('yrs'),ret=$v('ret')/100;
+  if(a<=0||n<=0){return;}
+  var real=a/Math.pow(1+i,n);
+  var needed=a*Math.pow(1+i,n);
+  var lost=a-real;
+  var nominal=a*Math.pow(1+ret,n);
+  var realGrow=nominal/Math.pow(1+i,n);
+  var dbl = i>0 ? (72/(i*100)).toFixed(0) : '—';
+  var note='In '+n+' years, <strong>'+money(a)+'</strong> will buy what <strong>'+money(real)+
+    '</strong> buys today &mdash; a loss of <strong>'+money(lost)+'</strong> in purchasing power. '+
+    'At '+(i*100).toFixed(1)+'% inflation, prices double roughly every <strong>'+dbl+' years</strong>.';
+  if(ret>i){note+=' Invested at '+(ret*100).toFixed(1)+'%, the same money would be worth <strong>'+
+    money(realGrow)+'</strong> in today\'s terms &mdash; a real return of about '+
+    ((ret-i)*100).toFixed(1)+'% per year.';}
+  show('inf-res','Inflation Impact',['Future Purchasing Power',money(real)],
+    money(a)+' today, after '+n+' years at '+(i*100).toFixed(1)+'% inflation','#b08237',
+    [['Purchasing Power Lost',money(lost)],['Needed to Match Today',money(needed)],
+     ['If Invested (nominal)',money(nominal)],['If Invested (real)',money(realGrow)]],note);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Compound Interest Calculator — Investment Growth Over Time</title>
+<meta name="description" content="Free compound interest calculator. See how your savings and investments grow with monthly contributions. Supports daily, monthly, quarterly, and annual compounding.">
+<meta name="keywords" content="compound interest calculator, investment calculator, savings calculator, interest calculator, compounding calculator">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/compound-interest-calculator">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Compound Interest Calculator","url":"https://myclacks.com/compound-interest-calculator","description":"Free compound interest calculator. See how your savings grow over time with compound interest.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is compound interest?","acceptedAnswer":{"@type":"Answer","text":"Compound interest is interest calculated on both the initial principal and the accumulated interest. Unlike simple interest, it grows exponentially over time."}},{"@type":"Question","name":"How often is interest compounded?","acceptedAnswer":{"@type":"Answer","text":"Interest can compound daily, monthly, quarterly, or annually. More frequent compounding means faster growth. Most savings accounts compound daily or monthly."}},{"@type":"Question","name":"What is the Rule of 72?","acceptedAnswer":{"@type":"Answer","text":"The Rule of 72 estimates how long it takes to double your money: divide 72 by the annual interest rate. At 6% interest, your money doubles in about 12 years."}}]}]}</script>
+</head>
+<body>
+
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance" class="active" data-key="navFin">Finance</a>
+      <a href="/#health" data-key="navHlt">Health</a>
+      <a href="/#math" data-key="navMth">Math</a>
+      <a href="/" data-key="navAll">All Tools</a>
+    </nav>
+    <div class="hdr-right"><div class="lang-wrap">
+      <button class="lang-btn" onclick="toggleMenu()"><span id="cf">🇺🇸</span><span id="cn">English</span><span style="opacity:.5;font-size:11px">▾</span></button>
+      <div class="lang-menu" id="lang-menu">
+        <div class="lang-opt" onclick="setLang('en','🇺🇸')"><span class="flg">🇺🇸</span> English (US)</div>
+        <div class="lang-opt" onclick="setLang('en-CA','🇨🇦')"><span class="flg">🇨🇦</span> English (Canada)</div>
+        <div class="lang-opt" onclick="setLang('en-GB','🇬🇧')"><span class="flg">🇬🇧</span> English (UK)</div>
+        <div class="lang-div"></div>
+        <div class="lang-opt" onclick="setLang('fr','🇫🇷')"><span class="flg">🇫🇷</span> Français</div>
+        <div class="lang-opt" onclick="setLang('de','🇩🇪')"><span class="flg">🇩🇪</span> Deutsch</div>
+        <div class="lang-opt" onclick="setLang('es','🇪🇸')"><span class="flg">🇪🇸</span> Español</div>
+        <div class="lang-opt" onclick="setLang('it','🇮🇹')"><span class="flg">🇮🇹</span> Italiano</div>
+        <div class="lang-opt" onclick="setLang('nl','🇳🇱')"><span class="flg">🇳🇱</span> Nederlands</div>
+        <div class="lang-div"></div>
+        <div class="lang-opt" onclick="setLang('pl','🇵🇱')"><span class="flg">🇵🇱</span> Polski</div>
+        <div class="lang-opt" onclick="setLang('cs','🇨🇿')"><span class="flg">🇨🇿</span> Čeština</div>
+        <div class="lang-opt" onclick="setLang('ru','🇷🇺')"><span class="flg">🇷🇺</span> Русский</div>
+        <div class="lang-opt" onclick="setLang('uk','🇺🇦')"><span class="flg">🇺🇦</span> Українська</div>
+        <div class="lang-opt" onclick="setLang('bg','🇧🇬')"><span class="flg">🇧🇬</span> Български</div>
+        <div class="lang-opt" onclick="setLang('hr','🇭🇷')"><span class="flg">🇭🇷</span> Hrvatski</div>
+      </div>
+    </div></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>📈 <span data-key="toolCompound">Compound Interest Calculator</span> <em>— Watch Money Grow</em></h1>
+        <p data-key="descCompound">Watch your investments grow over time.</p>
+      </div>
+      <div class="hero-badge"><span class="dot"></span>No signup · 100% private</div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational estimates only.</strong> myclacks is an independent tool, not a financial advisor, lender, or tax preparer. Formulas are sourced from the IRS, Federal Reserve, and published research (see <a href="/about" style="color:#9c5128">About</a>). Verify important decisions with a qualified professional.</div></div>
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-green">
+      <div class="chdr-icon">📈</div>
+      <div><h2 data-key="toolCompound">Compound Interest</h2><p data-key="descCompound">Watch your investments grow over time.</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Starting Principal</label>
+          <div class="pw"><span class="pfx" id="cis1">$</span><input type="number" id="cip" value="10000" min="0"></div></div>
+        <div class="fg"><label data-key="mRate">Annual Interest Rate (%)</label>
+          <input type="number" id="cir" value="7" step="0.1" min="0" max="100"></div>
+        <div class="fg"><label>Time Period (Years)</label>
+          <input type="number" id="ciy" value="20" min="1" max="100"></div>
+        <div class="fg"><label>Monthly Contribution</label>
+          <div class="pw"><span class="pfx" id="cis2">$</span><input type="number" id="cic" value="500" min="0"></div></div>
+        <div class="fg"><label>Compounding Frequency</label>
+          <select id="cif"><option value="1">Annually</option><option value="4">Quarterly</option><option value="12" selected>Monthly</option><option value="365">Daily</option></select></div>
+        <button class="cbtn cbtn-green" id="cibtn" onclick="calcCompound()" data-key="btnCalc">Calculate</button>
+      </div>
+      <div class="cresults" id="compound-res">
+        <div class="res-empty"><span class="ei">📈</span><span data-key="resEmpty">Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0">
+  <div class="sec-hd"><h2 class="sec-title">🔗 Related Calculators</h2></div>
+  <div class="tools-grid">
+    <a class="tool-card" href="/retirement-calculator"><div class="t-icon fi">👴</div><div class="t-body"><div class="t-name">Retirement Calculator</div><div class="t-desc">Plan 401k, IRA &amp; savings goals</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/mortgage-calculator"><div class="t-icon fi">🏠</div><div class="t-body"><div class="t-name">Mortgage Calculator</div><div class="t-desc">Home loan monthly payments</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/salary-calculator"><div class="t-icon fi">💼</div><div class="t-body"><div class="t-name">Salary Calculator</div><div class="t-desc">How much can you invest each month?</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/percentage-calculator"><div class="t-icon mi">%</div><div class="t-body"><div class="t-name">Percentage Calculator</div><div class="t-desc">Calculate rates &amp; returns</div></div><span class="t-arrow">→</span></a>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<section class="info-sec">
+  <h2>How to Use This Compound Interest Calculator</h2>
+  <p>Enter your starting balance (principal), annual interest rate, compounding frequency, and investment time horizon. Add a monthly contribution if you plan to invest regularly. The calculator shows your ending balance, total contributions made, and total interest/growth earned — broken down so you can see exactly how much of your final balance came from your own money versus compound growth.</p>
+  <p>Use this calculator for savings accounts, CDs, investment portfolios, retirement accounts, or any scenario where money grows over time. It also works in reverse — enter a debt balance to see how unpaid interest compounds against you.</p>
+
+  <h2>The Power of Compounding Explained</h2>
+  <p>Compound interest means you earn interest on your interest. In the first year, you earn interest on your principal. In year two, you earn interest on the principal <em>plus</em> last year's interest. This self-reinforcing growth is what Einstein (apocryphally) called the eighth wonder of the world.</p>
+  <p>A concrete example: $10,000 invested at 8% annual return. After 10 years: $21,589. After 20 years: $46,610. After 30 years: $100,627. Your money 10x'd in 30 years without any additional contributions — purely from compounding. Add $300/month and that same scenario produces $447,000 after 30 years.</p>
+
+  <h2>Compounding Frequency Matters</h2>
+  <p>Interest can compound annually, quarterly, monthly, or daily. More frequent compounding = slightly higher effective yield. A 6% rate compounded monthly is actually a 6.17% effective annual rate. The difference seems small but adds up meaningfully over decades. Most high-yield savings accounts compound daily, giving you the maximum benefit.</p>
+
+  <h2>The Rule of 72</h2>
+  <p>A quick mental shortcut: divide 72 by your annual interest rate to get the number of years it takes to double your money. At 6%, money doubles every 12 years (72 ÷ 6). At 9%, every 8 years. At 12%, every 6 years. This is why higher returns — even a few percentage points higher — have such dramatic effects over long time horizons.</p>
+
+  <h2>Compound Interest Working Against You</h2>
+  <p>The same math that grows wealth can destroy it. Credit card debt at 22% APR compounds monthly. A $5,000 balance with minimum payments can take 15+ years and cost $8,000–$12,000 in interest before it's paid off. The compound interest calculator shows both sides of this — use it to motivate aggressive debt payoff just as much as patient investing.</p>
+
+  
+<h2>Why compounding accelerates</h2>
+<p>Compound interest earns interest on previously earned interest, which is why growth curves upward rather than running in a straight line.</p>
+<p>The mechanism is visible in the first few years and dramatic over decades. $10,000 at 7% earns $700 in year one. In year two it earns $749, because the $700 is now earning too. By year twenty the annual gain is over $2,500 &mdash; on the same original deposit.</p>
+<p>The formula is:</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>A = P(1 + r/n)<sup>nt</sup></strong></p>
+<p>where <strong>P</strong> is the principal, <strong>r</strong> the annual rate, <strong>n</strong> the compounding periods per year, and <strong>t</strong> the years.</p>
+<h2>The rule of 72</h2>
+<p>A useful mental shortcut: divide 72 by the annual return to estimate how many years money takes to double.</p>
+<p>At 6% that is 12 years. At 9%, 8 years. At 3%, 24 years. The approximation is close enough for rates between roughly 4% and 12%, which covers most realistic cases.</p>
+<p>It works in reverse too. At 3% inflation, prices double &mdash; and idle cash halves in value &mdash; every 24 years. That framing makes the cost of holding long-term savings in a low-interest account considerably more vivid than a percentage does.</p>
+<h2>What the projection cannot promise</h2>
+<p>Compound interest calculations assume a constant rate, which no real investment provides. Markets deliver their average through a sequence of good and bad years, and the order matters if you are adding or withdrawing along the way.</p>
+<p>Two adjustments make projections more honest. Subtract inflation to get a real return &mdash; 7% nominal during 3% inflation is 4% in purchasing power. And subtract fees: a 1% annual expense ratio compounds against you exactly as returns compound for you, and over thirty years consumes a substantial share of the final balance.</p>
+<p>The conclusion that survives all of this is simple and worth acting on: time in the market matters more than the exact rate, and starting earlier beats optimising later.</p>
+<h2>Frequently Asked Questions</h2>
+  <div class="faq-list">
+    <div class="faq-item"><h3>What's a realistic long-term return assumption?</h3><p>The S&P 500 has returned roughly 10% annually before inflation over the past century, or about 7% after inflation. Financial planners commonly use 6–7% as a conservative long-term projection for a diversified stock/bond portfolio.</p></div>
+    <div class="faq-item"><h3>How does inflation affect compound growth?</h3><p>Inflation erodes purchasing power. If your investment earns 8% but inflation is 3%, your real return is about 5%. The calculator shows nominal growth — to find your real return, subtract your expected inflation rate from the interest rate input.</p></div>
+    <div class="faq-item"><h3>What's the best account for compound growth?</h3><p>Tax-advantaged accounts like 401(k)s and IRAs compound without annual tax drag — making them far more powerful than taxable accounts for long-term growth. Maximize these before putting money in a standard brokerage account.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">m myclacks</div>
+    <p class="fp"><span class="lk">🔒</span><span data-key="footerPrivacy">All calculations are performed locally in your browser. We never store your data.</span></p>
+    <div class="flinks">
+      <a href="/">Home</a><a href="/mortgage-calculator">Mortgage</a><a href="/loan-calculator">Loan</a><a href="/retirement-calculator">Retirement</a><a href="/tax-calculator">Tax</a><a href="/salary-calculator">Salary</a><a href="/percentage-calculator">Percentage</a><a href="/bmi-calculator">BMI</a><a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p data-key="footerCopy">© 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@latest/dist/motion.js"></script>
+<script src="calchub-shared.js"></script>
+<script>
+function calcCompound(){
+  const t=T[curLang]||T.en;
+  const principal=parseFloat(document.getElementById('cip').value)||0;
+  const rate=parseFloat(document.getElementById('cir').value)||0;
+  const years=parseInt(document.getElementById('ciy').value)||1;
+  const monthly=parseFloat(document.getElementById('cic').value)||0;
+  const n=parseInt(document.getElementById('cif').value)||12;
+  if(principal<0||rate<0) return;
+  const r=rate/100/n;
+  const lump=principal*Math.pow(1+r,n*years);
+  const mPerPeriod=monthly*(12/n);
+  const contributions=r>0?mPerPeriod*((Math.pow(1+r,n*years)-1)/r):mPerPeriod*n*years;
+  const finalBalance=lump+contributions;
+  const totalContrib=principal+monthly*12*years;
+  const interestEarned=finalBalance-totalContrib;
+  const multiplier=(finalBalance/Math.max(totalContrib,1)).toFixed(2);
+  document.getElementById('compound-res').innerHTML=`
+    <div class="res-title">Investment Projection (${years} yrs @ ${rate}%)</div>
+    <div class="res-main" style="background:#059669">
+      <div class="rl">Final Balance</div>
+      <div class="rv" id="ci-bal">—</div>
+      <div class="rsub">💰 ${multiplier}× your total investment</div>
+    </div>
+    <div class="res-grid">
+      <div class="rb"><div class="rl">Total Contributions</div><div class="rv" id="ci-cont">—</div></div>
+      <div class="rb rb-green"><div class="rl">Interest Earned</div><div class="rv" id="ci-int">—</div></div>
+    </div>`;
+  countUp(document.getElementById('ci-bal'),finalBalance,curLang);
+  countUp(document.getElementById('ci-cont'),totalContrib,curLang);
+  countUp(document.getElementById('ci-int'),interestEarned,curLang);
+  if(typeof Motion!=='undefined'){const{animate,stagger}=Motion;animate('#compound-res .res-title,#compound-res .res-main,#compound-res .res-grid',{opacity:[0,1],y:[18,0]},{duration:.4,delay:stagger(.07),easing:[.16,1,.3,1]});animate('#cibtn',{scale:[.96,1.02,1]},{duration:.4,easing:[.16,1,.3,1]});}
+}
+</script>
+</body>
+</html>

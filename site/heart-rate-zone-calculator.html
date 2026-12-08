@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Heart Rate Zone Calculator — Training Zones from Max HR</title>
+<meta name="description" content="Free heart rate zone calculator. Find your five training zones using max heart rate or the Karvonen heart rate reserve method.">
+<meta name="keywords" content="heart rate zone calculator, max heart rate, training zones, karvonen formula">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/heart-rate-zone-calculator">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Heart Rate Zone Calculator", "url": "https://myclacks.com/heart-rate-zone-calculator", "description": "Free heart rate zone calculator. Find your five training zones using max heart rate or the Karvonen heart rate reserve method.", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is 220 minus age accurate for max heart rate?", "acceptedAnswer": {"@type": "Answer", "text": "Not particularly. The standard deviation is around 10-12 beats per minute, so many people differ from the estimate by 20 or more. The Tanaka formula, 208 minus 0.7 times age, performs better across age groups."}}, {"@type": "Question", "name": "What is the Karvonen formula?", "acceptedAnswer": {"@type": "Answer", "text": "A method that calculates zones from heart rate reserve - the span between resting and maximum heart rate - rather than from maximum alone. It produces zones that reflect your actual conditioning rather than age alone."}}, {"@type": "Question", "name": "Which heart rate zone burns the most fat?", "acceptedAnswer": {"@type": "Answer", "text": "Lower zones use a higher proportion of fat for fuel, but higher zones burn more total calories. For fat loss, total energy expenditure and diet matter far more than which zone you train in."}}, {"@type": "Question", "name": "How much time should I spend in each zone?", "acceptedAnswer": {"@type": "Answer", "text": "Endurance research consistently points to roughly 80% of training time in easy zones 1-2 and 20% in hard zones 4-5, with little in between. Most recreational athletes train too hard on easy days and too easy on hard days."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance">Finance</a>
+      <a href="/#health" class="active">Health</a>
+      <a href="/#math">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#10084; Heart Rate Zone Calculator <em>free &amp; instant</em></h1>
+        <p>Five training zones, properly calculated</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For general information only.</strong> myclacks is not a medical provider. These estimates use population-level formulas and cannot account for your individual health. Speak with a doctor or registered dietitian before changing your diet or exercise.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-green">
+      <div class="chdr-icon">&#10084;</div>
+      <div><h2>Heart Rate Zone Calculator</h2><p>Five training zones, properly calculated</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Age</label><div class="pw pw-s"><input type="number" id="age" value="32" step="any"><span class="sfx">years</span></div></div>
+        <div class="fg"><label>Resting Heart Rate</label><div class="pw pw-s"><input type="number" id="rhr" value="60" step="any"><span class="sfx">bpm</span></div></div>
+        <button class="cbtn" onclick="calcHR()">Calculate</button>
+      </div>
+      <div class="cresults" id="hr-res">
+        <div class="res-empty"><span class="ei">&#10084;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0"><div class="sec-hd"><span class="sec-title">Related Calculators</span></div><div class="tools-grid"><a class="tool-card" href="/calorie-calculator"><div class="t-icon hi">&#128293;</div><div class="t-body"><div class="t-name">Calorie Calculator</div><div class="t-desc">Daily energy needs</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/water-intake-calculator"><div class="t-icon hi">&#128167;</div><div class="t-body"><div class="t-name">Water Intake</div><div class="t-desc">Daily hydration</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/bmi-calculator"><div class="t-icon hi">&#9878;</div><div class="t-body"><div class="t-name">BMI Calculator</div><div class="t-desc">Body mass index</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/body-fat-calculator"><div class="t-icon hi">&#128170;</div><div class="t-body"><div class="t-name">Body Fat Calculator</div><div class="t-desc">Navy method estimate</div></div><span class="t-arrow">&rarr;</span></a></div></div>
+
+<section class="info-sec">
+<h2>Estimating maximum heart rate</h2>
+<p>The familiar formula is <strong>220 minus age</strong>. It is easy to remember and not very accurate &mdash; the standard deviation is around 10&ndash;12 beats per minute, meaning a substantial share of people are 20 or more beats away from their estimate.</p>
+<p>The Tanaka formula performs better across age groups and is what this calculator uses:</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>Max HR = 208 &minus; (0.7 &times; age)</strong></p>
+<p>At 32, that gives about 186 bpm, compared with 188 from the older formula. The gap widens with age: at 60, Tanaka gives 166 while 220-minus-age gives 160.</p>
+<p>The only accurate way to know your true maximum is a supervised test, and that is not appropriate for everyone. If you use a chest-strap monitor regularly, the highest reading you have seen during genuinely hard effort is often closer to reality than any formula.</p>
+<h2>Why this calculator uses heart rate reserve</h2>
+<p>Simple percentage-of-max zones ignore your resting heart rate, which means a highly conditioned person with a resting rate of 45 and an untrained person at 75 receive identical zones despite very different cardiovascular capacity.</p>
+<p>The Karvonen method fixes this by working from heart rate reserve &mdash; the span between resting and maximum:</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>Target = ((Max HR &minus; Resting HR) &times; intensity%) + Resting HR</strong></p>
+<p>This produces zones that reflect your actual conditioning. Measure resting heart rate in the morning before getting up, ideally averaged across several days.</p>
+<h2>What each zone does</h2>
+<p><strong>Zone 1 (50&ndash;60%) &mdash; Recovery.</strong> Very light. Promotes blood flow and recovery between hard sessions. Should feel almost too easy.</p>
+<p><strong>Zone 2 (60&ndash;70%) &mdash; Aerobic base.</strong> Conversational pace, sustainable for hours. Builds mitochondrial density and fat oxidation. The majority of endurance training happens here, and most recreational athletes do far too little of it.</p>
+<p><strong>Zone 3 (70&ndash;80%) &mdash; Tempo.</strong> Comfortably hard; speaking becomes limited to short phrases. Improves lactate clearance and sustainable pace.</p>
+<p><strong>Zone 4 (80&ndash;90%) &mdash; Threshold.</strong> Hard, sustainable for perhaps 20&ndash;60 minutes. This is where lactate threshold improves, and it is the zone most associated with race-pace gains.</p>
+<p><strong>Zone 5 (90&ndash;100%) &mdash; VO&#8322; max.</strong> Very hard, sustainable in intervals of a few minutes at most. Develops maximal aerobic capacity. Demanding to recover from, so used sparingly.</p>
+<h2>The polarised training pattern</h2>
+<p>A consistent finding across endurance research is that well-trained athletes spend roughly <strong>80% of training time in zones 1&ndash;2 and 20% in zones 4&ndash;5</strong>, with relatively little in zone 3.</p>
+<p>The reasoning is that easy work builds aerobic capacity with low recovery cost, while hard work drives high-end adaptation. Zone 3 sits awkwardly between &mdash; hard enough to require real recovery, not hard enough to produce the strongest adaptations.</p>
+<p>The common recreational pattern is the opposite: most sessions land in zone 3 because that is what &ldquo;a proper workout&rdquo; feels like. The result is accumulated fatigue with modest progress. Running easy days genuinely easy is the most frequent single improvement available to amateur endurance athletes.</p>
+<h2>Reasons your heart rate may not match effort</h2>
+<p>Heart rate is influenced by more than intensity. Heat and humidity raise it at the same effort, sometimes by 10&ndash;20 beats. Dehydration raises it. Poor sleep, illness, caffeine, stress, and altitude all shift it. There is also cardiac drift &mdash; heart rate climbing over a long steady effort even as pace stays constant.</p>
+<p>Some medications, particularly beta blockers, lower heart rate substantially and make percentage-based zones meaningless. If you take one, ask your doctor how to gauge intensity.</p>
+<p>For these reasons, pairing heart rate with perceived exertion is more reliable than either alone. If the number says zone 2 but the effort feels like zone 4, trust the effort.</p>
+<h2>Before starting</h2>
+<p>If you have a heart condition, high blood pressure, chest pain during exertion, or have been inactive for a long period, speak to a doctor before beginning structured high-intensity training. These zones are general guidance for healthy adults and cannot account for individual cardiac risk.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-list"><div class="faq-item"><h3>Is 220 minus age accurate for max heart rate?</h3><p>Not particularly. The standard deviation is around 10-12 beats per minute, so many people differ from the estimate by 20 or more. The Tanaka formula, 208 minus 0.7 times age, performs better across age groups.</p></div><div class="faq-item"><h3>What is the Karvonen formula?</h3><p>A method that calculates zones from heart rate reserve - the span between resting and maximum heart rate - rather than from maximum alone. It produces zones that reflect your actual conditioning rather than age alone.</p></div><div class="faq-item"><h3>Which heart rate zone burns the most fat?</h3><p>Lower zones use a higher proportion of fat for fuel, but higher zones burn more total calories. For fat loss, total energy expenditure and diet matter far more than which zone you train in.</p></div><div class="faq-item"><h3>How much time should I spend in each zone?</h3><p>Endurance research consistently points to roughly 80% of training time in easy zones 1-2 and 20% in hard zones 4-5, with little in between. Most recreational athletes train too hard on easy days and too easy on hard days.</p></div></div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+
+function $v(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function $s(id){var e=document.getElementById(id);return e?e.value:'';}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function show(id,title,main,sub,color,grid,note){
+  var g='';
+  if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
+    return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
+  var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
+    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'line-height:1.6">'+note+'</div>'):'';
+  document.getElementById(id).innerHTML=
+    '<div class="res-title">'+title+'</div>'+
+    '<div class="res-main" style="background:'+(color||'#1f3b34')+'">'+
+      '<div class="rl">'+main[0]+'</div><div class="rv">'+main[1]+'</div>'+
+      (sub?'<div class="rsub">'+sub+'</div>':'')+
+    '</div>'+g+n;
+}
+
+function calcHR(){
+  var age=$v('age'),rhr=$v('rhr');
+  if(age<=0||rhr<=0){return;}
+  var max=Math.round(208-0.7*age);
+  var res=max-rhr;
+  var z=function(lo,hi){return Math.round(res*lo+rhr)+'–'+Math.round(res*hi+rhr)+' bpm';};
+  var note='Max heart rate estimated at <strong>'+max+' bpm</strong> (Tanaka), heart rate reserve <strong>'+
+    res+' bpm</strong>. Zones use the Karvonen method so they reflect your conditioning, not just your age. '+
+    'Aim for roughly 80% of training time in zones 1&ndash;2 and 20% in zones 4&ndash;5 &mdash; most people do the opposite.';
+  show('hr-res','Your Training Zones',['Estimated Max HR',max+' bpm'],
+    'Heart rate reserve '+res+' bpm (Karvonen)','#b5543c',
+    [['Zone 1 — Recovery',z(0.5,0.6)],['Zone 2 — Aerobic Base',z(0.6,0.7)],
+     ['Zone 3 — Tempo',z(0.7,0.8)],['Zone 4 — Threshold',z(0.8,0.9)],
+     ['Zone 5 — VO₂ Max',z(0.9,1.0)],['Resting HR',rhr+' bpm']],note);
+}
+</script>
+</body>
+</html>

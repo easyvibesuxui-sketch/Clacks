@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Standard Deviation Calculator — Sample &amp; Population with Variance</title>
+<meta name="description" content="Free standard deviation calculator. Enter your data to get sample and population standard deviation, variance, mean, and count.">
+<meta name="keywords" content="standard deviation calculator, variance calculator, sample standard deviation, sigma">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/standard-deviation-calculator">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Standard Deviation Calculator", "url": "https://myclacks.com/standard-deviation-calculator", "description": "Free standard deviation calculator. Enter your data to get sample and population standard deviation, variance, mean, and count.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between sample and population standard deviation?", "acceptedAnswer": {"@type": "Answer", "text": "The population formula divides by N; the sample formula divides by n minus 1. The correction compensates for the fact that deviations measured from a sample mean are systematically slightly too small. Use the sample formula unless your data covers the entire population of interest."}}, {"@type": "Question", "name": "Why is it called Bessel's correction?", "acceptedAnswer": {"@type": "Answer", "text": "It is named after Friedrich Bessel. Dividing by n minus 1 rather than n removes the downward bias that arises when the sample mean, rather than the true population mean, is used to compute deviations."}}, {"@type": "Question", "name": "What does a high standard deviation mean?", "acceptedAnswer": {"@type": "Answer", "text": "That values are widely spread around the mean. In finance that indicates volatility; in manufacturing it indicates inconsistency; in test scores it indicates a wide range of performance."}}, {"@type": "Question", "name": "What is the difference between variance and standard deviation?", "acceptedAnswer": {"@type": "Answer", "text": "Variance is the average squared deviation from the mean. Standard deviation is its square root, which returns the figure to the original units and makes it far easier to interpret."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance">Finance</a>
+      <a href="/#health">Health</a>
+      <a href="/#math" class="active">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#128202; Standard Deviation Calculator <em>free &amp; instant</em></h1>
+        <p>Sample, population and variance</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational use.</strong> Double-check results that matter &mdash; rounding and input assumptions can shift an answer.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-purple">
+      <div class="chdr-icon">&#128202;</div>
+      <div><h2>Standard Deviation Calculator</h2><p>Sample, population and variance</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Your Data Set (separated by commas or spaces)</label><textarea id="nums" rows="4" placeholder="e.g. 72, 68, 81, 75, 79, 70" style="width:100%;padding:10px 12px;border:1px solid var(--border-hi);border-radius:6px;background:var(--surface);font-family:'EB Garamond',Georgia,serif;font-size:15px;color:var(--text);resize:vertical;line-height:1.5">72, 68, 81, 75, 79, 70, 88, 65, 77, 74</textarea></div>
+        <button class="cbtn" onclick="calcSD()">Calculate</button>
+      </div>
+      <div class="cresults" id="sd-res">
+        <div class="res-empty"><span class="ei">&#128202;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0"><div class="sec-hd"><span class="sec-title">Related Calculators</span></div><div class="tools-grid"><a class="tool-card" href="/average-calculator"><div class="t-icon mi">&#128207;</div><div class="t-body"><div class="t-name">Average Calculator</div><div class="t-desc">Mean, median &amp; mode</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/percentage-calculator"><div class="t-icon mi">&#37;</div><div class="t-body"><div class="t-name">Percentage Calculator</div><div class="t-desc">Percent of, change &amp; more</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/ratio-calculator"><div class="t-icon mi">&#9878;</div><div class="t-body"><div class="t-name">Ratio Calculator</div><div class="t-desc">Simplify &amp; scale ratios</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/gpa-calculator"><div class="t-icon mi">&#127891;</div><div class="t-body"><div class="t-name">GPA Calculator</div><div class="t-desc">Weighted grade average</div></div><span class="t-arrow">&rarr;</span></a></div></div>
+
+<section class="info-sec">
+<p>Planning a study or survey? The <a href="/sample-size-calculator">sample size calculator</a> turns a standard deviation and margin of error into the number of observations you need.</p>
+<h2>What standard deviation measures</h2>
+<p>Standard deviation describes how spread out a set of numbers is around its mean. A small value means the data clusters tightly; a large one means it is widely dispersed.</p>
+<p>It is what the average alone cannot tell you. Two datasets can share a mean of 50 while one runs 49&ndash;51 and the other 0&ndash;100. The mean is identical; the standard deviation immediately distinguishes them.</p>
+<h2>The formula, step by step</h2>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>Population: &sigma; = &radic;( &Sigma;(x &minus; &mu;)&sup2; &divide; N )<br>Sample: s = &radic;( &Sigma;(x &minus; x&#772;)&sup2; &divide; (n &minus; 1) )</strong></p>
+<p>Worked through, the procedure is:</p>
+<ol style="padding-left:24px"><li style="margin-bottom:6px">Find the mean of all values.</li><li style="margin-bottom:6px">Subtract the mean from each value to get its deviation.</li><li style="margin-bottom:6px">Square each deviation &mdash; this removes negative signs and gives larger deviations more weight.</li><li style="margin-bottom:6px">Average the squared deviations. That average is the <strong>variance</strong>.</li><li style="margin-bottom:6px">Take the square root, returning the figure to the original units.</li></ol>
+<p>The square root in the final step is why standard deviation is preferred over variance for interpretation: variance is in squared units (squared dollars, squared centimetres), which is hard to reason about.</p>
+<h2>Sample versus population, and Bessel's correction</h2>
+<p>The two formulas differ only in the denominator: N for a population, n &minus; 1 for a sample. That subtraction is called Bessel's correction, and it exists for a real reason.</p>
+<p>When you calculate deviations from a <em>sample</em> mean rather than the true population mean, those deviations are systematically slightly too small &mdash; the sample mean sits, by construction, at the centre of the sample. Dividing by n &minus; 1 rather than n inflates the result just enough to correct that bias.</p>
+<p>Use the population formula only when your data genuinely includes every member of the group you care about &mdash; all 30 students in one class, if the class is the entire population of interest. Use the sample formula whenever the data is a subset used to infer something wider, which covers most real situations.</p>
+<p>The difference shrinks as n grows. With 5 values it is substantial; with 500 it is negligible.</p>
+<h2>The empirical rule</h2>
+<p>For data that is approximately normally distributed:</p>
+<ul style="padding-left:24px"><li style="margin-bottom:6px"><strong>About 68%</strong> of values fall within one standard deviation of the mean</li><li style="margin-bottom:6px"><strong>About 95%</strong> fall within two</li><li style="margin-bottom:6px"><strong>About 99.7%</strong> fall within three</li></ul>
+<p>If test scores have a mean of 75 and a standard deviation of 8, roughly two-thirds of students scored between 67 and 83, and about 95% between 59 and 91. A score of 99 sits three standard deviations out &mdash; genuinely unusual.</p>
+<p>This only holds for roughly bell-shaped distributions. For heavily skewed data the rule breaks down, which is one more reason to look at your data rather than only its summary statistics.</p>
+<h2>Where it is used</h2>
+<p><strong>Finance.</strong> Standard deviation of returns is the standard measure of volatility, and therefore of risk. A fund returning 8% with a deviation of 5% is a very different proposition from one returning 8% with a deviation of 25%.</p>
+<p><strong>Quality control.</strong> Manufacturing tolerances are expressed in standard deviations; the &ldquo;six sigma&rdquo; methodology takes its name directly from this.</p>
+<p><strong>Research.</strong> Results are commonly reported as mean &plusmn; standard deviation, and statistical significance tests are built on it.</p>
+<p><strong>Education.</strong> Standardised test scores and grading curves both rely on it to place an individual result in context.</p>
+<h2>A caution</h2>
+<p>Standard deviation assumes the mean is a meaningful centre. For strongly skewed data it can be misleading in the same way the mean is, and interquartile range is often the better description of spread. As with averages, calculating the number is the easy part &mdash; deciding whether it is the right number for your data is the real work.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-list"><div class="faq-item"><h3>What is the difference between sample and population standard deviation?</h3><p>The population formula divides by N; the sample formula divides by n minus 1. The correction compensates for the fact that deviations measured from a sample mean are systematically slightly too small. Use the sample formula unless your data covers the entire population of interest.</p></div><div class="faq-item"><h3>Why is it called Bessel's correction?</h3><p>It is named after Friedrich Bessel. Dividing by n minus 1 rather than n removes the downward bias that arises when the sample mean, rather than the true population mean, is used to compute deviations.</p></div><div class="faq-item"><h3>What does a high standard deviation mean?</h3><p>That values are widely spread around the mean. In finance that indicates volatility; in manufacturing it indicates inconsistency; in test scores it indicates a wide range of performance.</p></div><div class="faq-item"><h3>What is the difference between variance and standard deviation?</h3><p>Variance is the average squared deviation from the mean. Standard deviation is its square root, which returns the figure to the original units and makes it far easier to interpret.</p></div></div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+
+function $v(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function $s(id){var e=document.getElementById(id);return e?e.value:'';}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function show(id,title,main,sub,color,grid,note){
+  var g='';
+  if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
+    return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
+  var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
+    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'line-height:1.6">'+note+'</div>'):'';
+  document.getElementById(id).innerHTML=
+    '<div class="res-title">'+title+'</div>'+
+    '<div class="res-main" style="background:'+(color||'#1f3b34')+'">'+
+      '<div class="rl">'+main[0]+'</div><div class="rv">'+main[1]+'</div>'+
+      (sub?'<div class="rsub">'+sub+'</div>':'')+
+    '</div>'+g+n;
+}
+
+function calcSD(){
+  var raw=document.getElementById('nums').value;
+  var arr=raw.split(/[\s,;]+/).map(parseFloat).filter(function(x){return !isNaN(x);});
+  if(arr.length<2){return;}
+  var n=arr.length, sum=arr.reduce(function(a,b){return a+b;},0), mean=sum/n;
+  var ss=arr.reduce(function(a,x){return a+Math.pow(x-mean,2);},0);
+  var popVar=ss/n, sampVar=ss/(n-1);
+  var popSD=Math.sqrt(popVar), sampSD=Math.sqrt(sampVar);
+  var R=function(x){return (Math.round(x*10000)/10000).toLocaleString('en-US');};
+  var lo=mean-sampSD, hi=mean+sampSD;
+  var within=arr.filter(function(x){return x>=lo&&x<=hi;}).length;
+  var note='Sample standard deviation is <strong>'+R(sampSD)+'</strong>. About 68% of normally distributed data '+
+    'falls within one deviation of the mean &mdash; here that band is <strong>'+R(lo)+' to '+R(hi)+
+    '</strong>, containing '+within+' of your '+n+' values ('+Math.round(within/n*100)+'%). '+
+    'Use the sample figure unless your data covers an entire population.';
+  show('sd-res','Standard Deviation',['Sample SD (s)',R(sampSD)],
+    n+' values · mean '+R(mean),'#6b7d4f',
+    [['Population SD (σ)',R(popSD)],['Sample Variance',R(sampVar)],
+     ['Population Variance',R(popVar)],['Mean',R(mean)],
+     ['Count',n],['68% Range',R(lo)+' – '+R(hi)]],note);
+}
+</script>
+</body>
+</html>

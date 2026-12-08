@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Refinance Calculator — Break-Even Point &amp; Lifetime Savings</title>
+<meta name="description" content="Free mortgage refinance calculator. Compare your current loan to a new one, see monthly savings, closing-cost break-even, and true lifetime cost.">
+<meta name="keywords" content="refinance calculator, mortgage refinance, break even refinance, should I refinance">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/refinance-calculator">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Refinance Calculator", "url": "https://myclacks.com/refinance-calculator", "description": "Free mortgage refinance calculator. Compare your current loan to a new one, see monthly savings, closing-cost break-even, and true lifetime cost.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much lower does the rate need to be to refinance?", "acceptedAnswer": {"@type": "Answer", "text": "There is no fixed threshold. What matters is whether the monthly saving recovers the closing costs before you sell or refinance again. On a large balance, half a percentage point can be enough; on a small balance with few years left, even a large drop may not cover costs."}}, {"@type": "Question", "name": "Does refinancing restart my mortgage?", "acceptedAnswer": {"@type": "Answer", "text": "If you take a new 30-year term, yes. You return to the front of the amortisation schedule where payments are mostly interest. Refinancing into a term matching your remaining years, or shorter, avoids this."}}, {"@type": "Question", "name": "What are typical refinance closing costs?", "acceptedAnswer": {"@type": "Answer", "text": "Usually 2-5% of the loan amount, covering origination, appraisal, title insurance, and recording fees. A no-closing-cost refinance rolls these into the balance or the rate rather than removing them."}}, {"@type": "Question", "name": "Can refinancing increase what I pay overall?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, and it is common. Extending the term lowers the monthly payment while increasing total interest. Always compare lifetime interest under both loans, not just the monthly figures."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance" class="active">Finance</a>
+      <a href="/#health">Health</a>
+      <a href="/#math">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#128260; Refinance Calculator <em>free &amp; instant</em></h1>
+        <p>Break-even point and the number people miss</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational estimates only.</strong> myclacks is an independent tool, not a financial advisor, lender, or tax preparer. Verify important decisions with a qualified professional.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-blue">
+      <div class="chdr-icon">&#128260;</div>
+      <div><h2>Refinance Calculator</h2><p>Break-even point and the number people miss</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Current Loan Balance</label><div class="pw"><span class="pfx">$</span><input type="number" id="bal" value="280000" step="any"></div></div>
+        <div class="fg"><label>Current Interest Rate</label><div class="pw pw-s"><input type="number" id="crate" value="7.25" step="any"><span class="sfx">%</span></div></div>
+        <div class="fg"><label>Years Left on Current Loan</label><div class="pw pw-s"><input type="number" id="cleft" value="26" step="any"><span class="sfx">years</span></div></div>
+        <div class="fg"><label>New Interest Rate</label><div class="pw pw-s"><input type="number" id="nrate" value="6.0" step="any"><span class="sfx">%</span></div></div>
+        <div class="fg"><label>New Loan Term</label><div class="pw pw-s"><input type="number" id="nterm" value="30" step="any"><span class="sfx">years</span></div></div>
+        <div class="fg"><label>Closing Costs</label><div class="pw"><span class="pfx">$</span><input type="number" id="costs" value="5500" step="any"></div></div>
+        <button class="cbtn" onclick="calcRefi()">Calculate</button>
+      </div>
+      <div class="cresults" id="rf-res">
+        <div class="res-empty"><span class="ei">&#128260;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0"><div class="sec-hd"><span class="sec-title">Related Calculators</span></div><div class="tools-grid"><a class="tool-card" href="/mortgage-calculator"><div class="t-icon fi">&#127968;</div><div class="t-body"><div class="t-name">Mortgage Calculator</div><div class="t-desc">Monthly payment &amp; interest</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/amortization-calculator"><div class="t-icon fi">&#128203;</div><div class="t-body"><div class="t-name">Amortization Schedule</div><div class="t-desc">Payment breakdown</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/dti-calculator"><div class="t-icon fi">&#128202;</div><div class="t-body"><div class="t-name">DTI Calculator</div><div class="t-desc">Debt-to-income ratio</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/loan-calculator"><div class="t-icon fi">&#128176;</div><div class="t-body"><div class="t-name">Loan Calculator</div><div class="t-desc">Personal, auto &amp; student</div></div><span class="t-arrow">&rarr;</span></a></div></div>
+
+<section class="info-sec">
+<h2>How to read a refinance decision</h2>
+<p>Refinancing replaces your existing mortgage with a new one, usually to secure a lower rate. Enter your current balance, rate, and years remaining, then the terms you have been offered and the closing costs. The calculator shows monthly savings, the break-even month, and &mdash; most importantly &mdash; total interest under both loans.</p>
+<p>The monthly saving is what lenders lead with. It is also the least complete measure, for a reason worth understanding.</p>
+<h2>The break-even calculation</h2>
+<p>Refinancing costs money upfront. Break-even tells you how long you must stay in the home before the savings exceed those costs:</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>Break-even months = Closing costs &divide; Monthly saving</strong></p>
+<p>With $5,500 in closing costs and a $230 monthly saving, break-even is roughly <strong>24 months</strong>. Sell or refinance again before then and the transaction cost you money. Stay longer and every subsequent month is genuine saving.</p>
+<p>The honest question is therefore not &ldquo;is the rate lower?&rdquo; but &ldquo;am I confident I will be here past the break-even point?&rdquo; If a move is plausible within two or three years, a refinance with meaningful closing costs is usually not worth it.</p>
+<h2>The trap in the monthly saving</h2>
+<p>Here is the number that gets hidden. If you are 4 years into a 30-year mortgage and refinance into a new 30-year term, you have just added 4 years back onto the loan. The monthly payment falls partly because of the better rate and partly because you stretched the repayment out again.</p>
+<p>The result is that a refinance can lower your payment while <em>raising</em> your total interest. This calculator shows lifetime interest under both loans precisely so you can see whether that has happened. If the new total is higher, the refinance is buying you monthly cash flow at a long-term cost &mdash; sometimes a reasonable trade, but it should be a conscious one.</p>
+<p>The clean way around this is to refinance into a term matching the years you have left, or shorter. Refinancing 26 remaining years into a 20-year loan at a lower rate can cut both the total interest and the payoff date at once.</p>
+<h2>What closing costs include</h2>
+<p>Typically 2&ndash;5% of the loan amount, covering the lender's origination fee, appraisal, title search and title insurance, recording fees, credit report, and prepaid items such as escrow deposits. On a $280,000 loan that is commonly $5,000&ndash;$12,000.</p>
+<p>A &ldquo;no-closing-cost&rdquo; refinance does not remove these &mdash; it either rolls them into the balance or compensates the lender with a higher rate. Both are legitimate options if you lack cash upfront, and both make the loan more expensive overall. Ask for the rate with and without to see what the convenience costs.</p>
+<h2>Beyond the rate: other reasons to refinance</h2>
+<p><strong>Removing mortgage insurance.</strong> If your equity has passed 20%, refinancing out of an FHA loan can eliminate a monthly insurance premium, sometimes justifying the move even without a large rate improvement.</p>
+<p><strong>Switching from adjustable to fixed.</strong> Converting an ARM to a fixed rate buys certainty. That has value independent of whether the rate is lower today.</p>
+<p><strong>Shortening the term.</strong> Moving from 30 years to 15 raises the payment but usually cuts lifetime interest by more than half.</p>
+<p><strong>Cash-out refinancing</strong> converts home equity into cash at mortgage rates, which are lower than most alternatives. It also increases your balance and puts your home behind the debt, so it warrants more caution than the rate alone suggests.</p>
+<h2>A practical rule</h2>
+<p>The old guidance of &ldquo;refinance when rates drop 1%&rdquo; is a rough heuristic that ignores balance size and time remaining. On a large balance, half a point can be worth it. On a small balance with six years left, even two points may not cover closing costs. Run your own numbers and check three things: monthly saving, break-even month, and total interest under both loans. If all three point the same direction, the decision is straightforward.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-list"><div class="faq-item"><h3>How much lower does the rate need to be to refinance?</h3><p>There is no fixed threshold. What matters is whether the monthly saving recovers the closing costs before you sell or refinance again. On a large balance, half a percentage point can be enough; on a small balance with few years left, even a large drop may not cover costs.</p></div><div class="faq-item"><h3>Does refinancing restart my mortgage?</h3><p>If you take a new 30-year term, yes. You return to the front of the amortisation schedule where payments are mostly interest. Refinancing into a term matching your remaining years, or shorter, avoids this.</p></div><div class="faq-item"><h3>What are typical refinance closing costs?</h3><p>Usually 2-5% of the loan amount, covering origination, appraisal, title insurance, and recording fees. A no-closing-cost refinance rolls these into the balance or the rate rather than removing them.</p></div><div class="faq-item"><h3>Can refinancing increase what I pay overall?</h3><p>Yes, and it is common. Extending the term lowers the monthly payment while increasing total interest. Always compare lifetime interest under both loans, not just the monthly figures.</p></div></div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+
+function $v(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function $s(id){var e=document.getElementById(id);return e?e.value:'';}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function show(id,title,main,sub,color,grid,note){
+  var g='';
+  if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
+    return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
+  var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
+    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'line-height:1.6">'+note+'</div>'):'';
+  document.getElementById(id).innerHTML=
+    '<div class="res-title">'+title+'</div>'+
+    '<div class="res-main" style="background:'+(color||'#1f3b34')+'">'+
+      '<div class="rl">'+main[0]+'</div><div class="rv">'+main[1]+'</div>'+
+      (sub?'<div class="rsub">'+sub+'</div>':'')+
+    '</div>'+g+n;
+}
+
+function pmt(P,r,n){ return r===0? P/n : P*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);}
+function calcRefi(){
+  var bal=$v('bal'),cr=$v('crate'),cl=$v('cleft'),nr=$v('nrate'),nt=$v('nterm'),cc=$v('costs');
+  if(bal<=0||cl<=0||nt<=0){return;}
+  var cn=cl*12, nn=nt*12;
+  var cp=pmt(bal,cr/100/12,cn), np=pmt(bal,nr/100/12,nn);
+  var ci=cp*cn-bal, ni=np*nn-bal;
+  var save=cp-np;
+  var be = save>0 ? Math.ceil(cc/save) : 0;
+  var lifetime = ci-ni-cc;
+  var color = (save>0 && lifetime>0) ? '#4d5e36' : (save>0 ? '#b08237' : '#b5543c');
+  var note;
+  if(save<=0){note='The new loan does not lower your payment. Refinancing on these terms does not help.';}
+  else{
+    note='You break even on closing costs after <strong>'+be+' months</strong> ('+(be/12).toFixed(1)+' years). ';
+    if(lifetime>0){note+='Staying past that point saves <strong>'+money(lifetime)+'</strong> over the life of the loan.';}
+    else{note+='<strong>But total interest rises by '+money(-lifetime)+'</strong> because the new '+nt+
+      '-year term stretches repayment back out. The lower payment is buying cash flow, not savings. '+
+      'Try a term closer to your remaining '+cl+' years.';}
+  }
+  show('rf-res','Refinance Analysis',['Monthly Saving',money2(save>0?save:0)],
+    money2(cp)+' now vs '+money2(np)+' new',color,
+    [['Break-Even',save>0?be+' months':'—'],['Lifetime Saving',money(lifetime)],
+     ['Interest Now',money(ci)],['Interest After',money(ni)]],note);
+}
+</script>
+</body>
+</html>

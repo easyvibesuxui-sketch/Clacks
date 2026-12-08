@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Car Loan Calculator — Monthly Payment, Interest &amp; Total Cost</title>
+<meta name="description" content="Free car loan calculator. See your monthly auto payment, total interest, and the true cost of the loan after trade-in and down payment.">
+<meta name="keywords" content="car loan calculator, auto loan calculator, car payment calculator, monthly car payment">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/car-loan-calculator">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Car Loan Calculator", "url": "https://myclacks.com/car-loan-calculator", "description": "Free car loan calculator. See your monthly auto payment, total interest, and the true cost of the loan after trade-in and down payment.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much should I put down on a car?", "acceptedAnswer": {"@type": "Answer", "text": "Around 20% on a new car and 10% on a used one is the common guideline. A larger down payment lowers both the monthly payment and total interest, and it protects you from owing more than the vehicle is worth during the early years of the loan."}}, {"@type": "Question", "name": "Is a 72 or 84-month car loan a bad idea?", "acceptedAnswer": {"@type": "Answer", "text": "It lowers the monthly payment but raises total interest substantially and keeps you in negative equity far longer. If you can only afford the car at 84 months, that is usually a signal the car is more expensive than your budget supports."}}, {"@type": "Question", "name": "Does a car loan use the same maths as a mortgage?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Both are standard amortising loans using the same payment formula. The differences are term length, typical rates, and that a car is a depreciating asset while a house usually is not."}}, {"@type": "Question", "name": "Should I take dealer financing or arrange my own?", "acceptedAnswer": {"@type": "Answer", "text": "Get a pre-approval from a bank or credit union first so you have a benchmark APR. Then let the dealer try to beat it. Dealer financing is sometimes genuinely competitive, but without a comparison you have no way to know."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance" class="active">Finance</a>
+      <a href="/#health">Health</a>
+      <a href="/#math">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#128663; Car Loan Calculator <em>free &amp; instant</em></h1>
+        <p>Your real monthly auto payment</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational estimates only.</strong> myclacks is an independent tool, not a financial advisor, lender, or tax preparer. Verify important decisions with a qualified professional.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-blue">
+      <div class="chdr-icon">&#128663;</div>
+      <div><h2>Car Loan Calculator</h2><p>Your real monthly auto payment</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Vehicle Price</label><div class="pw"><span class="pfx">$</span><input type="number" id="price" value="32000" step="any"></div></div>
+        <div class="fg"><label>Down Payment</label><div class="pw"><span class="pfx">$</span><input type="number" id="down" value="4000" step="any"></div></div>
+        <div class="fg"><label>Trade-In Value</label><div class="pw"><span class="pfx">$</span><input type="number" id="trade" value="0" step="any"></div></div>
+        <div class="fg"><label>Interest Rate (APR)</label><div class="pw pw-s"><input type="number" id="rate" value="7.5" step="any"><span class="sfx">%</span></div></div>
+        <div class="fg"><label>Loan Term</label><div class="pw pw-s"><input type="number" id="term" value="60" step="any"><span class="sfx">months</span></div></div>
+        <div class="fg"><label>Sales Tax Rate</label><div class="pw pw-s"><input type="number" id="tax" value="6" step="any"><span class="sfx">%</span></div></div>
+        <button class="cbtn" onclick="calcCar()">Calculate</button>
+      </div>
+      <div class="cresults" id="car-res">
+        <div class="res-empty"><span class="ei">&#128663;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0"><div class="sec-hd"><span class="sec-title">Related Calculators</span></div><div class="tools-grid"><a class="tool-card" href="/loan-calculator"><div class="t-icon fi">&#128176;</div><div class="t-body"><div class="t-name">Loan Calculator</div><div class="t-desc">Personal, auto &amp; student</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/dti-calculator"><div class="t-icon fi">&#128202;</div><div class="t-body"><div class="t-name">DTI Calculator</div><div class="t-desc">Debt-to-income ratio</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/mortgage-calculator"><div class="t-icon fi">&#127968;</div><div class="t-body"><div class="t-name">Mortgage Calculator</div><div class="t-desc">Monthly payment &amp; interest</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/credit-card-payoff"><div class="t-icon fi">&#128179;</div><div class="t-body"><div class="t-name">Credit Card Payoff</div><div class="t-desc">Debt-free date</div></div><span class="t-arrow">&rarr;</span></a></div></div>
+
+<section class="info-sec">
+<h2>How this car loan calculator works</h2>
+<p>Enter the vehicle price, what you are putting down, any trade-in value, the APR your lender quoted, and the term in months. The calculator adds sales tax to the price, subtracts your down payment and trade-in, and amortises the remaining balance to produce your monthly payment, total interest, and the total amount you will actually hand over by the end of the loan.</p>
+<p>The number most buyers focus on &mdash; the monthly payment &mdash; is the least informative one. A dealer can hit almost any monthly figure you name simply by stretching the term. What the calculator is really for is showing you the two numbers the monthly payment hides: total interest paid, and total cost of the vehicle.</p>
+<h2>The formula</h2>
+<p>Car loans use the standard amortising loan formula, identical to a mortgage:</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>Payment = P &times; [ r(1+r)<sup>n</sup> ] &divide; [ (1+r)<sup>n</sup> &minus; 1 ]</strong></p>
+<p>Here <strong>P</strong> is the amount financed, <strong>r</strong> is the monthly interest rate (your APR divided by 12), and <strong>n</strong> is the number of monthly payments. Amount financed is the vehicle price plus sales tax, minus your down payment and trade-in credit.</p>
+<p>Worked example: a $32,000 car with 6% sales tax comes to $33,920. Put $4,000 down and you finance $29,920. At 7.5% APR over 60 months that is roughly <strong>$600 per month</strong>, and about <strong>$6,050 in interest</strong> &mdash; meaning the car really costs close to $40,000 by the time the last payment clears.</p>
+<h2>Why the loan term matters more than the rate</h2>
+<p>Buyers negotiate hard on price and barely glance at the term, but term length is where most of the damage happens. Stretching that same $29,920 loan from 60 to 84 months drops the payment to roughly $457 &mdash; a $143 saving each month that feels like a win. Over the full loan, though, interest climbs from about $6,050 to roughly $8,470. You pay over $2,400 extra for the privilege of a smaller number.</p>
+<p>The second problem with long terms is negative equity. Cars depreciate fastest in the first two to three years, while long loans repay principal slowly at the start. On an 84-month loan you can easily owe more than the car is worth for four years or more. If it is written off or you need to sell, you cover the gap out of pocket.</p>
+<p>A widely used guideline is <strong>20/4/10</strong>: put 20% down, finance for no more than 4 years, and keep total vehicle costs &mdash; payment, insurance, fuel, maintenance &mdash; under 10% of gross income. It is conservative, and it is designed precisely to keep you from being underwater.</p>
+<h2>APR is not the same as the interest rate</h2>
+<p>The interest rate is the cost of borrowing the money. The APR bundles in lender fees, so it reflects what the loan actually costs you. When comparing offers, compare APR to APR &mdash; a lower headline rate with an origination fee attached can be the more expensive loan.</p>
+<p>Dealer financing is convenient but is often marked up: the dealer receives a rate from the lender and may add a margin before quoting you. Getting a pre-approval from your own bank or credit union before you visit gives you a real benchmark, and dealers will sometimes beat it to keep the financing business.</p>
+<h2>Costs this calculator does not include</h2>
+<p>The figure here covers principal and interest on the loan. Running a car involves more:</p>
+<ul style="padding-left:24px"><li style="margin-bottom:6px"><strong>Insurance</strong> &mdash; often $100&ndash;$250 a month, and lenders require comprehensive coverage while there is a loan on the vehicle.</li><li style="margin-bottom:6px"><strong>Registration, title, and documentation fees</strong> &mdash; usually a few hundred dollars, and frequently rolled into the loan.</li><li style="margin-bottom:6px"><strong>Fuel and maintenance</strong> &mdash; tyres, brakes, and servicing arrive whether budgeted or not.</li><li style="margin-bottom:6px"><strong>Depreciation</strong> &mdash; not a bill, but the largest real cost of new-car ownership.</li></ul>
+<p>Add these to the monthly payment before deciding what you can afford. A $600 payment is realistically $850&ndash;$950 a month once the car is on the road.</p>
+<h2>Getting to a lower payment honestly</h2>
+<p>There are only three levers that reduce a car payment without simply deferring the cost: borrow less, secure a lower APR, or buy a cheaper car. Increasing the down payment cuts both the payment and total interest. Improving your credit score before applying can move the APR by several points, which on a five-year loan is worth thousands. And a one- or two-year-old vehicle lets the first owner absorb the steepest depreciation while you get most of the useful life.</p>
+<p>Extending the term is the one lever that lowers the payment while raising the true cost. It is worth being clear-eyed that it is a financing decision, not a saving.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-list"><div class="faq-item"><h3>How much should I put down on a car?</h3><p>Around 20% on a new car and 10% on a used one is the common guideline. A larger down payment lowers both the monthly payment and total interest, and it protects you from owing more than the vehicle is worth during the early years of the loan.</p></div><div class="faq-item"><h3>Is a 72 or 84-month car loan a bad idea?</h3><p>It lowers the monthly payment but raises total interest substantially and keeps you in negative equity far longer. If you can only afford the car at 84 months, that is usually a signal the car is more expensive than your budget supports.</p></div><div class="faq-item"><h3>Does a car loan use the same maths as a mortgage?</h3><p>Yes. Both are standard amortising loans using the same payment formula. The differences are term length, typical rates, and that a car is a depreciating asset while a house usually is not.</p></div><div class="faq-item"><h3>Should I take dealer financing or arrange my own?</h3><p>Get a pre-approval from a bank or credit union first so you have a benchmark APR. Then let the dealer try to beat it. Dealer financing is sometimes genuinely competitive, but without a comparison you have no way to know.</p></div></div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+
+function $v(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function $s(id){var e=document.getElementById(id);return e?e.value:'';}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function show(id,title,main,sub,color,grid,note){
+  var g='';
+  if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
+    return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
+  var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
+    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'line-height:1.6">'+note+'</div>'):'';
+  document.getElementById(id).innerHTML=
+    '<div class="res-title">'+title+'</div>'+
+    '<div class="res-main" style="background:'+(color||'#1f3b34')+'">'+
+      '<div class="rl">'+main[0]+'</div><div class="rv">'+main[1]+'</div>'+
+      (sub?'<div class="rsub">'+sub+'</div>':'')+
+    '</div>'+g+n;
+}
+
+function calcCar(){
+  var price=$v('price'),down=$v('down'),trade=$v('trade'),rate=$v('rate'),term=$v('term'),tax=$v('tax');
+  if(price<=0||term<=0){return;}
+  var taxed=price*(1+tax/100);
+  var P=taxed-down-trade;
+  if(P<0)P=0;
+  var r=rate/100/12, pay;
+  if(r===0){pay=P/term;}else{pay=P*(r*Math.pow(1+r,term))/(Math.pow(1+r,term)-1);}
+  var total=pay*term, interest=total-P;
+  var note='Financing <strong>'+money(P)+'</strong> over '+term+' months. Total interest of <strong>'+money(interest)+
+    '</strong> means this vehicle really costs <strong>'+money(down+trade+total)+'</strong> all in.';
+  if(term>72){note+=' A term this long usually leaves you owing more than the car is worth for several years.';}
+  show('car-res','Your Car Loan',['Monthly Payment',money2(pay)],
+    money(P)+' financed at '+rate+'% for '+term+' months','#1f3b34',
+    [['Total Interest',money(interest)],['Amount Financed',money(P)],
+     ['Total of Payments',money(total)],['Price incl. Tax',money(taxed)]],note);
+}
+</script>
+</body>
+</html>

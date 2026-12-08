@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Salary Calculator — Hourly to Annual, Weekly, Monthly Pay</title>
+<meta name="description" content="Free salary calculator. Convert hourly wage to annual salary, or annual salary to monthly, weekly, daily, and hourly pay. See your full pay breakdown instantly.">
+<meta name="keywords" content="salary calculator, hourly to annual salary, annual salary calculator, pay calculator, wage calculator, paycheck calculator">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/salary-calculator">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Salary Calculator","url":"https://myclacks.com/salary-calculator","description":"Free salary calculator. Convert hourly wage to annual salary or annual salary to monthly, weekly, and daily pay instantly.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert hourly wage to annual salary?","acceptedAnswer":{"@type":"Answer","text":"Multiply your hourly rate by hours per week, then by weeks per year. Standard full-time: hourly x 40 x 52 = annual. So $25/hr x 40 x 52 = $52,000/year."}},{"@type":"Question","name":"What is a bi-weekly pay schedule?","acceptedAnswer":{"@type":"Answer","text":"Bi-weekly means paid every two weeks, resulting in 26 paychecks per year. This is the most common US pay schedule. It differs from semi-monthly (24 paychecks per year)."}},{"@type":"Question","name":"How much of my salary should I save?","acceptedAnswer":{"@type":"Answer","text":"The 50/30/20 rule suggests saving 20% of net income. For retirement specifically, aim for 10-15% of gross income. Emergency fund target is 3-6 months of expenses."}}]}]}</script>
+</head>
+<body>
+
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance" class="active" data-key="navFin">Finance</a>
+      <a href="/#health" data-key="navHlt">Health</a>
+      <a href="/#math" data-key="navMth">Math</a>
+      <a href="/" data-key="navAll">All Tools</a>
+    </nav>
+    <div class="hdr-right"><div class="lang-wrap">
+      <button class="lang-btn" onclick="toggleMenu()"><span id="cf">🇺🇸</span><span id="cn">English</span><span style="opacity:.5;font-size:11px">▾</span></button>
+      <div class="lang-menu" id="lang-menu">
+        <div class="lang-opt" onclick="setLang('en','🇺🇸')"><span class="flg">🇺🇸</span> English (US)</div>
+        <div class="lang-opt" onclick="setLang('en-CA','🇨🇦')"><span class="flg">🇨🇦</span> English (Canada)</div>
+        <div class="lang-opt" onclick="setLang('en-GB','🇬🇧')"><span class="flg">🇬🇧</span> English (UK)</div>
+        <div class="lang-div"></div>
+        <div class="lang-opt" onclick="setLang('fr','🇫🇷')"><span class="flg">🇫🇷</span> Français</div>
+        <div class="lang-opt" onclick="setLang('de','🇩🇪')"><span class="flg">🇩🇪</span> Deutsch</div>
+        <div class="lang-opt" onclick="setLang('es','🇪🇸')"><span class="flg">🇪🇸</span> Español</div>
+        <div class="lang-opt" onclick="setLang('it','🇮🇹')"><span class="flg">🇮🇹</span> Italiano</div>
+        <div class="lang-opt" onclick="setLang('nl','🇳🇱')"><span class="flg">🇳🇱</span> Nederlands</div>
+        <div class="lang-div"></div>
+        <div class="lang-opt" onclick="setLang('pl','🇵🇱')"><span class="flg">🇵🇱</span> Polski</div>
+        <div class="lang-opt" onclick="setLang('cs','🇨🇿')"><span class="flg">🇨🇿</span> Čeština</div>
+        <div class="lang-opt" onclick="setLang('ru','🇷🇺')"><span class="flg">🇷🇺</span> Русский</div>
+        <div class="lang-opt" onclick="setLang('uk','🇺🇦')"><span class="flg">🇺🇦</span> Українська</div>
+        <div class="lang-opt" onclick="setLang('bg','🇧🇬')"><span class="flg">🇧🇬</span> Български</div>
+        <div class="lang-opt" onclick="setLang('hr','🇭🇷')"><span class="flg">🇭🇷</span> Hrvatski</div>
+      </div>
+    </div></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>💼 <span data-key="toolSalary">Salary Calculator</span> <em>— All Pay Periods</em></h1>
+        <p data-key="descSalary">Hourly to annual, gross to net.</p>
+      </div>
+      <div class="hero-badge"><span class="dot"></span>No signup · 100% private</div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational estimates only.</strong> myclacks is an independent tool, not a financial advisor, lender, or tax preparer. Formulas are sourced from the IRS, Federal Reserve, and published research (see <a href="/about" style="color:#9c5128">About</a>). Verify important decisions with a qualified professional.</div></div>
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-rose">
+      <div class="chdr-icon">💼</div>
+      <div><h2 data-key="toolSalary">Salary Calculator</h2><p data-key="descSalary">Hourly to annual, gross to net.</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Amount</label>
+          <div class="pw"><span class="pfx" id="sls1">$</span><input type="number" id="sla" value="65000" min="0"></div></div>
+        <div class="fg"><label>Pay Period</label>
+          <select id="slp">
+            <option value="annual">Annual</option>
+            <option value="monthly">Monthly</option>
+            <option value="biweekly">Bi-Weekly</option>
+            <option value="weekly">Weekly</option>
+            <option value="daily">Daily</option>
+            <option value="hourly">Hourly</option>
+          </select></div>
+        <div class="fg"><label>Hours per Week</label>
+          <input type="number" id="slh" value="40" min="1" max="168"></div>
+        <div class="fg"><label>Weeks per Year</label>
+          <input type="number" id="slw" value="52" min="1" max="52"></div>
+        <button class="cbtn cbtn-rose" id="slbtn" onclick="calcSalary()" data-key="btnCalc">Calculate</button>
+      </div>
+      <div class="cresults" id="salary-res">
+        <div class="res-empty"><span class="ei">💼</span><span data-key="resEmpty">Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0">
+  <div class="sec-hd"><h2 class="sec-title">🔗 Related Calculators</h2></div>
+  <div class="tools-grid">
+    <a class="tool-card" href="/tax-calculator"><div class="t-icon fi">📋</div><div class="t-body"><div class="t-name">Tax Calculator</div><div class="t-desc">Find your actual take-home pay</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/retirement-calculator"><div class="t-icon fi">👴</div><div class="t-body"><div class="t-name">Retirement Calculator</div><div class="t-desc">How much to save from your salary</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/loan-calculator"><div class="t-icon fi">💰</div><div class="t-body"><div class="t-name">Loan Calculator</div><div class="t-desc">What loan can your salary support?</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/percentage-calculator"><div class="t-icon mi">%</div><div class="t-body"><div class="t-name">Percentage Calculator</div><div class="t-desc">Calculate raises &amp; bonuses</div></div><span class="t-arrow">→</span></a>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<section class="info-sec">
+<p>Only need the yearly figure from an hourly rate? Use the <a href="/annual-income-calculator">annual income calculator</a>.</p>
+  <h2>How to Use This Salary Calculator</h2>
+  <p>Enter your annual salary or hourly wage and the calculator converts it to every useful time unit: hourly, daily, weekly, biweekly, monthly, and annual. It also estimates take-home pay after federal taxes. Use it when comparing job offers, evaluating a raise, converting between hourly and salaried positions, or understanding what a freelance rate actually works out to per year.</p>
+  <p>The tax estimate is based on federal rates only. Your actual take-home depends on state taxes, pre-tax deductions (401k, health insurance), FICA taxes (7.65%), and other withholding. Use it as a planning estimate, not a precise paycheck prediction.</p>
+
+  <h2>Understanding the True Value of a Salary</h2>
+  <p>Two job offers at the same base salary can have very different real values. A $75,000 offer with full health insurance, 4% 401(k) match, and 20 PTO days is worth significantly more than $75,000 with no benefits. When evaluating compensation, add the full benefits value:</p>
+  <ul style="padding-left:24px">
+    <li style="margin-bottom:6px"><strong>Health insurance:</strong> Employer-sponsored coverage averages $7,000–$8,000/year per employee — this is essentially tax-free compensation.</li>
+    <li style="margin-bottom:6px"><strong>401(k) match:</strong> A 3% match on a $75,000 salary is $2,250/year in free money.</li>
+    <li style="margin-bottom:6px"><strong>Remote work:</strong> Eliminating a commute saves the average worker $4,000–$8,000/year in transportation, meals, and clothing costs.</li>
+    <li style="margin-bottom:6px"><strong>PTO:</strong> Each additional week of paid vacation is worth roughly 2% of your annual salary.</li>
+  </ul>
+
+  <h2>Hourly to Salary Conversion</h2>
+  <p>The standard formula for full-time work (40 hrs/week, 52 weeks/year): <strong>hourly rate × 2,080 = annual salary</strong>. A $25/hour job pays $52,000/year. But freelancers and contractors need to account for self-employment tax (15.3%), no paid time off, and no benefits — a contractor hourly rate should be 25–40% higher than an equivalent salaried position to break even after accounting for these costs.</p>
+
+  <h2>Salary Growth Over a Career</h2>
+  <p>Average annual salary growth in the US is 3–5% for workers who stay in the same role. Switching jobs typically yields 10–20% increases, which is why studies consistently show job-changers earn more over a career than those who stay put. Using this calculator to see the compounded effect of a 4% annual raise versus a 10% raise every few years can be eye-opening.</p>
+
+  
+<h2>Gross pay is not what you receive</h2>
+<p>An advertised salary is a gross figure &mdash; the amount before anything is deducted. What lands in your account is typically 20&ndash;35% lower once income tax, national insurance or payroll taxes, pension contributions, and any benefit premiums come out.</p>
+<p>This matters when comparing offers. A role paying 10% more with worse benefits and a higher-cost location can leave you materially worse off in real terms. The figure worth comparing is take-home pay adjusted for cost of living, not the headline number.</p>
+<h2>Converting between pay periods</h2>
+<p>The conversions rest on a few standard assumptions:</p>
+<ul><li><strong>Hourly to annual:</strong> hourly rate &times; hours per week &times; 52</li><li><strong>Annual to monthly:</strong> annual &divide; 12</li><li><strong>Annual to biweekly:</strong> annual &divide; 26</li><li><strong>Annual to weekly:</strong> annual &divide; 52</li></ul>
+<p>A subtlety catches people out: a year contains 52.18 weeks, so biweekly pay produces <strong>26 or occasionally 27 pay periods</strong> depending on how the calendar falls. In a 27-period year, each paycheque is slightly smaller if the annual salary is fixed &mdash; which surprises employees who assume a payroll error.</p>
+<p>Similarly, a semi-monthly schedule (24 payments) and a biweekly one (26) are not the same thing, and produce different amounts per cheque for identical annual pay.</p>
+<h2>What else belongs in the comparison</h2>
+<p>Total compensation is more than salary. Employer pension contributions are deferred pay and can be worth several percent. Health insurance premiums paid by an employer represent real money you would otherwise spend. Paid leave has a calculable value &mdash; five extra days is roughly 2% of salary.</p>
+<p>Then there are the costs a job imposes: commuting time and expense, required equipment, and, for contract work, the self-employment taxes and unpaid time between engagements that an employee never sees. Contract rates typically need to be <strong>25&ndash;40% above</strong> an equivalent salary to break even once these are counted.</p>
+<h2>Frequently Asked Questions</h2>
+  <div class="faq-list">
+    <div class="faq-item"><h3>What is a good salary in the US?</h3><p>The US median household income is approximately $75,000 as of 2025. Individual income varies widely by location — $70,000 is comfortable in Tulsa, Oklahoma but tight in San Francisco. Cost of living-adjusted income is a more useful comparison than raw numbers across different cities.</p></div>
+    <div class="faq-item"><h3>How are biweekly and semi-monthly pay different?</h3><p>Biweekly = every 2 weeks, resulting in 26 paychecks/year (2 months have 3 paychecks). Semi-monthly = twice per month, always 24 paychecks/year. Biweekly pay results in slightly larger individual checks; semi-monthly is more predictable for budgeting since it aligns with calendar months.</p></div>
+    <div class="faq-item"><h3>What percentage of my salary should I save?</h3><p>The 50/30/20 rule suggests 20% for savings and debt repayment. For retirement specifically, aim for 10–15% of gross income including employer match. If you're starting late, 20%+ is needed to catch up. Even starting at 5–8% and increasing by 1% annually builds strong long-term habits.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">m myclacks</div>
+    <p class="fp"><span class="lk">🔒</span><span data-key="footerPrivacy">All calculations are performed locally in your browser. We never store your data.</span></p>
+    <div class="flinks">
+      <a href="/">Home</a><a href="/mortgage-calculator">Mortgage</a><a href="/loan-calculator">Loan</a><a href="/compound-interest-calculator">Compound Interest</a><a href="/retirement-calculator">Retirement</a><a href="/tax-calculator">Tax</a><a href="/percentage-calculator">Percentage</a><a href="/bmi-calculator">BMI</a><a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p data-key="footerCopy">© 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@latest/dist/motion.js"></script>
+<script src="calchub-shared.js"></script>
+<script>
+function calcSalary(){
+  const t=T[curLang]||T.en;
+  const amount=parseFloat(document.getElementById('sla').value)||0;
+  const period=document.getElementById('slp').value;
+  const hpw=parseFloat(document.getElementById('slh').value)||40;
+  const wpy=parseFloat(document.getElementById('slw').value)||52;
+  if(amount<=0) return;
+  let annual;
+  switch(period){
+    case 'annual':   annual=amount; break;
+    case 'monthly':  annual=amount*12; break;
+    case 'biweekly': annual=amount*26; break;
+    case 'weekly':   annual=amount*wpy; break;
+    case 'daily':    annual=amount*(wpy*5); break;
+    case 'hourly':   annual=amount*hpw*wpy; break;
+    default:         annual=amount;
+  }
+  const monthly=annual/12;
+  const biweekly=annual/26;
+  const weekly=annual/wpy;
+  const daily=annual/(wpy*5);
+  const hourly=annual/(hpw*wpy);
+  document.getElementById('salary-res').innerHTML=`
+    <div class="res-title">Salary Breakdown</div>
+    <div class="res-main" style="background:#E11D48">
+      <div class="rl">Annual Salary</div>
+      <div class="rv" id="sl-ann">—</div>
+    </div>
+    <div class="res-grid">
+      <div class="rb"><div class="rl">Monthly</div><div class="rv" id="sl-mo">—</div></div>
+      <div class="rb"><div class="rl">Bi-Weekly</div><div class="rv" id="sl-bw">—</div></div>
+      <div class="rb"><div class="rl">Weekly</div><div class="rv" id="sl-wk">—</div></div>
+      <div class="rb"><div class="rl">Daily</div><div class="rv" id="sl-dy">—</div></div>
+    </div>
+    <div class="rb-green rb" style="margin-top:10px">
+      <div class="rl">Effective Hourly Rate</div>
+      <div class="rv">${fmt(hourly,curLang)} / hr (${hpw}h/wk × ${wpy} wks)</div>
+    </div>`;
+  countUp(document.getElementById('sl-ann'),annual,curLang);
+  countUp(document.getElementById('sl-mo'),monthly,curLang);
+  countUp(document.getElementById('sl-bw'),biweekly,curLang);
+  countUp(document.getElementById('sl-wk'),weekly,curLang);
+  countUp(document.getElementById('sl-dy'),daily,curLang);
+  if(typeof Motion!=='undefined'){const{animate,stagger}=Motion;animate('#salary-res .res-title,#salary-res .res-main,#salary-res .res-grid,#salary-res .rb-green',{opacity:[0,1],y:[18,0]},{duration:.4,delay:stagger(.07),easing:[.16,1,.3,1]});animate('#slbtn',{scale:[.96,1.02,1]},{duration:.4,easing:[.16,1,.3,1]});}
+}
+</script>
+</body>
+</html>

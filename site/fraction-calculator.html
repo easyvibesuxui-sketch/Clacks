@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Fraction Calculator — Add, Subtract, Multiply</title>
+<meta name="description" content="Free fraction calculator. Add, subtract, multiply or divide two fractions with the result simplified and shown as a decimal.">
+<meta name="keywords" content="fraction calculator, add fractions, simplify fractions, divide fractions">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/fraction-calculator">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Fraction Calculator", "url": "https://myclacks.com/fraction-calculator", "description": "Free fraction calculator. Add, subtract, multiply or divide two fractions with the result simplified and shown as a decimal.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you add fractions with different denominators?", "acceptedAnswer": {"@type": "Answer", "text": "Cross-multiply: a/b + c/d equals (ad + cb) divided by bd. Then simplify by dividing the result by the greatest common divisor of the numerator and denominator."}}, {"@type": "Question", "name": "Why do you flip the second fraction when dividing?", "acceptedAnswer": {"@type": "Answer", "text": "Because dividing by a number is the same as multiplying by its reciprocal. Dividing by c/d is identical to multiplying by d/c, since those two multiply to 1."}}, {"@type": "Question", "name": "How do I simplify a fraction?", "acceptedAnswer": {"@type": "Answer", "text": "Divide both the numerator and denominator by their greatest common divisor. For 38/24 the GCD is 2, giving 19/12."}}, {"@type": "Question", "name": "What is an improper fraction?", "acceptedAnswer": {"@type": "Answer", "text": "One where the numerator is larger than the denominator, such as 19/12. It represents the same value as the mixed number 1 and 7/12, and is easier to use in calculations."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance">Finance</a>
+      <a href="/#health">Health</a>
+      <a href="/#math" class="active">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#189; Fraction Calculator <em>free &amp; instant</em></h1>
+        <p>Add, subtract, multiply, divide &mdash; simplified</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational use.</strong> Double-check results that matter &mdash; rounding and input assumptions can shift an answer.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-purple">
+      <div class="chdr-icon">&#189;</div>
+      <div><h2>Fraction Calculator</h2><p>Add, subtract, multiply, divide &mdash; simplified</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>First Numerator</label><input type="number" id="n1" value="3" step="any"></div>
+        <div class="fg"><label>First Denominator</label><input type="number" id="d1" value="4" step="any"></div>
+        <div class="fg"><label>Operation</label><select id="op"><option value="+" selected>Add  ( + )</option><option value="-">Subtract  ( − )</option><option value="*">Multiply  ( × )</option><option value="/">Divide  ( ÷ )</option></select></div>
+        <div class="fg"><label>Second Numerator</label><input type="number" id="n2" value="5" step="any"></div>
+        <div class="fg"><label>Second Denominator</label><input type="number" id="d2" value="6" step="any"></div>
+        <button class="cbtn" onclick="calcFrac()">Calculate</button>
+      </div>
+      <div class="cresults" id="fr-res">
+        <div class="res-empty"><span class="ei">&#189;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0"><div class="sec-hd"><span class="sec-title">Related Calculators</span></div><div class="tools-grid"><a class="tool-card" href="/percentage-calculator"><div class="t-icon mi">&#37;</div><div class="t-body"><div class="t-name">Percentage Calculator</div><div class="t-desc">Percent of, change &amp; more</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/ratio-calculator"><div class="t-icon mi">&#9878;</div><div class="t-body"><div class="t-name">Ratio Calculator</div><div class="t-desc">Simplify &amp; scale ratios</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/average-calculator"><div class="t-icon mi">&#128207;</div><div class="t-body"><div class="t-name">Average Calculator</div><div class="t-desc">Mean, median &amp; mode</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/standard-deviation-calculator"><div class="t-icon mi">&#128202;</div><div class="t-body"><div class="t-name">Standard Deviation</div><div class="t-desc">Spread of a data set</div></div><span class="t-arrow">&rarr;</span></a></div></div>
+
+<section class="info-sec">
+<h2>The four operations</h2>
+<p><strong>Addition and subtraction</strong> require a common denominator. The reliable method is to cross-multiply:</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>a/b + c/d = (ad + cb) / bd<br>a/b &minus; c/d = (ad &minus; cb) / bd</strong></p>
+<p>For 3/4 + 5/6: (3&times;6 + 5&times;4) / (4&times;6) = (18 + 20) / 24 = 38/24, which simplifies to <strong>19/12</strong>, or 1 7/12.</p>
+<p><strong>Multiplication</strong> is the easiest &mdash; multiply across the top and across the bottom:</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>a/b &times; c/d = ac / bd</strong></p>
+<p><strong>Division</strong> is multiplication by the reciprocal &mdash; flip the second fraction and multiply:</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>a/b &divide; c/d = a/b &times; d/c = ad / bc</strong></p>
+<h2>Why dividing means flipping</h2>
+<p>This rule is usually memorised without explanation, which is a shame because the reason is simple. Dividing by a number means asking how many of it fit into the first quantity.</p>
+<p>Take 1/2 &divide; 1/4. How many quarters fit into a half? Two. And indeed 1/2 &times; 4/1 = 4/2 = 2. Dividing by a fraction smaller than one produces a <em>larger</em> answer, because you are counting how many small pieces fit into something bigger.</p>
+<p>More formally, dividing by c/d is the same as multiplying by its multiplicative inverse d/c, since (c/d) &times; (d/c) = 1. The rule is not a trick; it follows from what division means.</p>
+<h2>Simplifying with the greatest common divisor</h2>
+<p>A fraction is in lowest terms when the numerator and denominator share no common factor other than 1. To simplify, divide both by their greatest common divisor.</p>
+<p>For 38/24: the GCD is 2, so dividing both gives <strong>19/12</strong>. For 24/36: the GCD is 12, giving 2/3.</p>
+<p>The Euclidean algorithm finds the GCD efficiently &mdash; repeatedly replace the larger number with the remainder of dividing it by the smaller, until the remainder is zero. For 38 and 24: 38 mod 24 = 14, then 24 mod 14 = 10, then 14 mod 10 = 4, then 10 mod 4 = 2, then 4 mod 2 = 0. The GCD is 2.</p>
+<h2>Improper fractions and mixed numbers</h2>
+<p>An improper fraction has a numerator larger than its denominator, such as 19/12. A mixed number expresses the same value as a whole part plus a proper fraction: 1 7/12.</p>
+<p>To convert, divide the numerator by the denominator. The quotient is the whole number and the remainder becomes the new numerator: 19 &divide; 12 = 1 remainder 7, giving 1 7/12.</p>
+<p>Going the other way, multiply the whole number by the denominator and add the numerator: 2 3/5 becomes (2&times;5 + 3)/5 = 13/5.</p>
+<p>Mixed numbers are easier to read; improper fractions are easier to compute with. Convert to improper form before doing arithmetic, then back at the end if the context calls for it.</p>
+<h2>Where fractions still matter</h2>
+<p><strong>Cooking.</strong> Scaling a recipe that serves 4 to serve 6 means multiplying every quantity by 3/2. Two-thirds of 3/4 cup is 1/2 cup exactly &mdash; a calculation decimals make messier, not cleaner.</p>
+<p><strong>Construction and woodworking.</strong> Imperial measurements are fraction-based throughout: 3/8 inch, 5/16 inch, 11/16 inch. Adding board thicknesses and cut allowances is fraction arithmetic.</p>
+<p><strong>Music.</strong> Time signatures and note durations are fractions, and rhythmic subdivision is fraction arithmetic performed in real time.</p>
+<p><strong>Exact values.</strong> One third is exactly 1/3. As a decimal it is 0.333... and any truncation introduces error that compounds through subsequent calculations. This is why fractions persist in mathematics rather than being replaced by decimals.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-list"><div class="faq-item"><h3>How do you add fractions with different denominators?</h3><p>Cross-multiply: a/b + c/d equals (ad + cb) divided by bd. Then simplify by dividing the result by the greatest common divisor of the numerator and denominator.</p></div><div class="faq-item"><h3>Why do you flip the second fraction when dividing?</h3><p>Because dividing by a number is the same as multiplying by its reciprocal. Dividing by c/d is identical to multiplying by d/c, since those two multiply to 1.</p></div><div class="faq-item"><h3>How do I simplify a fraction?</h3><p>Divide both the numerator and denominator by their greatest common divisor. For 38/24 the GCD is 2, giving 19/12.</p></div><div class="faq-item"><h3>What is an improper fraction?</h3><p>One where the numerator is larger than the denominator, such as 19/12. It represents the same value as the mixed number 1 and 7/12, and is easier to use in calculations.</p></div></div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+
+function $v(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function $s(id){var e=document.getElementById(id);return e?e.value:'';}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function show(id,title,main,sub,color,grid,note){
+  var g='';
+  if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
+    return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
+  var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
+    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'line-height:1.6">'+note+'</div>'):'';
+  document.getElementById(id).innerHTML=
+    '<div class="res-title">'+title+'</div>'+
+    '<div class="res-main" style="background:'+(color||'#1f3b34')+'">'+
+      '<div class="rl">'+main[0]+'</div><div class="rv">'+main[1]+'</div>'+
+      (sub?'<div class="rsub">'+sub+'</div>':'')+
+    '</div>'+g+n;
+}
+
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t;}return a||1;}
+function calcFrac(){
+  var n1=$v('n1'),d1=$v('d1'),n2=$v('n2'),d2=$v('d2'),op=$s('op');
+  if(d1===0||d2===0){return;}
+  var n,d;
+  if(op==='+'){n=n1*d2+n2*d1;d=d1*d2;}
+  else if(op==='-'){n=n1*d2-n2*d1;d=d1*d2;}
+  else if(op==='*'){n=n1*n2;d=d1*d2;}
+  else{ if(n2===0){return;} n=n1*d2;d=d1*n2;}
+  if(d<0){n=-n;d=-d;}
+  var g=gcd(n,d), sn=n/g, sd=d/g;
+  var dec=d!==0?(n/d):0;
+  var whole=Math.trunc(sn/sd), rem=Math.abs(sn%sd);
+  var mixed = (Math.abs(sn)>Math.abs(sd)&&rem!==0) ? (whole+' '+rem+'/'+Math.abs(sd)) :
+              (rem===0 ? String(sn/sd) : sn+'/'+sd);
+  var opTxt={'+':'+','-':'−','*':'×','/':'÷'}[op];
+  var note=n1+'/'+d1+' '+opTxt+' '+n2+'/'+d2+' = <strong>'+n+'/'+d+'</strong>, which simplifies to <strong>'+
+    sn+'/'+sd+'</strong> after dividing both by their greatest common divisor of '+g+'.';
+  if(op==='/'){note+=' Dividing flips the second fraction to '+d2+'/'+n2+' and multiplies.';}
+  show('fr-res','Fraction Result',['Simplified',sn+'/'+sd],
+    n1+'/'+d1+' '+opTxt+' '+n2+'/'+d2,'#6b7d4f',
+    [['Unsimplified',n+'/'+d],['Mixed Number',mixed],
+     ['Decimal',(Math.round(dec*100000)/100000)],['GCD Divided By',g]],note);
+}
+</script>
+</body>
+</html>

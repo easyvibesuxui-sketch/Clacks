@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Water Intake Calculator — How Much Water You Need Daily</title>
+<meta name="description" content="Free water intake calculator. Estimate your daily hydration needs based on body weight, activity level, and climate.">
+<meta name="keywords" content="water intake calculator, how much water per day, daily hydration, water needs">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/water-intake-calculator">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Water Intake Calculator", "url": "https://myclacks.com/water-intake-calculator", "description": "Free water intake calculator. Estimate your daily hydration needs based on body weight, activity level, and climate.", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much water should I drink a day?", "acceptedAnswer": {"@type": "Answer", "text": "Roughly half to two-thirds of an ounce per pound of body weight, plus about 12 ounces per 30 minutes of exercise and more in heat. Individual needs vary considerably, so use urine colour as a practical check."}}, {"@type": "Question", "name": "Does coffee count toward water intake?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The mild diuretic effect of caffeine is more than offset by the water in the drink, so coffee produces a net gain in body water. Alcohol is the genuine exception, since it suppresses the hormone that conserves water."}}, {"@type": "Question", "name": "Is the eight glasses a day rule real?", "acceptedAnswer": {"@type": "Answer", "text": "It has no clear basis in research. It appears to derive from a 1945 recommendation that explicitly noted most of the fluid comes from food - a caveat that was dropped as the figure spread."}}, {"@type": "Question", "name": "Can you drink too much water?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, though rarely. Drinking large volumes very quickly can dilute blood sodium dangerously. Healthy kidneys handle roughly a litre per hour, so the risk comes from drinking fast rather than from a high daily total spread out."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance">Finance</a>
+      <a href="/#health" class="active">Health</a>
+      <a href="/#math">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#128167; Water Intake Calculator <em>free &amp; instant</em></h1>
+        <p>A realistic daily hydration target</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For general information only.</strong> myclacks is not a medical provider. These estimates use population-level formulas and cannot account for your individual health. Speak with a doctor or registered dietitian before changing your diet or exercise.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-green">
+      <div class="chdr-icon">&#128167;</div>
+      <div><h2>Water Intake Calculator</h2><p>A realistic daily hydration target</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Body Weight</label><div class="pw pw-s"><input type="number" id="wt" value="180" step="any"><span class="sfx">lb</span></div></div>
+        <div class="fg"><label>Daily Exercise</label><div class="pw pw-s"><input type="number" id="mins" value="45" step="any"><span class="sfx">minutes</span></div></div>
+        <div class="fg"><label>Climate</label><select id="climate"><option value="1.0" selected>Temperate</option><option value="1.1">Warm</option><option value="1.2">Hot or humid</option><option value="0.95">Cold</option></select></div>
+        <button class="cbtn" onclick="calcWater()">Calculate</button>
+      </div>
+      <div class="cresults" id="wa-res">
+        <div class="res-empty"><span class="ei">&#128167;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0"><div class="sec-hd"><span class="sec-title">Related Calculators</span></div><div class="tools-grid"><a class="tool-card" href="/calorie-calculator"><div class="t-icon hi">&#128293;</div><div class="t-body"><div class="t-name">Calorie Calculator</div><div class="t-desc">Daily energy needs</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/bmi-calculator"><div class="t-icon hi">&#9878;</div><div class="t-body"><div class="t-name">BMI Calculator</div><div class="t-desc">Body mass index</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/heart-rate-zone-calculator"><div class="t-icon hi">&#10084;</div><div class="t-body"><div class="t-name">Heart Rate Zones</div><div class="t-desc">Training zones</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/ideal-weight-calculator"><div class="t-icon hi">&#127919;</div><div class="t-body"><div class="t-name">Ideal Weight</div><div class="t-desc">Healthy weight range</div></div><span class="t-arrow">&rarr;</span></a></div></div>
+
+<section class="info-sec">
+<h2>Where the estimate comes from</h2>
+<p>A common starting point is <strong>half to two-thirds of an ounce per pound of body weight</strong>, adjusted upward for exercise and climate. For someone at 180 lb, that base is roughly 90&ndash;120 ounces, or about 11&ndash;15 cups.</p>
+<p>Exercise adds roughly 12 ounces per 30 minutes of activity, more in heat. Hot or humid conditions raise needs by around 10&ndash;20% even at rest, because you lose water continuously through sweat and respiration.</p>
+<p>This is an estimate, not a prescription. Individual needs vary substantially with sweat rate, diet, medication, and health conditions.</p>
+<h2>The eight-glasses myth</h2>
+<p>The familiar advice to drink eight 8-ounce glasses a day has no clear origin in research. It is often traced to a 1945 US Food and Nutrition Board recommendation of about 2.5 litres daily &mdash; which included the note that <em>most of this quantity is contained in prepared foods</em>. That sentence was dropped, and the figure became a rule about drinking water alone.</p>
+<p>In reality, roughly <strong>20% of daily water intake comes from food</strong>. Fruit and vegetables are largely water: cucumber and lettuce around 96%, watermelon 92%, oranges 87%. Soup, yoghurt, and even rice and pasta contribute meaningfully.</p>
+<h2>Everything counts, including coffee</h2>
+<p>All fluids contribute to hydration. Tea, coffee, milk, juice, and soft drinks are all mostly water and all count toward your total.</p>
+<p>The belief that caffeine dehydrates you is largely mistaken at normal intakes. Caffeine has a mild diuretic effect, but the water in the drink more than offsets it &mdash; a cup of coffee produces a net gain in body water. Studies comparing coffee to water at moderate intakes find no meaningful difference in hydration status.</p>
+<p>Alcohol is the genuine exception. It suppresses vasopressin, the hormone that tells your kidneys to conserve water, producing a real net loss.</p>
+<h2>How to tell if you are drinking enough</h2>
+<p>Urine colour is the most practical indicator. Pale straw suggests adequate hydration; dark amber suggests you need more. Clear and colourless usually means you are drinking more than necessary, which is harmless for most people but not an achievement.</p>
+<p>Thirst is a reasonably reliable signal for healthy adults under normal conditions &mdash; the idea that feeling thirsty means you are already dangerously dehydrated overstates the case. Thirst becomes less reliable in older adults, during intense exercise, and in very hot conditions, which is when deliberate drinking matters more.</p>
+<p>Other signs of insufficient intake include headache, fatigue, difficulty concentrating, and dry mouth. These are non-specific, so they are worth considering alongside urine colour rather than alone.</p>
+<h2>When you need noticeably more</h2>
+<p><strong>Exercise</strong>, particularly prolonged or in heat. Sweat rates vary from under half a litre to over two litres per hour between individuals.</p>
+<p><strong>Hot or humid weather</strong>, and high altitude, where breathing rate and fluid loss both increase.</p>
+<p><strong>Illness</strong> involving fever, vomiting, or diarrhoea, where losses can be substantial.</p>
+<p><strong>Pregnancy and breastfeeding</strong> both raise requirements meaningfully.</p>
+<p><strong>High-protein or high-fibre diets</strong> increase water needs for processing and digestion.</p>
+<h2>Can you drink too much?</h2>
+<p>Yes, though it is uncommon. Drinking large volumes rapidly can dilute blood sodium to dangerous levels &mdash; hyponatraemia &mdash; which is a genuine medical emergency. It has occurred in endurance athletes who over-drank during long events and in water-drinking contests.</p>
+<p>Healthy kidneys can process roughly 0.8&ndash;1.0 litres per hour, so problems arise from drinking far beyond that rate rather than from a high daily total spread across the day. Sipping steadily is both more comfortable and safer than drinking large amounts at once.</p>
+<p>If you have kidney disease, heart failure, or take medication affecting fluid balance, your fluid intake should be set by your doctor rather than a general formula.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-list"><div class="faq-item"><h3>How much water should I drink a day?</h3><p>Roughly half to two-thirds of an ounce per pound of body weight, plus about 12 ounces per 30 minutes of exercise and more in heat. Individual needs vary considerably, so use urine colour as a practical check.</p></div><div class="faq-item"><h3>Does coffee count toward water intake?</h3><p>Yes. The mild diuretic effect of caffeine is more than offset by the water in the drink, so coffee produces a net gain in body water. Alcohol is the genuine exception, since it suppresses the hormone that conserves water.</p></div><div class="faq-item"><h3>Is the eight glasses a day rule real?</h3><p>It has no clear basis in research. It appears to derive from a 1945 recommendation that explicitly noted most of the fluid comes from food - a caveat that was dropped as the figure spread.</p></div><div class="faq-item"><h3>Can you drink too much water?</h3><p>Yes, though rarely. Drinking large volumes very quickly can dilute blood sodium dangerously. Healthy kidneys handle roughly a litre per hour, so the risk comes from drinking fast rather than from a high daily total spread out.</p></div></div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+
+function $v(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function $s(id){var e=document.getElementById(id);return e?e.value:'';}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function show(id,title,main,sub,color,grid,note){
+  var g='';
+  if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
+    return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
+  var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
+    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'line-height:1.6">'+note+'</div>'):'';
+  document.getElementById(id).innerHTML=
+    '<div class="res-title">'+title+'</div>'+
+    '<div class="res-main" style="background:'+(color||'#1f3b34')+'">'+
+      '<div class="rl">'+main[0]+'</div><div class="rv">'+main[1]+'</div>'+
+      (sub?'<div class="rsub">'+sub+'</div>':'')+
+    '</div>'+g+n;
+}
+
+function calcWater(){
+  var wt=$v('wt'),mins=$v('mins'),cl=parseFloat($s('climate'))||1;
+  if(wt<=0){return;}
+  var base=wt*0.55;
+  var ex=(mins/30)*12;
+  var oz=(base+ex)*cl;
+  var cups=oz/8, L=oz*0.0295735, bottles=oz/16.9;
+  var note='About <strong>'+Math.round(oz)+' oz ('+L.toFixed(1)+' litres)</strong> daily from all sources. '+
+    'Roughly 20% typically comes from food, so aim for around <strong>'+Math.round(oz*0.8)+
+    ' oz in drinks</strong>. Tea and coffee count. Use urine colour as your real check &mdash; pale straw is the target.';
+  show('wa-res','Daily Water Target',['Total Fluid',Math.round(oz)+' oz'],
+    L.toFixed(1)+' litres · '+Math.round(cups)+' cups','#1f3b34',
+    [['In Litres',L.toFixed(1)+' L'],['Cups (8 oz)',Math.round(cups)],
+     ['Bottles (16.9 oz)',bottles.toFixed(1)],['From Drinks (~80%)',Math.round(oz*0.8)+' oz']],note);
+}
+</script>
+</body>
+</html>

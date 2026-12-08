@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Body Fat Calculator — US Navy Method with Tape Measurements</title>
+<meta name="description" content="Free body fat percentage calculator using the US Navy circumference method. Enter tape measurements to estimate body fat and lean mass.">
+<meta name="keywords" content="body fat calculator, body fat percentage, navy method, lean body mass">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/body-fat-calculator">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Body Fat Calculator", "url": "https://myclacks.com/body-fat-calculator", "description": "Free body fat percentage calculator using the US Navy circumference method. Enter tape measurements to estimate body fat and lean mass.", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How accurate is the Navy body fat method?", "acceptedAnswer": {"@type": "Answer", "text": "Typically within 3-4 percentage points of a DEXA scan for average builds. It is less accurate for very lean, very heavy, or unusually proportioned individuals. It is best used to track change over time rather than to establish an exact figure."}}, {"@type": "Question", "name": "What is a healthy body fat percentage?", "acceptedAnswer": {"@type": "Answer", "text": "Commonly cited fitness ranges are around 14-17% for men and 21-24% for women. Essential fat - the minimum needed for physiological function - is roughly 2-5% for men and 10-13% for women."}}, {"@type": "Question", "name": "Why is body fat better than BMI?", "acceptedAnswer": {"@type": "Answer", "text": "BMI uses only height and weight, so it cannot tell muscle from fat. A muscular person can register as overweight by BMI while carrying low body fat. Body fat percentage measures composition directly."}}, {"@type": "Question", "name": "How often should I measure?", "acceptedAnswer": {"@type": "Answer", "text": "Every two to four weeks is enough. Body fat changes slowly, and measuring more often mostly captures measurement noise and day-to-day fluid shifts rather than real change."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance">Finance</a>
+      <a href="/#health" class="active">Health</a>
+      <a href="/#math">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#128170; Body Fat Calculator <em>free &amp; instant</em></h1>
+        <p>US Navy tape-measure estimate</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For general information only.</strong> myclacks is not a medical provider. These estimates use population-level formulas and cannot account for your individual health. Speak with a doctor or registered dietitian before changing your diet or exercise.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-green">
+      <div class="chdr-icon">&#128170;</div>
+      <div><h2>Body Fat Calculator</h2><p>US Navy tape-measure estimate</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Sex</label><select id="sex"><option value="m" selected>Male</option><option value="f">Female</option></select></div>
+        <div class="fg"><label>Height</label><div class="pw pw-s"><input type="number" id="ht" value="70" step="any"><span class="sfx">inches</span></div></div>
+        <div class="fg"><label>Weight</label><div class="pw pw-s"><input type="number" id="wt" value="180" step="any"><span class="sfx">lb</span></div></div>
+        <div class="fg"><label>Neck Circumference</label><div class="pw pw-s"><input type="number" id="neck" value="15" step="any"><span class="sfx">inches</span></div></div>
+        <div class="fg"><label>Waist Circumference</label><div class="pw pw-s"><input type="number" id="waist" value="34" step="any"><span class="sfx">inches</span></div></div>
+        <div class="fg"><label>Hip Circumference (women only)</label><div class="pw pw-s"><input type="number" id="hip" value="38" step="any"><span class="sfx">inches</span></div></div>
+        <button class="cbtn" onclick="calcBF()">Calculate</button>
+      </div>
+      <div class="cresults" id="bf-res">
+        <div class="res-empty"><span class="ei">&#128170;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0"><div class="sec-hd"><span class="sec-title">Related Calculators</span></div><div class="tools-grid"><a class="tool-card" href="/bmi-calculator"><div class="t-icon hi">&#9878;</div><div class="t-body"><div class="t-name">BMI Calculator</div><div class="t-desc">Body mass index</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/ideal-weight-calculator"><div class="t-icon hi">&#127919;</div><div class="t-body"><div class="t-name">Ideal Weight</div><div class="t-desc">Healthy weight range</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/calorie-calculator"><div class="t-icon hi">&#128293;</div><div class="t-body"><div class="t-name">Calorie Calculator</div><div class="t-desc">Daily energy needs</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/macro-calculator"><div class="t-icon hi">&#127859;</div><div class="t-body"><div class="t-name">Macro Calculator</div><div class="t-desc">Protein, carbs &amp; fat</div></div><span class="t-arrow">&rarr;</span></a></div></div>
+
+<section class="info-sec">
+<h2>Why body fat beats BMI</h2>
+<p>BMI uses only height and weight, so it cannot distinguish muscle from fat. A muscular athlete and a sedentary person of the same height and weight receive the same BMI despite entirely different body composition. Body fat percentage measures the thing people actually care about.</p>
+<p>This calculator uses the US Navy circumference method, which estimates body fat from tape measurements. It requires no equipment beyond a flexible tape measure and takes about a minute.</p>
+<h2>How to measure correctly</h2>
+<p>Measurement error is the largest source of error in this method, so technique matters more than the formula.</p>
+<p><strong>Neck:</strong> just below the larynx, with the tape sloping slightly downward at the front. Do not flare the shoulders or tense the neck.</p>
+<p><strong>Waist:</strong> for men, at the navel. For women, at the narrowest point of the torso. Measure after a normal exhale &mdash; do not suck in, and do not push the tape into the skin.</p>
+<p><strong>Hips (women):</strong> at the widest point of the buttocks.</p>
+<p>Keep the tape level and snug without compressing. Measure at the same time of day, ideally in the morning before eating, and take each measurement twice. A half-inch difference at the waist shifts the result by roughly a full percentage point.</p>
+<h2>The formula</h2>
+<p>The Navy method uses logarithmic regression equations:</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>Men: 86.010 &times; log&#8321;&#8320;(waist &minus; neck) &minus; 70.041 &times; log&#8321;&#8320;(height) + 36.76<br>Women: 163.205 &times; log&#8321;&#8320;(waist + hip &minus; neck) &minus; 97.684 &times; log&#8321;&#8320;(height) &minus; 78.387</strong></p>
+<p>The women's formula includes hip circumference because fat distribution differs, and using waist alone would systematically misestimate. Both formulas work by inferring how much of your girth is fat rather than frame.</p>
+<h2>Reading the result</h2>
+<p>Commonly cited ranges, though these vary by source and population:</p>
+<ul style="padding-left:24px"><li style="margin-bottom:6px"><strong>Men:</strong> essential fat 2&ndash;5% &middot; athletes 6&ndash;13% &middot; fitness 14&ndash;17% &middot; average 18&ndash;24% &middot; above 25% classified as obese</li><li style="margin-bottom:6px"><strong>Women:</strong> essential fat 10&ndash;13% &middot; athletes 14&ndash;20% &middot; fitness 21&ndash;24% &middot; average 25&ndash;31% &middot; above 32% classified as obese</li></ul>
+<p>Women carry more essential fat than men for physiological reasons including hormone production. Comparing the two sets of numbers directly is not meaningful.</p>
+<h2>Accuracy and its limits</h2>
+<p>The Navy method typically falls within about 3&ndash;4 percentage points of DEXA scanning &mdash; useful for tracking but not precise. It was developed on military populations and tends to be less accurate at the extremes: very lean, very heavy, or unusually proportioned individuals will see larger deviations.</p>
+<p>Because it infers fat from circumference, it cannot distinguish a thick waist caused by fat from one caused by muscular obliques or a broad frame. Nor can it detect visceral fat specifically, which is the type most associated with metabolic risk.</p>
+<p>The practical implication: use it to track your own trend over time rather than to establish an exact figure. A reading that moves from 22% to 19% over three months is meaningful even if neither number is exactly right, because the measurement error is consistent in the same direction.</p>
+<h2>Better and worse alternatives</h2>
+<p><strong>DEXA scan</strong> is the practical gold standard, giving fat, lean mass, and bone density with regional breakdown. Costs money and requires a facility.</p>
+<p><strong>Hydrostatic weighing</strong> and <strong>Bod Pod</strong> are accurate but less accessible.</p>
+<p><strong>Skinfold calipers</strong> are accurate in trained hands and unreliable in untrained ones.</p>
+<p><strong>Bioelectrical impedance</strong> scales are convenient and heavily affected by hydration &mdash; readings can swing several percentage points between morning and evening on the same day.</p>
+<p>For most purposes, consistent tape measurements plus progress photographs tell you more about change over time than an expensive one-off measurement.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-list"><div class="faq-item"><h3>How accurate is the Navy body fat method?</h3><p>Typically within 3-4 percentage points of a DEXA scan for average builds. It is less accurate for very lean, very heavy, or unusually proportioned individuals. It is best used to track change over time rather than to establish an exact figure.</p></div><div class="faq-item"><h3>What is a healthy body fat percentage?</h3><p>Commonly cited fitness ranges are around 14-17% for men and 21-24% for women. Essential fat - the minimum needed for physiological function - is roughly 2-5% for men and 10-13% for women.</p></div><div class="faq-item"><h3>Why is body fat better than BMI?</h3><p>BMI uses only height and weight, so it cannot tell muscle from fat. A muscular person can register as overweight by BMI while carrying low body fat. Body fat percentage measures composition directly.</p></div><div class="faq-item"><h3>How often should I measure?</h3><p>Every two to four weeks is enough. Body fat changes slowly, and measuring more often mostly captures measurement noise and day-to-day fluid shifts rather than real change.</p></div></div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+
+function $v(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function $s(id){var e=document.getElementById(id);return e?e.value:'';}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function show(id,title,main,sub,color,grid,note){
+  var g='';
+  if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
+    return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
+  var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
+    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'line-height:1.6">'+note+'</div>'):'';
+  document.getElementById(id).innerHTML=
+    '<div class="res-title">'+title+'</div>'+
+    '<div class="res-main" style="background:'+(color||'#1f3b34')+'">'+
+      '<div class="rl">'+main[0]+'</div><div class="rv">'+main[1]+'</div>'+
+      (sub?'<div class="rsub">'+sub+'</div>':'')+
+    '</div>'+g+n;
+}
+
+function calcBF(){
+  var sex=$s('sex'),ht=$v('ht'),wt=$v('wt'),neck=$v('neck'),waist=$v('waist'),hip=$v('hip');
+  if(ht<=0||wt<=0||neck<=0||waist<=0){return;}
+  var bf;
+  if(sex==='m'){
+    if(waist-neck<=0){return;}
+    bf=86.010*Math.log10(waist-neck)-70.041*Math.log10(ht)+36.76;
+  }else{
+    if(hip<=0||waist+hip-neck<=0){return;}
+    bf=163.205*Math.log10(waist+hip-neck)-97.684*Math.log10(ht)-78.387;
+  }
+  if(bf<2)bf=2; if(bf>65)bf=65;
+  var fatLb=wt*bf/100, leanLb=wt-fatLb;
+  var cat,color;
+  if(sex==='m'){
+    if(bf<6){cat='Essential fat — very low';color='#b08237';}
+    else if(bf<14){cat='Athletic';color='#4d5e36';}
+    else if(bf<18){cat='Fitness';color='#4d5e36';}
+    else if(bf<25){cat='Average';color='#b08237';}
+    else{cat='Above average';color='#bd6a3c';}
+  }else{
+    if(bf<14){cat='Essential fat — very low';color='#b08237';}
+    else if(bf<21){cat='Athletic';color='#4d5e36';}
+    else if(bf<25){cat='Fitness';color='#4d5e36';}
+    else if(bf<32){cat='Average';color='#b08237';}
+    else{cat='Above average';color='#bd6a3c';}
+  }
+  var note='<strong>'+cat+'.</strong> This method is typically within 3&ndash;4 percentage points of a DEXA scan, '+
+    'so treat it as a trend tool rather than an exact figure. Measure at the same time of day, '+
+    'ideally before eating, and compare readings a few weeks apart.';
+  show('bf-res','Body Fat Estimate',['Body Fat',bf.toFixed(1)+'%'],
+    cat+' · US Navy method',color,
+    [['Fat Mass',fatLb.toFixed(1)+' lb'],['Lean Mass',leanLb.toFixed(1)+' lb'],
+     ['Total Weight',wt+' lb'],['Category',cat]],note);
+}
+</script>
+</body>
+</html>

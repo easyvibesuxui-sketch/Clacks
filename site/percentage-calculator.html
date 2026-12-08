@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Percentage Calculator — % Of, Change, Discount &amp; Tip</title>
+<meta name="description" content="Free percentage calculator. Calculate what percent of a number, percentage change, discount price, and tip amounts. 4 modes in one tool.">
+<meta name="keywords" content="percentage calculator, percent calculator, discount calculator, tip calculator, percentage change calculator, percent of a number">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/percentage-calculator">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Percentage Calculator","url":"https://myclacks.com/percentage-calculator","description":"Free percentage calculator. Calculate percentages, percentage change, and more instantly.","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate a percentage of a number?","acceptedAnswer":{"@type":"Answer","text":"Multiply the number by the percentage and divide by 100. For example, 20% of 150 equals 30."}},{"@type":"Question","name":"How do I calculate percentage change?","acceptedAnswer":{"@type":"Answer","text":"Percentage change equals (New Value minus Old Value) divided by Old Value, times 100. A price going from 80 to 100 is a 25% increase."}},{"@type":"Question","name":"What is the percentage difference formula?","acceptedAnswer":{"@type":"Answer","text":"Percentage difference equals the absolute difference divided by the average of the two values, times 100."}}]}]}</script>
+</head>
+<body>
+
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance" data-key="navFin">Finance</a>
+      <a href="/#health" data-key="navHlt">Health</a>
+      <a href="/#math" class="active" data-key="navMth">Math</a>
+      <a href="/" data-key="navAll">All Tools</a>
+    </nav>
+    <div class="hdr-right"><div class="lang-wrap">
+      <button class="lang-btn" onclick="toggleMenu()"><span id="cf">🇺🇸</span><span id="cn">English</span><span style="opacity:.5;font-size:11px">▾</span></button>
+      <div class="lang-menu" id="lang-menu">
+        <div class="lang-opt" onclick="setLang('en','🇺🇸')"><span class="flg">🇺🇸</span> English (US)</div>
+        <div class="lang-opt" onclick="setLang('en-CA','🇨🇦')"><span class="flg">🇨🇦</span> English (Canada)</div>
+        <div class="lang-opt" onclick="setLang('en-GB','🇬🇧')"><span class="flg">🇬🇧</span> English (UK)</div>
+        <div class="lang-div"></div>
+        <div class="lang-opt" onclick="setLang('fr','🇫🇷')"><span class="flg">🇫🇷</span> Français</div>
+        <div class="lang-opt" onclick="setLang('de','🇩🇪')"><span class="flg">🇩🇪</span> Deutsch</div>
+        <div class="lang-opt" onclick="setLang('es','🇪🇸')"><span class="flg">🇪🇸</span> Español</div>
+        <div class="lang-opt" onclick="setLang('it','🇮🇹')"><span class="flg">🇮🇹</span> Italiano</div>
+        <div class="lang-opt" onclick="setLang('nl','🇳🇱')"><span class="flg">🇳🇱</span> Nederlands</div>
+        <div class="lang-div"></div>
+        <div class="lang-opt" onclick="setLang('pl','🇵🇱')"><span class="flg">🇵🇱</span> Polski</div>
+        <div class="lang-opt" onclick="setLang('cs','🇨🇿')"><span class="flg">🇨🇿</span> Čeština</div>
+        <div class="lang-opt" onclick="setLang('ru','🇷🇺')"><span class="flg">🇷🇺</span> Русский</div>
+        <div class="lang-opt" onclick="setLang('uk','🇺🇦')"><span class="flg">🇺🇦</span> Українська</div>
+        <div class="lang-opt" onclick="setLang('bg','🇧🇬')"><span class="flg">🇧🇬</span> Български</div>
+        <div class="lang-opt" onclick="setLang('hr','🇭🇷')"><span class="flg">🇭🇷</span> Hrvatski</div>
+      </div>
+    </div></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>% <span data-key="toolPercent">Percentage Calculator</span> <em>— 4 Modes</em></h1>
+        <p data-key="descPercent">Discount, tip, increase and tax.</p>
+      </div>
+      <div class="hero-badge"><span class="dot"></span>No signup · 100% private</div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational estimates only.</strong> myclacks is an independent tool, not a financial advisor, lender, or tax preparer. Formulas are sourced from the IRS, Federal Reserve, and published research (see <a href="/about" style="color:#9c5128">About</a>). Verify important decisions with a qualified professional.</div></div>
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-blue">
+      <div class="chdr-icon">%</div>
+      <div><h2 data-key="toolPercent">Percentage Calculator</h2><p data-key="descPercent">Discount, tip, increase and tax.</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="utog" style="display:grid;grid-template-columns:repeat(4,1fr)">
+          <button class="ubtn on" id="pm1" onclick="setPct('of')">% Of</button>
+          <button class="ubtn" id="pm2" onclick="setPct('change')">% Change</button>
+          <button class="ubtn" id="pm3" onclick="setPct('discount')">Discount</button>
+          <button class="ubtn" id="pm4" onclick="setPct('tip')">Tip</button>
+        </div>
+        <div id="pct-of">
+          <div class="fg" style="margin-top:8px"><label>Percentage (%)</label><input type="number" id="pp1" value="15" step="0.1"></div>
+          <div class="fg"><label>Of Number</label><div class="pw"><span class="pfx" id="pcs1">$</span><input type="number" id="pp2" value="250"></div></div>
+        </div>
+        <div id="pct-change" style="display:none">
+          <div class="fg" style="margin-top:8px"><label>From Value</label><input type="number" id="pf" value="100"></div>
+          <div class="fg"><label>To Value</label><input type="number" id="pt" value="125"></div>
+        </div>
+        <div id="pct-discount" style="display:none">
+          <div class="fg" style="margin-top:8px"><label>Original Price</label><div class="pw"><span class="pfx" id="pcs2">$</span><input type="number" id="pop" value="200"></div></div>
+          <div class="fg"><label>Discount (%)</label><input type="number" id="pdisc" value="20" step="0.1"></div>
+        </div>
+        <div id="pct-tip" style="display:none">
+          <div class="fg" style="margin-top:8px"><label>Bill Amount</label><div class="pw"><span class="pfx" id="pcs3">$</span><input type="number" id="pbill" value="85"></div></div>
+          <div class="fg"><label>Tip Percentage (%)</label><input type="number" id="ptip" value="18" step="1"></div>
+          <div class="fg"><label>Split Between (People)</label><input type="number" id="psplit" value="2" min="1"></div>
+        </div>
+        <button class="cbtn" id="pctbtn" onclick="calcPct()" data-key="btnCalc">Calculate</button>
+      </div>
+      <div class="cresults" id="pct-res">
+        <div class="res-empty"><span class="ei">%</span><span data-key="resEmpty">Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0">
+  <div class="sec-hd"><h2 class="sec-title">🔗 Related Calculators</h2></div>
+  <div class="tools-grid">
+    <a class="tool-card" href="/tax-calculator"><div class="t-icon fi">📋</div><div class="t-body"><div class="t-name">Tax Calculator</div><div class="t-desc">Estimate your income tax %</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/salary-calculator"><div class="t-icon fi">💼</div><div class="t-body"><div class="t-name">Salary Calculator</div><div class="t-desc">Convert hourly to annual pay</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/loan-calculator"><div class="t-icon fi">💰</div><div class="t-body"><div class="t-name">Loan Calculator</div><div class="t-desc">Calculate loan interest rates</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/bmi-calculator"><div class="t-icon hi">⚖️</div><div class="t-body"><div class="t-name">BMI Calculator</div><div class="t-desc">Body mass index &amp; calories</div></div><span class="t-arrow">→</span></a>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<section class="info-sec">
+  <h2>How to Use This Percentage Calculator</h2>
+  <p>This calculator handles the three most common percentage questions in one tool. Use <strong>What is X% of Y?</strong> for calculating discounts, tips, and tax amounts. Use <strong>X is what percent of Y?</strong> to find a rate or ratio. Use <strong>Percentage change</strong> to calculate growth rates, price changes, and comparing two values over time. All results update instantly as you type.</p>
+
+  <h2>The Three Core Percentage Formulas</h2>
+  <p><strong>Finding a percentage of a number:</strong> Multiply the number by the percentage expressed as a decimal. 15% of $240 = 240 × 0.15 = $36. This handles tips, discounts, commissions, tax calculations, and investment returns.</p>
+  <p><strong>Finding what percentage one number is of another:</strong> Divide the part by the whole, then multiply by 100. If 35 out of 200 students passed, the pass rate is (35 ÷ 200) × 100 = 17.5%.</p>
+  <p><strong>Percentage change:</strong> Subtract the old value from the new value, divide by the old value, multiply by 100. A stock that went from $48 to $63 increased by (63 − 48) ÷ 48 × 100 = 31.25%.</p>
+
+  <h2>Real-World Uses for Percentages</h2>
+  <ul style="padding-left:24px">
+    <li style="margin-bottom:6px"><strong>Restaurant tips:</strong> 15% is standard, 18–20% is good, 20–25% is generous. On a $85 bill: 18% = $15.30; 20% = $17.</li>
+    <li style="margin-bottom:6px"><strong>Sales tax:</strong> Average US combined sales tax is about 7.12%. A $299 item with 8% tax costs $299 × 1.08 = $322.92.</li>
+    <li style="margin-bottom:6px"><strong>Discounts:</strong> A 30% discount on a $150 item = $150 × 0.30 = $45 off → final price $105. Or multiply: $150 × 0.70 = $105 directly.</li>
+    <li style="margin-bottom:6px"><strong>Pay raises:</strong> A 4.5% raise on a $58,000 salary = $58,000 × 0.045 = $2,610 increase → new salary $60,610.</li>
+    <li style="margin-bottom:6px"><strong>Investment returns:</strong> A portfolio that grew from $24,000 to $31,500 earned a 31.25% return.</li>
+  </ul>
+
+  <h2>Common Percentage Mistakes to Avoid</h2>
+  <p><strong>Percentages don't add symmetrically.</strong> A 50% drop followed by a 50% gain does NOT return you to the original value. Starting at $100, a 50% drop takes you to $50. A 50% gain on $50 only brings you back to $75 — you're still down 25%. This asymmetry is why investment losses are harder to recover from than people expect.</p>
+  <p><strong>Percentage of a percentage.</strong> An interest rate that rises from 2% to 3% has increased by 1 percentage point, but by 50% in relative terms. Financial reporting uses both forms — make sure you know which one is being cited.</p>
+
+  
+<h2>The three questions percentages answer</h2>
+<p>Almost every percentage problem is one of three forms, and knowing which you are solving prevents most errors.</p>
+<p><strong>What is X% of Y?</strong> Multiply: 15% of 80 is 0.15 &times; 80 = 12.</p>
+<p><strong>X is what percent of Y?</strong> Divide and multiply by 100: 12 is 12 &divide; 80 = 15% of 80.</p>
+<p><strong>X is P% of what?</strong> Divide: if 12 is 15% of something, that something is 12 &divide; 0.15 = 80.</p>
+<p>The third form is the one people get wrong most often, because the instinct is to multiply rather than divide.</p>
+<h2>Percentage change and the base problem</h2>
+<p>To find the change between two values:</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>Change % = (New &minus; Old) &divide; Old &times; 100</strong></p>
+<p>The denominator must be the <em>original</em> value. This is the source of the most common percentage error there is: a rise from 40 to 50 is a 25% increase, but a fall from 50 to 40 is a 20% decrease. Same absolute change, different base, different percentage.</p>
+<p>It follows that a 50% loss requires a 100% gain to recover. A stock falling from $100 to $50 has lost half; returning to $100 requires doubling. This asymmetry is why large losses are so much more damaging than equivalent-sized gains are helpful.</p>
+<h2>Percentage points versus percent</h2>
+<p>These are different and are frequently conflated, sometimes deliberately.</p>
+<p>If an interest rate rises from 4% to 6%, that is an increase of <strong>2 percentage points</strong>, or a <strong>50% increase</strong> in the rate. Both statements are true and they sound very different, which is why the choice of framing matters in reporting.</p>
+<p>The same applies to stacked percentages. Two consecutive 10% increases are not a 20% increase &mdash; they are 21%, because the second applies to the already-increased figure. And a 20% increase followed by a 20% decrease leaves you at 96% of where you started, not back to even.</p>
+<h2>Frequently Asked Questions</h2>
+  <div class="faq-list">
+    <div class="faq-item"><h3>How do I quickly calculate a 20% tip in my head?</h3><p>Move the decimal one place left to get 10%, then double it for 20%. On a $73 bill: 10% = $7.30, doubled = $14.60. For 15%, find 10% ($7.30), take half of that ($3.65), and add them: $10.95.</p></div>
+    <div class="faq-item"><h3>What's the difference between percentage points and percent?</h3><p>A percentage point is an absolute difference between two percentages. If unemployment rises from 4% to 6%, it rose by 2 percentage points — but by 50% in relative terms (2 ÷ 4 = 0.5). The distinction matters enormously in finance, economics, and politics where small changes in rates are reported both ways.</p></div>
+    <div class="faq-item"><h3>How do I find the original price before a discount?</h3><p>If an item is marked down 25% and now costs $90, the original price was $90 ÷ (1 − 0.25) = $90 ÷ 0.75 = $120. Don't make the mistake of adding 25% back to $90 — that gives you $112.50, which is wrong.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">m myclacks</div>
+    <p class="fp"><span class="lk">🔒</span><span data-key="footerPrivacy">All calculations are performed locally in your browser. We never store your data.</span></p>
+    <div class="flinks">
+      <a href="/">Home</a><a href="/mortgage-calculator">Mortgage</a><a href="/loan-calculator">Loan</a><a href="/compound-interest-calculator">Compound Interest</a><a href="/retirement-calculator">Retirement</a><a href="/tax-calculator">Tax</a><a href="/salary-calculator">Salary</a><a href="/bmi-calculator">BMI</a><a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p data-key="footerCopy">© 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@latest/dist/motion.js"></script>
+<script src="calchub-shared.js"></script>
+<script>
+let pctMode='of';
+function setPct(mode){
+  pctMode=mode;
+  ['of','change','discount','tip'].forEach(m=>{
+    document.getElementById('pct-'+m).style.display=m===mode?'block':'none';
+    document.getElementById('pm'+(m==='of'?1:m==='change'?2:m==='discount'?3:4)).classList.toggle('on',m===mode);
+  });
+  document.getElementById('pct-res').innerHTML='<div class="res-empty"><span class="ei">%</span><span>Enter values and click Calculate</span></div>';
+}
+function calcPct(){
+  const t=T[curLang]||T.en;
+  const sym=t.currSym||'$';
+  const res=document.getElementById('pct-res');
+  let html='';
+  if(pctMode==='of'){
+    const pct=parseFloat(document.getElementById('pp1').value)||0;
+    const num=parseFloat(document.getElementById('pp2').value)||0;
+    const result=num*(pct/100);
+    html=`<div class="res-title">${pct}% of ${num}</div>
+    <div class="res-main" style="background:var(--primary)"><div class="rl">Result</div><div class="rv">${result%1===0?result.toLocaleString():result.toFixed(4)}</div></div>
+    <div class="res-grid">
+      <div class="rb"><div class="rl">${pct}% of ${num}</div><div class="rv">${result.toFixed(2)}</div></div>
+      <div class="rb"><div class="rl">Remaining (${100-pct}%)</div><div class="rv">${(num-result).toFixed(2)}</div></div>
+    </div>`;
+  } else if(pctMode==='change'){
+    const from=parseFloat(document.getElementById('pf').value)||0;
+    const to=parseFloat(document.getElementById('pt').value)||0;
+    const change=((to-from)/Math.abs(from)*100);
+    const isUp=change>=0;
+    html=`<div class="res-title">Percentage Change</div>
+    <div class="res-main" style="background:${isUp?'#059669':'#DC2626'}"><div class="rl">${isUp?'Increase':'Decrease'}</div><div class="rv">${isUp?'+':''}${change.toFixed(2)}%</div><div class="rsub">${from} → ${to}</div></div>
+    <div class="res-grid">
+      <div class="rb"><div class="rl">Absolute Change</div><div class="rv">${isUp?'+':''}${(to-from).toFixed(2)}</div></div>
+      <div class="rb"><div class="rl">Ratio (To/From)</div><div class="rv">${(to/from).toFixed(4)}×</div></div>
+    </div>`;
+  } else if(pctMode==='discount'){
+    const orig=parseFloat(document.getElementById('pop').value)||0;
+    const disc=parseFloat(document.getElementById('pdisc').value)||0;
+    const save=orig*(disc/100);
+    const price=orig-save;
+    html=`<div class="res-title">${disc}% Off ${sym}${orig.toLocaleString()}</div>
+    <div class="res-main" style="background:#D97706"><div class="rl">Final Price</div><div class="rv">${sym}${price.toFixed(2)}</div><div class="rsub">You save ${sym}${save.toFixed(2)}</div></div>
+    <div class="res-grid">
+      <div class="rb"><div class="rl">Original Price</div><div class="rv">${sym}${orig.toFixed(2)}</div></div>
+      <div class="rb rb-green"><div class="rl">Amount Saved</div><div class="rv">${sym}${save.toFixed(2)}</div></div>
+    </div>`;
+  } else if(pctMode==='tip'){
+    const bill=parseFloat(document.getElementById('pbill').value)||0;
+    const tipPct=parseFloat(document.getElementById('ptip').value)||18;
+    const split=parseInt(document.getElementById('psplit').value)||1;
+    const tipAmt=bill*(tipPct/100);
+    const total=bill+tipAmt;
+    const perPerson=total/split;
+    html=`<div class="res-title">Tip Calculator — ${tipPct}% on ${sym}${bill.toFixed(2)}</div>
+    <div class="res-main" style="background:var(--primary)"><div class="rl">Total Bill</div><div class="rv">${sym}${total.toFixed(2)}</div><div class="rsub">Split ${split} ways → ${sym}${perPerson.toFixed(2)} each</div></div>
+    <div class="res-grid">
+      <div class="rb"><div class="rl">Tip Amount</div><div class="rv">${sym}${tipAmt.toFixed(2)}</div></div>
+      <div class="rb"><div class="rl">Tip per Person</div><div class="rv">${sym}${(tipAmt/split).toFixed(2)}</div></div>
+      <div class="rb"><div class="rl">Bill per Person</div><div class="rv">${sym}${(bill/split).toFixed(2)}</div></div>
+      <div class="rb"><div class="rl">Total per Person</div><div class="rv">${sym}${perPerson.toFixed(2)}</div></div>
+    </div>`;
+  }
+  res.innerHTML=html;
+  if(typeof Motion!=='undefined'){const{animate,stagger}=Motion;animate('#pct-res .res-title,#pct-res .res-main,#pct-res .res-grid',{opacity:[0,1],y:[18,0]},{duration:.4,delay:stagger(.07),easing:[.16,1,.3,1]});animate('#pctbtn',{scale:[.96,1.02,1]},{duration:.4,easing:[.16,1,.3,1]});}
+}
+</script>
+</body>
+</html>

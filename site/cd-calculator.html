@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CD Calculator — Certificate of Deposit Interest &amp; Maturity Value</title>
+<meta name="description" content="Free CD calculator. See the maturity value and interest earned on a certificate of deposit at any APY, term, and compounding frequency.">
+<meta name="keywords" content="CD calculator, certificate of deposit calculator, CD interest, APY calculator">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/cd-calculator">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CD Calculator", "url": "https://myclacks.com/cd-calculator", "description": "Free CD calculator. See the maturity value and interest earned on a certificate of deposit at any APY, term, and compounding frequency.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between APY and interest rate?", "acceptedAnswer": {"@type": "Answer", "text": "The interest rate is the base rate before compounding. APY includes the effect of compounding and therefore reflects what you actually earn over a year. Always compare APY to APY when shopping for a CD."}}, {"@type": "Question", "name": "What happens if I withdraw from a CD early?", "acceptedAnswer": {"@type": "Answer", "text": "You pay a penalty, typically three to twelve months of interest depending on the term. On short CDs this can exceed the interest earned, meaning you get back less than you deposited."}}, {"@type": "Question", "name": "Are CDs a good place for an emergency fund?", "acceptedAnswer": {"@type": "Answer", "text": "Generally no. Emergencies do not wait for maturity, and the early withdrawal penalty undermines the purpose. A high-yield savings account keeps the money accessible while still earning interest."}}, {"@type": "Question", "name": "What is a CD ladder?", "acceptedAnswer": {"@type": "Answer", "text": "Splitting your money across CDs with staggered maturities so one matures each year. It lets you capture longer-term rates while keeping part of your money accessible annually, reducing the risk of locking everything in at the wrong time."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance" class="active">Finance</a>
+      <a href="/#health">Health</a>
+      <a href="/#math">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#127974; CD Calculator <em>free &amp; instant</em></h1>
+        <p>Maturity value on a certificate of deposit</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational estimates only.</strong> myclacks is an independent tool, not a financial advisor, lender, or tax preparer. Verify important decisions with a qualified professional.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-blue">
+      <div class="chdr-icon">&#127974;</div>
+      <div><h2>CD Calculator</h2><p>Maturity value on a certificate of deposit</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Deposit Amount</label><div class="pw"><span class="pfx">$</span><input type="number" id="dep" value="10000" step="any"></div></div>
+        <div class="fg"><label>APY</label><div class="pw pw-s"><input type="number" id="apy" value="4.5" step="any"><span class="sfx">%</span></div></div>
+        <div class="fg"><label>Term</label><div class="pw pw-s"><input type="number" id="mo" value="12" step="any"><span class="sfx">months</span></div></div>
+        <div class="fg"><label>Compounding</label><select id="comp"><option value="12" selected>Monthly</option><option value="4">Quarterly</option><option value="365">Daily</option><option value="1">Annually</option></select></div>
+        <button class="cbtn" onclick="calcCD()">Calculate</button>
+      </div>
+      <div class="cresults" id="cd-res">
+        <div class="res-empty"><span class="ei">&#127974;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0"><div class="sec-hd"><span class="sec-title">Related Calculators</span></div><div class="tools-grid"><a class="tool-card" href="/compound-interest-calculator"><div class="t-icon fi">&#128200;</div><div class="t-body"><div class="t-name">Compound Interest</div><div class="t-desc">Growth over time</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/retirement-calculator"><div class="t-icon fi">&#127958;</div><div class="t-body"><div class="t-name">Retirement Calculator</div><div class="t-desc">Are you on track?</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/loan-calculator"><div class="t-icon fi">&#128176;</div><div class="t-body"><div class="t-name">Loan Calculator</div><div class="t-desc">Personal, auto &amp; student</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/mortgage-calculator"><div class="t-icon fi">&#127968;</div><div class="t-body"><div class="t-name">Mortgage Calculator</div><div class="t-desc">Monthly payment &amp; interest</div></div><span class="t-arrow">&rarr;</span></a></div></div>
+
+<section class="info-sec">
+<h2>What a certificate of deposit is</h2>
+<p>A CD is a time deposit: you commit a fixed sum for a fixed period, and the bank pays a fixed rate in return. The rate is typically higher than a standard savings account because you have given up access to the money for the term. Withdraw early and you pay a penalty, usually several months of interest.</p>
+<p>Enter your deposit, the APY offered, the term in months, and how often interest compounds to see the maturity value and total interest earned.</p>
+<h2>The formula</h2>
+<p>CDs use standard compound interest:</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>A = P(1 + r/n)<sup>nt</sup></strong></p>
+<p>Where <strong>P</strong> is the deposit, <strong>r</strong> the annual rate, <strong>n</strong> the compounding periods per year, and <strong>t</strong> the term in years. A $10,000 deposit at 4.5% compounded monthly for 12 months matures at about <strong>$10,459</strong>, earning $459 in interest.</p>
+<p>A useful distinction: <strong>APY already includes the effect of compounding</strong>, while an interest rate does not. When comparing offers, compare APY to APY. A 4.4% rate compounded daily and a 4.5% rate compounded annually are closer than the headline numbers suggest.</p>
+<h2>Why compounding frequency matters less than people expect</h2>
+<p>On $10,000 at 4.5% for a year, annual compounding earns $450 and daily compounding earns about $460. The difference is roughly $10 &mdash; real, but not a reason to choose one bank over another if the APY differs by even a tenth of a percent.</p>
+<p>The rate is what matters. Compounding frequency is a second-order effect, and because APY already reflects it, comparing APYs handles the question automatically.</p>
+<h2>CD laddering</h2>
+<p>The main drawback of a CD is that your money is locked while rates may change. Laddering addresses this. Instead of one $25,000 five-year CD, you open five $5,000 CDs maturing in one, two, three, four, and five years.</p>
+<p>Each year one matures. You either take the cash if you need it, or roll it into a new five-year CD at whatever rate then prevails. After the initial build-out, you hold five-year rates &mdash; usually the highest &mdash; while having access to a portion of your money every twelve months. It removes most of the timing risk without giving up much yield.</p>
+<h2>When a CD is the right tool</h2>
+<p>CDs suit money with a known date and no tolerance for loss: a house deposit eighteen months away, a tax bill, a planned purchase. They are federally insured up to the standard limits, which makes them among the safest places to hold cash.</p>
+<p>They are a poor fit for an emergency fund, because emergencies do not wait for maturity and the early withdrawal penalty defeats the purpose. A high-yield savings account is better there. They are also unsuitable for long-term growth &mdash; over decades, CD returns tend to trail inflation-adjusted returns from diversified investing by a wide margin.</p>
+<h2>The details to check before signing</h2>
+<p><strong>Early withdrawal penalty.</strong> Commonly three to twelve months of interest depending on term. Know the figure before you commit.</p>
+<p><strong>Automatic renewal.</strong> Many CDs roll over into a new term at maturity, sometimes at a worse rate, unless you act within a short grace period. Set a reminder.</p>
+<p><strong>Minimum deposit</strong> and whether the advertised rate requires a larger balance or a linked account.</p>
+<p><strong>Tax treatment.</strong> Interest is taxable in the year it is credited, even if you cannot access it, unless the CD sits inside a tax-advantaged account.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-list"><div class="faq-item"><h3>What is the difference between APY and interest rate?</h3><p>The interest rate is the base rate before compounding. APY includes the effect of compounding and therefore reflects what you actually earn over a year. Always compare APY to APY when shopping for a CD.</p></div><div class="faq-item"><h3>What happens if I withdraw from a CD early?</h3><p>You pay a penalty, typically three to twelve months of interest depending on the term. On short CDs this can exceed the interest earned, meaning you get back less than you deposited.</p></div><div class="faq-item"><h3>Are CDs a good place for an emergency fund?</h3><p>Generally no. Emergencies do not wait for maturity, and the early withdrawal penalty undermines the purpose. A high-yield savings account keeps the money accessible while still earning interest.</p></div><div class="faq-item"><h3>What is a CD ladder?</h3><p>Splitting your money across CDs with staggered maturities so one matures each year. It lets you capture longer-term rates while keeping part of your money accessible annually, reducing the risk of locking everything in at the wrong time.</p></div></div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+
+function $v(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function $s(id){var e=document.getElementById(id);return e?e.value:'';}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function show(id,title,main,sub,color,grid,note){
+  var g='';
+  if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
+    return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
+  var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
+    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'line-height:1.6">'+note+'</div>'):'';
+  document.getElementById(id).innerHTML=
+    '<div class="res-title">'+title+'</div>'+
+    '<div class="res-main" style="background:'+(color||'#1f3b34')+'">'+
+      '<div class="rl">'+main[0]+'</div><div class="rv">'+main[1]+'</div>'+
+      (sub?'<div class="rsub">'+sub+'</div>':'')+
+    '</div>'+g+n;
+}
+
+function calcCD(){
+  var P=$v('dep'),apy=$v('apy'),mo=$v('mo'),n=parseFloat($s('comp'))||12;
+  if(P<=0||mo<=0){return;}
+  var t=mo/12, r=apy/100;
+  var A=P*Math.pow(1+r/n,n*t), int=A-P;
+  var annual=P*Math.pow(1+r,1)-P;
+  var note='A '+mo+'-month CD at '+apy+'% APY turns <strong>'+money(P)+'</strong> into <strong>'+money2(A)+
+    '</strong>. Because APY already includes compounding, compare offers on APY alone &mdash; '+
+    'the compounding frequency itself changes the result by only a few dollars.';
+  if(mo>=24){note+=' Consider laddering rather than a single long CD, so part of your money frees up each year.';}
+  show('cd-res','CD Maturity',['Value at Maturity',money2(A)],
+    money(P)+' at '+apy+'% APY for '+mo+' months','#1f3b34',
+    [['Interest Earned',money2(int)],['Effective Annual',money2(annual)],
+     ['Deposit',money(P)],['Term',mo+' months']],note);
+}
+</script>
+</body>
+</html>

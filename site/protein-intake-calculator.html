@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Protein Intake Calculator — Daily Protein Target in Grams</title>
+<meta name="description" content="Free protein calculator. Find your daily protein target based on body weight, activity, and goal, with food equivalents to hit it.">
+<meta name="keywords" content="protein calculator, protein intake, how much protein per day, grams of protein">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/protein-intake-calculator">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Protein Intake Calculator", "url": "https://myclacks.com/protein-intake-calculator", "description": "Free protein calculator. Find your daily protein target based on body weight, activity, and goal, with food equivalents to hit it.", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much protein do I need to build muscle?", "acceptedAnswer": {"@type": "Answer", "text": "Around 0.7-1.0 grams per pound of body weight daily, alongside resistance training. Intakes above roughly 1.0 g/lb show diminishing returns for most people."}}, {"@type": "Question", "name": "Is too much protein bad for your kidneys?", "acceptedAnswer": {"@type": "Answer", "text": "In people with healthy kidney function, higher protein intakes have not been shown to cause damage. The concern originates from advice for people who already have kidney disease. Anyone with a diagnosed kidney condition should follow their doctor's guidance."}}, {"@type": "Question", "name": "Do I need protein powder?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a convenience for closing a gap when whole food is impractical. It offers no advantage over food that provides the same amount of protein."}}, {"@type": "Question", "name": "Can I get enough protein on a plant-based diet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with attention to variety and slightly higher totals. Legumes, soy, grains, nuts, and seeds together supply the full range of essential amino acids across a day, with no need to combine sources within a single meal."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance">Finance</a>
+      <a href="/#health" class="active">Health</a>
+      <a href="/#math">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#129385; Protein Intake Calculator <em>free &amp; instant</em></h1>
+        <p>How much you actually need each day</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For general information only.</strong> myclacks is not a medical provider. These estimates use population-level formulas and cannot account for your individual health. Speak with a doctor or registered dietitian before changing your diet or exercise.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-green">
+      <div class="chdr-icon">&#129385;</div>
+      <div><h2>Protein Intake Calculator</h2><p>How much you actually need each day</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Body Weight</label><div class="pw pw-s"><input type="number" id="wt" value="180" step="any"><span class="sfx">lb</span></div></div>
+        <div class="fg"><label>Activity & Goal</label><select id="lvl"><option value="0.4">Sedentary — general health</option><option value="0.6">Active — regular exercise</option><option value="0.8" selected>Training — building or maintaining muscle</option><option value="1.0">Fat loss — preserving muscle in a deficit</option><option value="1.1">Athlete — heavy training load</option></select></div>
+        <button class="cbtn" onclick="calcProt()">Calculate</button>
+      </div>
+      <div class="cresults" id="pro-res">
+        <div class="res-empty"><span class="ei">&#129385;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0"><div class="sec-hd"><span class="sec-title">Related Calculators</span></div><div class="tools-grid"><a class="tool-card" href="/macro-calculator"><div class="t-icon hi">&#127859;</div><div class="t-body"><div class="t-name">Macro Calculator</div><div class="t-desc">Protein, carbs &amp; fat</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/calorie-calculator"><div class="t-icon hi">&#128293;</div><div class="t-body"><div class="t-name">Calorie Calculator</div><div class="t-desc">Daily energy needs</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/bmr-calculator"><div class="t-icon hi">&#128168;</div><div class="t-body"><div class="t-name">BMR Calculator</div><div class="t-desc">Resting metabolism</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/bmi-calculator"><div class="t-icon hi">&#9878;</div><div class="t-body"><div class="t-name">BMI Calculator</div><div class="t-desc">Body mass index</div></div><span class="t-arrow">&rarr;</span></a></div></div>
+
+<section class="info-sec">
+<h2>How much protein you need</h2>
+<p>Protein requirements scale with body weight and activity. The official minimum &mdash; around 0.36 grams per pound &mdash; is set to prevent deficiency in sedentary adults, not to support training or body composition goals. Most people reading a protein calculator want the second number.</p>
+<p>Practical ranges:</p>
+<ul style="padding-left:24px"><li style="margin-bottom:6px"><strong>0.36 g/lb</strong> &mdash; the minimum to avoid deficiency</li><li style="margin-bottom:6px"><strong>0.5&ndash;0.7 g/lb</strong> &mdash; general health and moderate activity</li><li style="margin-bottom:6px"><strong>0.7&ndash;1.0 g/lb</strong> &mdash; building or maintaining muscle</li><li style="margin-bottom:6px"><strong>1.0&ndash;1.2 g/lb</strong> &mdash; fat loss while preserving lean mass, or heavy training</li></ul>
+<p>Research suggests benefits plateau above roughly 1.0 g/lb for most people. Higher intakes are not harmful for those with healthy kidneys, but they stop adding much.</p>
+<h2>Why protein matters most during fat loss</h2>
+<p>This is the situation where protein intake changes outcomes rather than just optimising them. In a calorie deficit, your body draws on stored energy &mdash; and it will take that from muscle as well as fat unless given reason not to.</p>
+<p>Adequate protein combined with resistance training is what directs the loss toward fat. The difference is not marginal: studies comparing higher and lower protein intakes during weight loss consistently find better lean mass retention at the higher intake, with the same total calories.</p>
+<p>Protein is also the most satiating macronutrient, gram for gram. It has the highest thermic effect too &mdash; roughly 20&ndash;30% of its calories are used in digestion, compared with 5&ndash;10% for carbohydrate and 0&ndash;3% for fat. Both effects make a deficit more tolerable.</p>
+<h2>Distribution across the day</h2>
+<p>Total daily protein matters most, but distribution has a secondary effect. Muscle protein synthesis responds to a meal containing roughly 20&ndash;40 grams of protein, and the response is limited by leucine content rather than by total grams alone.</p>
+<p>Spreading intake across three to four meals of similar size appears modestly better than one large serving plus two small ones. This is a refinement rather than a requirement &mdash; hitting your daily total in two meals is far better than missing it across five.</p>
+<h2>Where protein comes from</h2>
+<p>Animal sources are complete, containing all nine essential amino acids in useful proportions: meat, fish, eggs, and dairy. Per serving, 6 oz chicken breast supplies about 50 g, 6 oz salmon about 34 g, a cup of Greek yoghurt around 20 g, and three eggs roughly 18 g.</p>
+<p>Plant sources are often lower in one or more essential amino acids individually, but this matters far less than once thought. Eating a variety across the day &mdash; legumes, grains, nuts, soy &mdash; supplies the full range without any need to combine them within a single meal. Soy, quinoa, and buckwheat are complete on their own. A cup of lentils gives about 18 g, a cup of chickpeas 15 g, and firm tofu around 20 g per cup.</p>
+<p>Plant-based eaters may want to target the upper end of their range, since plant proteins are somewhat less efficiently used, and to ensure variety across sources.</p>
+<h2>Common concerns</h2>
+<p><strong>Kidney health.</strong> The belief that high protein damages kidneys comes from advice given to people who already have kidney disease. In people with healthy kidney function, higher protein intakes have not been shown to cause harm. If you have any diagnosed kidney condition, protein intake is a clinical decision for your doctor.</p>
+<p><strong>Supplements.</strong> Protein powder is a convenience, not a requirement. It is a practical way to close a gap when food alone is difficult, and it offers nothing that food does not.</p>
+<p><strong>Timing.</strong> The idea of a narrow post-workout window has weakened considerably in the research. Getting enough protein across the day matters far more than the specific hour.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-list"><div class="faq-item"><h3>How much protein do I need to build muscle?</h3><p>Around 0.7-1.0 grams per pound of body weight daily, alongside resistance training. Intakes above roughly 1.0 g/lb show diminishing returns for most people.</p></div><div class="faq-item"><h3>Is too much protein bad for your kidneys?</h3><p>In people with healthy kidney function, higher protein intakes have not been shown to cause damage. The concern originates from advice for people who already have kidney disease. Anyone with a diagnosed kidney condition should follow their doctor's guidance.</p></div><div class="faq-item"><h3>Do I need protein powder?</h3><p>No. It is a convenience for closing a gap when whole food is impractical. It offers no advantage over food that provides the same amount of protein.</p></div><div class="faq-item"><h3>Can I get enough protein on a plant-based diet?</h3><p>Yes, with attention to variety and slightly higher totals. Legumes, soy, grains, nuts, and seeds together supply the full range of essential amino acids across a day, with no need to combine sources within a single meal.</p></div></div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+
+function $v(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function $s(id){var e=document.getElementById(id);return e?e.value:'';}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function show(id,title,main,sub,color,grid,note){
+  var g='';
+  if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
+    return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
+  var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
+    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'line-height:1.6">'+note+'</div>'):'';
+  document.getElementById(id).innerHTML=
+    '<div class="res-title">'+title+'</div>'+
+    '<div class="res-main" style="background:'+(color||'#1f3b34')+'">'+
+      '<div class="rl">'+main[0]+'</div><div class="rv">'+main[1]+'</div>'+
+      (sub?'<div class="rsub">'+sub+'</div>':'')+
+    '</div>'+g+n;
+}
+
+function calcProt(){
+  var wt=$v('wt'),lvl=parseFloat($s('lvl'))||0.8;
+  if(wt<=0){return;}
+  var g=Math.round(wt*lvl), lo=Math.round(wt*(lvl-0.15)), hi=Math.round(wt*(lvl+0.15));
+  var cals=g*4;
+  var chicken=(g/50).toFixed(1), yog=(g/20).toFixed(1), eggs=Math.round(g/6);
+  var note='Target <strong>'+g+' g of protein daily</strong> ('+lo+'&ndash;'+hi+
+    ' g is a reasonable range). That is roughly '+chicken+' chicken breasts, or '+yog+
+    ' cups of Greek yoghurt, or '+eggs+' eggs. Spreading it across 3&ndash;4 meals of 20&ndash;40 g works better than one large serving.';
+  show('pro-res','Your Protein Target',['Daily Protein',g+' g'],
+    wt+' lb × '+lvl+' g/lb','#4d5e36',
+    [['Range',lo+'–'+hi+' g'],['Calories from Protein',cals.toLocaleString('en-US')],
+     ['Per Meal (4 meals)',Math.round(g/4)+' g'],['Per Meal (3 meals)',Math.round(g/3)+' g']],note);
+}
+</script>
+</body>
+</html>

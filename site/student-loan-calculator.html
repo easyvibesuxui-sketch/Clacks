@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Student Loan Payoff Calculator — Payment, Interest</title>
+<meta name="description" content="Free student loan calculator. See your monthly payment, total interest, payoff date, and how much faster extra payments clear the balance.">
+<meta name="keywords" content="student loan calculator, student loan payoff, student loan payment calculator, extra payment">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/student-loan-calculator">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Student Loan Calculator", "url": "https://myclacks.com/student-loan-calculator", "description": "Free student loan calculator. See your monthly payment, total interest, payoff date, and how much faster extra payments clear the balance.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I pay extra on my student loans or invest?", "acceptedAnswer": {"@type": "Answer", "text": "Compare your loan rate to the return you expect from investing. Above roughly 7%, paying the loan is a strong guaranteed return. Below about 5%, investing often comes out ahead over long periods. Between those, either is defensible. Employer retirement matching should generally be captured first, since it is an immediate 100% return."}}, {"@type": "Question", "name": "Do extra payments automatically go to principal?", "acceptedAnswer": {"@type": "Answer", "text": "Not always. Many servicers apply overpayments to future instalments instead, which advances your due date without reducing the balance much. Instruct your servicer in writing to apply extra amounts to principal."}}, {"@type": "Question", "name": "Why did my balance grow even though I paid every month?", "acceptedAnswer": {"@type": "Answer", "text": "That is negative amortisation. If your payment is smaller than the interest accruing, the shortfall is added to the balance. It is most common on income-driven plans with a low calculated payment."}}, {"@type": "Question", "name": "Is refinancing federal student loans a good idea?", "acceptedAnswer": {"@type": "Answer", "text": "It can lower your rate, but it permanently removes federal protections including income-driven repayment, deferment, and eligibility for forgiveness programmes. That trade is difficult to reverse, so it deserves careful thought rather than a rate comparison alone."}}]}</script>
+</head>
+<body>
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance" class="active">Finance</a>
+      <a href="/#health">Health</a>
+      <a href="/#math">Math</a>
+      <a href="/">All Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>&#127891; Student Loan Calculator <em>free &amp; instant</em></h1>
+        <p>Payment, payoff date &amp; the cost of extra time</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational estimates only.</strong> myclacks is an independent tool, not a financial advisor, lender, or tax preparer. Verify important decisions with a qualified professional.</div></div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-blue">
+      <div class="chdr-icon">&#127891;</div>
+      <div><h2>Student Loan Calculator</h2><p>Payment, payoff date &amp; the cost of extra time</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Current Loan Balance</label><div class="pw"><span class="pfx">$</span><input type="number" id="bal" value="35000" step="any"></div></div>
+        <div class="fg"><label>Interest Rate</label><div class="pw pw-s"><input type="number" id="rate" value="6.5" step="any"><span class="sfx">%</span></div></div>
+        <div class="fg"><label>Repayment Term</label><div class="pw pw-s"><input type="number" id="term" value="120" step="any"><span class="sfx">months</span></div></div>
+        <div class="fg"><label>Extra Monthly Payment</label><div class="pw"><span class="pfx">$</span><input type="number" id="extra" value="0" step="any"></div></div>
+        <button class="cbtn" onclick="calcStudent()">Calculate</button>
+      </div>
+      <div class="cresults" id="stu-res">
+        <div class="res-empty"><span class="ei">&#127891;</span><span>Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0"><div class="sec-hd"><span class="sec-title">Related Calculators</span></div><div class="tools-grid"><a class="tool-card" href="/loan-calculator"><div class="t-icon fi">&#128176;</div><div class="t-body"><div class="t-name">Loan Calculator</div><div class="t-desc">Personal, auto &amp; student</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/dti-calculator"><div class="t-icon fi">&#128202;</div><div class="t-body"><div class="t-name">DTI Calculator</div><div class="t-desc">Debt-to-income ratio</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/compound-interest-calculator"><div class="t-icon fi">&#128200;</div><div class="t-body"><div class="t-name">Compound Interest</div><div class="t-desc">Growth over time</div></div><span class="t-arrow">&rarr;</span></a><a class="tool-card" href="/salary-calculator"><div class="t-icon fi">&#128188;</div><div class="t-body"><div class="t-name">Salary Calculator</div><div class="t-desc">Hourly to annual</div></div><span class="t-arrow">&rarr;</span></a></div></div>
+
+<section class="info-sec">
+<h2>How to use this calculator</h2>
+<p>Enter your current balance, the interest rate, and your repayment term in months (the standard federal plan is 120 months, or ten years). Add an optional extra monthly amount to see how much sooner the loan clears and how much interest that saves. The results show your required payment, the payoff time with extras applied, and total interest both ways.</p>
+<p>If you hold several loans at different rates, run them separately. Averaging the rates produces a misleading total, because interest compounds on each balance independently.</p>
+<h2>The formula, and why student loans behave differently</h2>
+<p>The payment itself uses the standard amortisation formula:</p>
+<p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>Payment = P &times; [ r(1+r)<sup>n</sup> ] &divide; [ (1+r)<sup>n</sup> &minus; 1 ]</strong></p>
+<p>Where <strong>P</strong> is the balance, <strong>r</strong> the monthly rate, and <strong>n</strong> the number of payments. On a $35,000 balance at 6.5% over ten years, that is about <strong>$397 per month</strong> and roughly <strong>$12,700 in total interest</strong>.</p>
+<p>What makes student loans distinctive is <em>daily interest accrual</em>. Most federal loans accrue interest every day on the outstanding principal, calculated as balance &times; (rate &divide; 365). Your monthly payment first covers the interest accrued since the last payment; only the remainder reduces principal. This is why a payment that is even slightly below the accrued interest causes the balance to grow &mdash; negative amortisation.</p>
+<h2>Why extra payments are so effective early</h2>
+<p>Every extra dollar goes straight to principal, and principal is what generates future interest. Removing a dollar of principal today removes every future interest charge that dollar would have produced &mdash; which is why extra payments early in the loan are worth far more than the same amount later.</p>
+<p>On that $35,000 loan at 6.5%, adding <strong>$100 a month</strong> clears it roughly <strong>two years and three months early</strong> and saves around <strong>$3,000 in interest</strong>. Adding $200 saves close to $5,000. The saving is not linear because you are compounding the effect of a shrinking balance.</p>
+<p>One practical detail: tell your servicer in writing to apply extra payments <strong>to principal</strong>. By default many will treat an overpayment as paying next month's instalment early, which advances your due date without reducing the balance meaningfully.</p>
+<h2>Repayment plans and the trade-off they carry</h2>
+<p>Federal borrowers can usually choose between several structures, and the choice is a genuine trade-off rather than a free lunch:</p>
+<ul style="padding-left:24px"><li style="margin-bottom:6px"><strong>Standard (10 years)</strong> &mdash; highest payment, lowest total interest. The default, and the cheapest overall if you can afford it.</li><li style="margin-bottom:6px"><strong>Extended (up to 25 years)</strong> &mdash; much lower payment, dramatically more interest. That $35,000 loan over 25 years costs roughly $35,000 in interest, close to doubling the debt.</li><li style="margin-bottom:6px"><strong>Income-driven</strong> &mdash; payment set as a share of discretionary income, with a forgiveness point after a set number of years. Valuable protection when income is low, but the balance can grow in the meantime.</li><li style="margin-bottom:6px"><strong>Graduated</strong> &mdash; starts low and rises, aimed at borrowers expecting income growth.</li></ul>
+<p>Lower payments always mean more total interest. That can still be the right call &mdash; affordability today matters &mdash; but it should be a deliberate choice rather than a surprise.</p>
+<h2>Refinancing: what you gain and what you give up</h2>
+<p>Refinancing federal loans with a private lender can secure a lower rate if your credit and income are strong. It also permanently forfeits federal protections: income-driven repayment, deferment and forbearance options, and any forgiveness programme you might qualify for. Once federal loans are refinanced privately, that decision cannot be reversed.</p>
+<p>For private loans already outside the federal system, there is far less to lose &mdash; refinancing there is mainly a question of whether the new rate justifies any fees.</p>
+<h2>A note on how to read the total</h2>
+<p>The total-interest figure can be uncomfortable to look at, and it is worth holding it in proportion. It is the cost of borrowing spread over a decade, not a bill that arrives at once. The useful response is not alarm but a specific decision: whether an extra $50 or $100 a month is available, and whether it is better deployed here or in a retirement account earning a higher expected return than your loan rate. Below roughly 5%, that comparison often favours investing; above 7%, paying the loan usually wins.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-list"><div class="faq-item"><h3>Should I pay extra on my student loans or invest?</h3><p>Compare your loan rate to the return you expect from investing. Above roughly 7%, paying the loan is a strong guaranteed return. Below about 5%, investing often comes out ahead over long periods. Between those, either is defensible. Employer retirement matching should generally be captured first, since it is an immediate 100% return.</p></div><div class="faq-item"><h3>Do extra payments automatically go to principal?</h3><p>Not always. Many servicers apply overpayments to future instalments instead, which advances your due date without reducing the balance much. Instruct your servicer in writing to apply extra amounts to principal.</p></div><div class="faq-item"><h3>Why did my balance grow even though I paid every month?</h3><p>That is negative amortisation. If your payment is smaller than the interest accruing, the shortfall is added to the balance. It is most common on income-driven plans with a low calculated payment.</p></div><div class="faq-item"><h3>Is refinancing federal student loans a good idea?</h3><p>It can lower your rate, but it permanently removes federal protections including income-driven repayment, deferment, and eligibility for forgiveness programmes. That trade is difficult to reverse, so it deserves careful thought rather than a rate comparison alone.</p></div></div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">myclacks</div>
+    <p class="fp"><span class="lk">&#128274;</span> All calculations are performed locally in your browser. We never store your data.</p>
+    <div class="flinks">
+      <a href="/">Home</a>
+      <a href="/mortgage-calculator">Mortgage</a>
+      <a href="/loan-calculator">Loan</a>
+      <a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p>&copy; 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="calchub-shared.js"></script>
+<script>
+
+function $v(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
+function $s(id){var e=document.getElementById(id);return e?e.value:'';}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function money2(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function show(id,title,main,sub,color,grid,note){
+  var g='';
+  if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
+    return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
+  var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
+    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'line-height:1.6">'+note+'</div>'):'';
+  document.getElementById(id).innerHTML=
+    '<div class="res-title">'+title+'</div>'+
+    '<div class="res-main" style="background:'+(color||'#1f3b34')+'">'+
+      '<div class="rl">'+main[0]+'</div><div class="rv">'+main[1]+'</div>'+
+      (sub?'<div class="rsub">'+sub+'</div>':'')+
+    '</div>'+g+n;
+}
+
+function amort(P,r,n){ if(r===0)return P/n; return P*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);}
+function calcStudent(){
+  var bal=$v('bal'),rate=$v('rate'),term=$v('term'),extra=$v('extra');
+  if(bal<=0||term<=0){return;}
+  var r=rate/100/12;
+  var base=amort(bal,r,term);
+  var baseTotal=base*term, baseInt=baseTotal-bal;
+  var pay=base+extra, b=bal, months=0, paid=0;
+  if(pay<=b*r){ show('stu-res','Payment Too Low',['Monthly Payment',money2(base)],'',
+      '#b5543c',[],'At this rate the payment barely covers accruing interest. Increase the payment or shorten the term.');return;}
+  while(b>0&&months<1200){ var i=b*r; b=b+i-pay; paid+=pay; months++; if(b<0){paid+=b;b=0;} }
+  var newInt=paid-bal, saved=baseInt-newInt, faster=term-months;
+  var note='Standard payment is <strong>'+money2(base)+'</strong> over '+term+' months.';
+  if(extra>0){note+=' Adding <strong>'+money(extra)+'</strong> a month clears the loan <strong>'+
+    Math.floor(faster/12)+'y '+(faster%12)+'m early</strong> and saves <strong>'+money(saved)+'</strong> in interest.';}
+  else{note+=' Try adding $50 or $100 above to see the effect on your payoff date.';}
+  show('stu-res','Your Student Loan',['Monthly Payment',money2(pay)],
+    money(bal)+' at '+rate+'%','#1f3b34',
+    [['Payoff Time',Math.floor(months/12)+'y '+(months%12)+'m'],['Total Interest',money(newInt)],
+     ['Total Paid',money(paid)],['Interest Saved',money(saved>0?saved:0)]],note);
+}
+</script>
+</body>
+</html>

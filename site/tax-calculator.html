@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Income Tax Calculator 2026 — Federal, State &amp; Take-Home Pay</title>
+<meta name="description" content="Free 2026 US income tax calculator. Estimate federal tax, state tax, FICA, effective rate, marginal rate, and monthly take-home pay. Supports all filing statuses.">
+<meta name="keywords" content="income tax calculator 2026, tax calculator, federal tax calculator, take home pay calculator, paycheck calculator, tax bracket calculator">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/tax-calculator">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Income Tax Calculator 2026","url":"https://myclacks.com/tax-calculator","description":"Free 2026 US income tax calculator. Estimate federal tax, state tax, and take-home pay for any filing status.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between effective and marginal tax rate?","acceptedAnswer":{"@type":"Answer","text":"Your marginal rate is the rate on your last dollar of income. Your effective rate is the average rate across all income. A $75,000 earner may have a 22% marginal rate but only a 13% effective rate."}},{"@type":"Question","name":"What are the 2026 standard deductions?","acceptedAnswer":{"@type":"Answer","text":"For 2026: Single filers get $15,000, Married Filing Jointly get $30,000, and Head of Household get $22,500 standard deduction."}},{"@type":"Question","name":"What is FICA tax?","acceptedAnswer":{"@type":"Answer","text":"FICA is Social Security (6.2%) plus Medicare (1.45%) totaling 7.65%, withheld from every paycheck. Social Security applies only to the first $168,600 of wages."}}]}]}</script>
+</head>
+<body>
+
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance" class="active" data-key="navFin">Finance</a>
+      <a href="/#health" data-key="navHlt">Health</a>
+      <a href="/#math" data-key="navMth">Math</a>
+      <a href="/" data-key="navAll">All Tools</a>
+    </nav>
+    <div class="hdr-right"><div class="lang-wrap">
+      <button class="lang-btn" onclick="toggleMenu()"><span id="cf">🇺🇸</span><span id="cn">English</span><span style="opacity:.5;font-size:11px">▾</span></button>
+      <div class="lang-menu" id="lang-menu">
+        <div class="lang-opt" onclick="setLang('en','🇺🇸')"><span class="flg">🇺🇸</span> English (US)</div>
+        <div class="lang-opt" onclick="setLang('en-CA','🇨🇦')"><span class="flg">🇨🇦</span> English (Canada)</div>
+        <div class="lang-opt" onclick="setLang('en-GB','🇬🇧')"><span class="flg">🇬🇧</span> English (UK)</div>
+        <div class="lang-div"></div>
+        <div class="lang-opt" onclick="setLang('fr','🇫🇷')"><span class="flg">🇫🇷</span> Français</div>
+        <div class="lang-opt" onclick="setLang('de','🇩🇪')"><span class="flg">🇩🇪</span> Deutsch</div>
+        <div class="lang-opt" onclick="setLang('es','🇪🇸')"><span class="flg">🇪🇸</span> Español</div>
+        <div class="lang-opt" onclick="setLang('it','🇮🇹')"><span class="flg">🇮🇹</span> Italiano</div>
+        <div class="lang-opt" onclick="setLang('nl','🇳🇱')"><span class="flg">🇳🇱</span> Nederlands</div>
+        <div class="lang-div"></div>
+        <div class="lang-opt" onclick="setLang('pl','🇵🇱')"><span class="flg">🇵🇱</span> Polski</div>
+        <div class="lang-opt" onclick="setLang('cs','🇨🇿')"><span class="flg">🇨🇿</span> Čeština</div>
+        <div class="lang-opt" onclick="setLang('ru','🇷🇺')"><span class="flg">🇷🇺</span> Русский</div>
+        <div class="lang-opt" onclick="setLang('uk','🇺🇦')"><span class="flg">🇺🇦</span> Українська</div>
+        <div class="lang-opt" onclick="setLang('bg','🇧🇬')"><span class="flg">🇧🇬</span> Български</div>
+        <div class="lang-opt" onclick="setLang('hr','🇭🇷')"><span class="flg">🇭🇷</span> Hrvatski</div>
+      </div>
+    </div></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>📋 <span data-key="toolTax">Tax Calculator</span> <em>— 2026 US Federal &amp; State</em></h1>
+        <p data-key="descTax">Estimate income tax and paycheck.</p>
+      </div>
+      <div class="hero-badge"><span class="dot"></span>2026 tax brackets · No signup</div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational estimates only.</strong> myclacks is an independent tool, not a financial advisor, lender, or tax preparer. Formulas are sourced from the IRS, Federal Reserve, and published research (see <a href="/about" style="color:#9c5128">About</a>). Verify important decisions with a qualified professional.</div></div>
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-teal">
+      <div class="chdr-icon">📋</div>
+      <div><h2>Income Tax Calculator 2026</h2><p data-key="descTax">Estimate income tax and paycheck.</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label>Annual Gross Income</label>
+          <div class="pw"><span class="pfx" id="txs1">$</span><input type="number" id="txi" value="75000" min="0"></div></div>
+        <div class="fg"><label>Filing Status</label>
+          <select id="txf">
+            <option value="single">Single</option>
+            <option value="married">Married Filing Jointly</option>
+            <option value="hoh">Head of Household</option>
+          </select></div>
+        <div class="fg"><label>State / Region</label>
+          <select id="txs">
+            <option value="0">No State Tax (TX, FL, NV…)</option>
+            <option value="3.07">Pennsylvania (3.07%)</option>
+            <option value="4.95">Illinois (4.95%)</option>
+            <option value="5">Massachusetts (5%)</option>
+            <option value="5.75">Georgia (5.75%)</option>
+            <option value="6">Michigan (6%)</option>
+            <option value="6.99">Connecticut (6.99%)</option>
+            <option value="7.65">Minnesota (7.65%)</option>
+            <option value="9.3">California (9.3%)</option>
+            <option value="10.75">New Jersey (10.75%)</option>
+          </select></div>
+        <button class="cbtn cbtn-teal" id="txbtn" onclick="calcTax()" data-key="btnCalc">Calculate</button>
+      </div>
+      <div class="cresults" id="tax-res">
+        <div class="res-empty"><span class="ei">📋</span><span data-key="resEmpty">Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0">
+  <div class="sec-hd"><h2 class="sec-title">🔗 Related Calculators</h2></div>
+  <div class="tools-grid">
+    <a class="tool-card" href="/salary-calculator"><div class="t-icon fi">💼</div><div class="t-body"><div class="t-name">Salary Calculator</div><div class="t-desc">Hourly to annual conversions</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/retirement-calculator"><div class="t-icon fi">👴</div><div class="t-body"><div class="t-name">Retirement Calculator</div><div class="t-desc">Plan your 401k &amp; IRA</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/percentage-calculator"><div class="t-icon mi">%</div><div class="t-body"><div class="t-name">Percentage Calculator</div><div class="t-desc">Quick rate calculations</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/compound-interest-calculator"><div class="t-icon fi">📈</div><div class="t-body"><div class="t-name">Compound Interest</div><div class="t-desc">Grow your after-tax savings</div></div><span class="t-arrow">→</span></a>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<section class="info-sec">
+  <h2>How to Use This Tax Calculator</h2>
+  <p>Enter your gross annual income, filing status (single, married filing jointly, head of household), and any pre-tax deductions like 401(k) contributions or health insurance premiums. The calculator estimates your federal income tax liability, effective tax rate, and approximate take-home pay. Use it to compare salary scenarios, understand the impact of deductions, or estimate quarterly estimated tax payments if you're self-employed.</p>
+  <p>This calculator uses current federal tax brackets. State income taxes vary widely and are not included — add your state's flat rate or bracket to get your complete tax picture.</p>
+
+  <h2>How the US Tax Bracket System Works</h2>
+  <p>The US uses a <strong>marginal</strong> (progressive) tax system — not all your income is taxed at your top bracket rate. Only the income within each bracket gets taxed at that bracket's rate. A common misconception is that earning a raise could push you into a higher bracket and result in less take-home pay. That cannot happen under a marginal system — you always take home more when you earn more.</p>
+  <p>Example: A single filer earning $50,000 in 2026 doesn't pay 22% on the full $50,000. They pay 10% on the first $11,600, 12% on income from $11,600–$47,150, and 22% only on the remaining $2,850 above that. Their effective (average) tax rate is much lower than 22%.</p>
+
+  <h2>2026 Federal Income Tax Brackets (Single Filers)</h2>
+  <ul style="padding-left:24px">
+    <li style="margin-bottom:6px">10%: $0–$11,600</li>
+    <li style="margin-bottom:6px">12%: $11,601–$47,150</li>
+    <li style="margin-bottom:6px">22%: $47,151–$100,525</li>
+    <li style="margin-bottom:6px">24%: $100,526–$191,950</li>
+    <li style="margin-bottom:6px">32%: $191,951–$243,725</li>
+    <li style="margin-bottom:6px">35%: $243,726–$609,350</li>
+    <li style="margin-bottom:6px">37%: Over $609,350</li>
+  </ul>
+  <p>Married filing jointly rates apply to roughly double these thresholds for most brackets.</p>
+
+  <h2>Standard Deduction vs. Itemizing</h2>
+  <p>In 2026, the standard deduction is $14,600 for single filers and $29,200 for married filing jointly. Most taxpayers take the standard deduction since the Tax Cuts and Jobs Act of 2017 nearly doubled it. You should only itemize if your qualifying deductions (mortgage interest, state/local taxes up to $10,000, charitable donations, medical expenses over 7.5% of AGI) exceed your standard deduction amount.</p>
+
+  <h2>Reducing Your Tax Bill Legally</h2>
+  <p>Pre-tax contributions to a 401(k) or traditional IRA directly reduce your taxable income — contributing $6,000 to an IRA at a 22% marginal rate saves $1,320 in taxes. HSA contributions are triple-tax-advantaged (deductible, grow tax-free, tax-free for medical use). Business owners have access to additional deductions including home office, vehicle mileage, and equipment depreciation.</p>
+
+  
+<h2>Marginal versus effective tax rate</h2>
+<p>This distinction causes more confusion than any other part of income tax, and it is worth being precise about.</p>
+<p>Your <strong>marginal rate</strong> is the rate applied to your next pound or dollar of income &mdash; the bracket you are currently in. Your <strong>effective rate</strong> is total tax divided by total income, which is always lower because earlier income was taxed at lower rates.</p>
+<p>Someone in a 32% bracket does not pay 32% of their income. The first slice is taxed at the lowest rate, the next slice at the next rate, and only the portion above the threshold is taxed at 32%. Their effective rate might be 19%.</p>
+<h2>The raise-into-a-higher-bracket myth</h2>
+<p>A persistent and entirely false belief is that earning more can leave you worse off by pushing you into a higher bracket.</p>
+<p>Progressive tax systems are marginal: only the income <em>above</em> each threshold is taxed at the higher rate. Crossing a bracket boundary never reduces your take-home pay. A raise always leaves you with more after tax &mdash; just not all of it.</p>
+<p>There are narrow exceptions involving benefit cliffs, where a specific credit or allowance withdraws sharply at a threshold. Those are real and worth checking if you are near one, but they are a feature of particular benefits rather than of the tax brackets themselves.</p>
+<h2>Deductions, credits, and why they differ</h2>
+<p><strong>A deduction</strong> reduces your taxable income. Its value depends on your marginal rate &mdash; a $1,000 deduction saves $320 at a 32% rate and $120 at 12%.</p>
+<p><strong>A credit</strong> reduces your tax bill directly. A $1,000 credit saves $1,000 regardless of your rate, which makes credits considerably more valuable for lower earners.</p>
+<p>Contributions to a pre-tax retirement account function as a deduction, which is why they are worth more at higher marginal rates. This is a genuine planning consideration rather than a technicality.</p>
+<p>This calculator gives estimates only. Real returns involve allowances, credits, and local taxes that vary by jurisdiction and by circumstance &mdash; a qualified tax preparer is the right source for anything consequential.</p>
+<h2>Frequently Asked Questions</h2>
+  <div class="faq-list">
+    <div class="faq-item"><h3>What's the difference between effective and marginal tax rate?</h3><p>Your marginal rate is the rate on your last dollar of income — the highest bracket you reach. Your effective rate is the average across all brackets, always lower than your marginal rate. When people say they're "in the 22% bracket," they don't pay 22% on all income — their effective rate is typically 13–17%.</p></div>
+    <div class="faq-item"><h3>Do I need to pay quarterly estimated taxes?</h3><p>If you're self-employed, freelancing, or expect to owe more than $1,000 in federal taxes, the IRS requires quarterly estimated payments (due April, June, September, January). Missing these triggers an underpayment penalty. Use this calculator to estimate your annual liability, then divide by 4 for each quarterly payment.</p></div>
+    <div class="faq-item"><h3>How do I avoid a big tax bill at filing time?</h3><p>Adjust your W-4 withholding at work to match your expected liability. If you're consistently getting a large refund, you're giving the government an interest-free loan — increase allowances to get more money in each paycheck. If you owe a lot each year, decrease allowances.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">m myclacks</div>
+    <p class="fp"><span class="lk">🔒</span><span data-key="footerPrivacy">All calculations are performed locally in your browser. We never store your data.</span></p>
+    <div class="flinks">
+      <a href="/">Home</a><a href="/mortgage-calculator">Mortgage</a><a href="/loan-calculator">Loan</a><a href="/compound-interest-calculator">Compound Interest</a><a href="/retirement-calculator">Retirement</a><a href="/salary-calculator">Salary</a><a href="/percentage-calculator">Percentage</a><a href="/bmi-calculator">BMI</a><a href="/credit-card-payoff">Credit Card</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p data-key="footerCopy">© 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@latest/dist/motion.js"></script>
+<script src="calchub-shared.js"></script>
+<script>
+function calcTax(){
+  const t=T[curLang]||T.en;
+  const income=parseFloat(document.getElementById('txi').value)||0;
+  const filing=document.getElementById('txf').value;
+  const statePct=parseFloat(document.getElementById('txs').value)||0;
+  if(income<=0) return;
+  const brackets={
+    single:   [[11925,.10],[48475,.12],[103350,.22],[197300,.24],[250525,.32],[626350,.35],[Infinity,.37]],
+    married:  [[23850,.10],[96950,.12],[206700,.22],[394600,.24],[501050,.32],[751600,.35],[Infinity,.37]],
+    hoh:      [[17000,.10],[64850,.12],[103350,.22],[197300,.24],[250500,.32],[626350,.35],[Infinity,.37]]
+  };
+  const std={single:15000,married:30000,hoh:22500};
+  const taxable=Math.max(0,income-std[filing]);
+  let fedTax=0,prev=0;
+  for(const[limit,rate] of brackets[filing]){
+    if(taxable<=prev) break;
+    fedTax+=(Math.min(taxable,limit)-prev)*rate;
+    prev=limit;
+  }
+  const stateTax=income*(statePct/100);
+  const ficaTax=Math.min(income,168600)*0.0765;
+  const totalTax=fedTax+stateTax+ficaTax;
+  const takeHome=income-totalTax;
+  const effectiveRate=(fedTax/income*100).toFixed(1);
+  const margRate=((brackets[filing].find(([l])=>taxable<=l)?.[1]||.37)*100).toFixed(0);
+  document.getElementById('tax-res').innerHTML=`
+    <div class="res-title">Tax Estimate — ${filing.charAt(0).toUpperCase()+filing.slice(1)} • 2026</div>
+    <div class="res-main" style="background:#0D9488">
+      <div class="rl">Annual Take-Home Pay</div>
+      <div class="rv" id="tx-home">—</div>
+      <div class="rsub">${fmt(takeHome/12,curLang)}/mo · ${fmt(takeHome/26,curLang)}/bi-weekly</div>
+    </div>
+    <div class="res-grid">
+      <div class="rb"><div class="rl">Federal Tax</div><div class="rv" id="tx-fed">—</div></div>
+      <div class="rb"><div class="rl">State + FICA</div><div class="rv" id="tx-oth">—</div></div>
+      <div class="rb"><div class="rl">Effective Rate</div><div class="rv">${effectiveRate}%</div></div>
+      <div class="rb"><div class="rl">Marginal Rate</div><div class="rv">${margRate}%</div></div>
+    </div>`;
+  countUp(document.getElementById('tx-home'),takeHome,curLang);
+  countUp(document.getElementById('tx-fed'),fedTax,curLang);
+  countUp(document.getElementById('tx-oth'),stateTax+ficaTax,curLang);
+  if(typeof Motion!=='undefined'){const{animate,stagger}=Motion;animate('#tax-res .res-title,#tax-res .res-main,#tax-res .res-grid',{opacity:[0,1],y:[18,0]},{duration:.4,delay:stagger(.07),easing:[.16,1,.3,1]});animate('#txbtn',{scale:[.96,1.02,1]},{duration:.4,easing:[.16,1,.3,1]});}
+}
+</script>
+</body>
+</html>

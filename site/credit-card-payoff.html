@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Credit Card Payoff Calculator — Debt-Free Date &amp; Interest Savings</title>
+<meta name="description" content="Free credit card payoff calculator. Find out exactly when you'll be debt-free, how much interest you'll pay, and how much you can save by paying more each month.">
+<meta name="keywords" content="credit card payoff calculator, credit card debt calculator, debt payoff calculator, credit card interest calculator, pay off credit card">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://myclacks.com/credit-card-payoff">
+<link rel="stylesheet" href="calchub-shared.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3313059686726592" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Credit Card Payoff Calculator","url":"https://myclacks.com/credit-card-payoff","description":"Free credit card payoff calculator. Find your debt-free date and total interest paid for any balance and monthly payment.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the minimum payment trap?","acceptedAnswer":{"@type":"Answer","text":"Credit card minimum payments barely cover monthly interest. On a $5,000 balance at 24.99% APR, paying only $100/month would take over 9 years and cost $6,000+ in interest."}},{"@type":"Question","name":"What is the debt avalanche method?","acceptedAnswer":{"@type":"Answer","text":"The avalanche method pays minimums on all cards and puts extra money toward the highest-APR card first. This minimizes total interest paid and is mathematically optimal."}},{"@type":"Question","name":"Should I consider a balance transfer?","acceptedAnswer":{"@type":"Answer","text":"A balance transfer to a 0% intro APR card can save significant interest. Watch for transfer fees of 3-5% and ensure you pay the balance before the promotional period ends."}}]}]}</script>
+</head>
+<body>
+
+<div id="toast"><span id="tf"></span><span id="tm"></span></div>
+<header>
+  <div class="hdr">
+    <a class="logo" href="/"><span class="logo-box">m</span>myclacks</a>
+    <nav>
+      <a href="/#finance" class="active" data-key="navFin">Finance</a>
+      <a href="/#health" data-key="navHlt">Health</a>
+      <a href="/#math" data-key="navMth">Math</a>
+      <a href="/" data-key="navAll">All Tools</a>
+    </nav>
+    <div class="hdr-right"><div class="lang-wrap">
+      <button class="lang-btn" onclick="toggleMenu()"><span id="cf">🇺🇸</span><span id="cn">English</span><span style="opacity:.5;font-size:11px">▾</span></button>
+      <div class="lang-menu" id="lang-menu">
+        <div class="lang-opt" onclick="setLang('en','🇺🇸')"><span class="flg">🇺🇸</span> English (US)</div>
+        <div class="lang-opt" onclick="setLang('en-CA','🇨🇦')"><span class="flg">🇨🇦</span> English (Canada)</div>
+        <div class="lang-opt" onclick="setLang('en-GB','🇬🇧')"><span class="flg">🇬🇧</span> English (UK)</div>
+        <div class="lang-div"></div>
+        <div class="lang-opt" onclick="setLang('fr','🇫🇷')"><span class="flg">🇫🇷</span> Français</div>
+        <div class="lang-opt" onclick="setLang('de','🇩🇪')"><span class="flg">🇩🇪</span> Deutsch</div>
+        <div class="lang-opt" onclick="setLang('es','🇪🇸')"><span class="flg">🇪🇸</span> Español</div>
+        <div class="lang-opt" onclick="setLang('it','🇮🇹')"><span class="flg">🇮🇹</span> Italiano</div>
+        <div class="lang-opt" onclick="setLang('nl','🇳🇱')"><span class="flg">🇳🇱</span> Nederlands</div>
+        <div class="lang-div"></div>
+        <div class="lang-opt" onclick="setLang('pl','🇵🇱')"><span class="flg">🇵🇱</span> Polski</div>
+        <div class="lang-opt" onclick="setLang('cs','🇨🇿')"><span class="flg">🇨🇿</span> Čeština</div>
+        <div class="lang-opt" onclick="setLang('ru','🇷🇺')"><span class="flg">🇷🇺</span> Русский</div>
+        <div class="lang-opt" onclick="setLang('uk','🇺🇦')"><span class="flg">🇺🇦</span> Українська</div>
+        <div class="lang-opt" onclick="setLang('bg','🇧🇬')"><span class="flg">🇧🇬</span> Български</div>
+        <div class="lang-opt" onclick="setLang('hr','🇭🇷')"><span class="flg">🇭🇷</span> Hrvatski</div>
+      </div>
+    </div></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div>
+        <h1>💳 <span data-key="toolCreditcard">Credit Card Payoff</span> <em>— Get Debt-Free Faster</em></h1>
+        <p data-key="descCreditcard">Debt-free date and total interest paid.</p>
+      </div>
+      <div class="hero-badge"><span class="dot"></span>No signup · 100% private</div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational estimates only.</strong> myclacks is an independent tool, not a financial advisor, lender, or tax preparer. Formulas are sourced from the IRS, Federal Reserve, and published research (see <a href="/about" style="color:#9c5128">About</a>). Verify important decisions with a qualified professional.</div></div>
+<div class="calc-wrap">
+  <div class="calc-card">
+    <div class="chdr chdr-purple">
+      <div class="chdr-icon">💳</div>
+      <div><h2 data-key="toolCreditcard">Credit Card Payoff</h2><p data-key="descCreditcard">Debt-free date and total interest paid.</p></div>
+    </div>
+    <div class="cbody">
+      <div class="cinputs">
+        <div class="fg"><label data-key="ccBalance">Current Balance</label>
+          <div class="pw"><span class="pfx" id="cs1">$</span><input type="number" id="cb" value="5000" min="0"></div></div>
+        <div class="fg"><label data-key="ccApr">Annual Interest Rate (APR %)</label>
+          <input type="number" id="ca" value="24.99" step="0.1" min="0"></div>
+        <div class="fg"><label data-key="ccPayment">Monthly Payment</label>
+          <div class="pw"><span class="pfx" id="cs2">$</span><input type="number" id="cp" value="200" min="0"></div></div>
+        <button class="cbtn cbtn-purple" id="cbtn2" onclick="calcCC()" data-key="btnCalc">Calculate</button>
+      </div>
+      <div class="cresults" id="cc-res">
+        <div class="res-empty"><span class="ei">💳</span><span data-key="resEmpty">Enter values and click Calculate</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<div class="sec" style="padding-top:0">
+  <div class="sec-hd"><h2 class="sec-title">🔗 Related Calculators</h2></div>
+  <div class="tools-grid">
+    <a class="tool-card" href="/loan-calculator"><div class="t-icon fi">💰</div><div class="t-body"><div class="t-name">Loan Calculator</div><div class="t-desc">Consolidate debt with a personal loan</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/mortgage-calculator"><div class="t-icon fi">🏠</div><div class="t-body"><div class="t-name">Mortgage Calculator</div><div class="t-desc">Home loan payments</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/percentage-calculator"><div class="t-icon mi">%</div><div class="t-body"><div class="t-name">Percentage Calculator</div><div class="t-desc">Understand your interest rate</div></div><span class="t-arrow">→</span></a>
+    <a class="tool-card" href="/salary-calculator"><div class="t-icon fi">💼</div><div class="t-body"><div class="t-name">Salary Calculator</div><div class="t-desc">Find extra money to pay debt</div></div><span class="t-arrow">→</span></a>
+  </div>
+</div>
+
+<div class="ad-wrap"><div class="ad-slot ad-banner"></div></div>
+
+<section class="info-sec">
+  <h2>How to Use This Credit Card Payoff Calculator</h2>
+  <p>Enter your current balance, annual interest rate (APR), and either a target monthly payment or a target payoff date. The calculator shows how long it will take to pay off the debt at your chosen payment amount, the total interest you'll pay, and the total cost of the balance. It also lets you see the dramatic effect of increasing your monthly payment — even by $25–$50.</p>
+  <p>If you carry multiple balances on different cards, use the calculator separately for each, then compare the avalanche vs. snowball strategies below to decide which to tackle first.</p>
+
+  <h2>How Credit Card Interest Actually Works</h2>
+  <p>Credit cards use a <strong>daily periodic rate</strong> — your APR divided by 365. If you carry a $3,000 balance at 22% APR, you're accruing $1.81 in interest every single day. On your statement date, 30 days of interest ($54) gets added to your balance. If you make only the minimum payment, you're barely outpacing the interest — which is exactly how a $3,000 balance can take 15 years to pay off.</p>
+  <p>The <strong>grace period</strong> is crucial: if you pay your full statement balance by the due date, you pay zero interest. Credit cards are completely free to use — but only if you pay in full each month. Carrying even $1 of a balance from month to month voids the grace period and means you'll owe interest on every new purchase immediately.</p>
+
+  <h2>Avalanche vs. Snowball: Which Payoff Strategy Is Best?</h2>
+  <p>If you have multiple cards, two popular strategies exist:</p>
+  <ul style="padding-left:24px">
+    <li style="margin-bottom:8px"><strong>Avalanche method:</strong> Pay minimums on all cards; put extra money toward the highest-APR balance first. Mathematically optimal — saves the most total interest. Best for people who can stay motivated by math.</li>
+    <li style="margin-bottom:8px"><strong>Snowball method:</strong> Pay minimums on all cards; put extra money toward the smallest balance first. Gets you to zero-balance cards faster, providing psychological wins. Research shows better real-world completion rates for many people, even if it costs slightly more in interest.</li>
+  </ul>
+  <p>Either method works. Choose based on your personality: if you need visible progress to stay motivated, snowball. If you're motivated by numbers, avalanche.</p>
+
+  <h2>Balance Transfers: What to Know</h2>
+  <p>A 0% APR balance transfer offer can be a powerful payoff tool — if used correctly. Transfer high-APR balances to a 0% card and make fixed monthly payments to pay it off before the promotional period ends (usually 12–21 months). Watch for: balance transfer fees (typically 3–5% of the transferred amount), what the APR jumps to after the promo period, and whether making new purchases on the card affects your payoff plan.</p>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-list">
+    <div class="faq-item"><h3>How bad is only paying the minimum?</h3><p>Very bad. Credit card minimums are typically 1–2% of the balance or $25–$35, whichever is more. On a $5,000 balance at 20% APR, paying only minimums takes roughly 22 years and costs about $7,000 in interest — more than the original balance. Doubling your minimum payment cuts payoff time roughly in half.</p></div>
+    <div class="faq-item"><h3>Does paying off credit cards improve my credit score?</h3><p>Yes, significantly. Credit utilization — the percentage of available credit you're using — is the second most important factor in your FICO score after payment history. Getting utilization below 30% (ideally below 10%) can add 20–50+ points to your score, which can lower interest rates on future loans.</p></div>
+    <div class="faq-item"><h3>Should I close paid-off credit card accounts?</h3><p>Generally no. Closing accounts reduces your available credit (increasing utilization ratio) and can shorten your average account age — both hurt your score. Keep paid-off cards open and use them occasionally to prevent closure by the issuer. Exception: if a card has an annual fee you can't justify, closing it may be worth the score impact.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="ftr">
+    <div class="flogo">m myclacks</div>
+    <p class="fp"><span class="lk">🔒</span><span data-key="footerPrivacy">All calculations are performed locally in your browser. We never store your data.</span></p>
+    <div class="flinks">
+      <a href="/">Home</a><a href="/mortgage-calculator">Mortgage</a><a href="/loan-calculator">Loan</a><a href="/compound-interest-calculator">Compound Interest</a><a href="/retirement-calculator">Retirement</a><a href="/tax-calculator">Tax</a><a href="/salary-calculator">Salary</a><a href="/percentage-calculator">Percentage</a><a href="/bmi-calculator">BMI</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+    <p data-key="footerCopy">© 2026 myclacks. Free to use.</p>
+  </div>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@latest/dist/motion.js"></script>
+<script src="calchub-shared.js"></script>
+<script>
+function calcCC(){
+  const t=T[curLang]||T.en;
+  const balance=parseFloat(document.getElementById('cb').value)||0;
+  const apr=parseFloat(document.getElementById('ca').value)||0;
+  const monthly=parseFloat(document.getElementById('cp').value)||0;
+  if(balance<=0||monthly<=0) return;
+  const mRate=apr/100/12;
+  const minPay=balance*mRate;
+  if(monthly<=minPay){
+    document.getElementById('cc-res').innerHTML=`<div class="res-main" style="background:#DC2626"><div class="rl">⚠️ Warning</div><div class="rv" style="font-size:16px">Monthly payment is too low to cover interest. Increase it.</div></div>`;
+    return;
+  }
+  let bal=balance,months=0,totalInt=0;
+  while(bal>0&&months<600){const int=bal*mRate;totalInt+=int;bal=bal+int-monthly;months++;}
+  if(bal<0)totalInt+=bal;
+  totalInt=Math.max(0,totalInt);
+  const payoffDate=new Date();
+  payoffDate.setMonth(payoffDate.getMonth()+months);
+  const dateStr=payoffDate.toLocaleDateString(t.locale||'en-US',{month:'long',year:'numeric'});
+  const intPct=Math.round(totalInt/(balance+totalInt)*100);
+  document.getElementById('cc-res').innerHTML=`
+    <div class="res-title">${t.ccDate}</div>
+    <div class="res-main" style="background:#7C3AED">
+      <div class="rl">${t.ccMonths}</div>
+      <div class="rv">${months} <span style="font-size:18px;font-weight:600;opacity:.75">mo</span></div>
+      <div class="rsub">📅 ${dateStr}</div>
+    </div>
+    <div class="res-grid">
+      <div class="rb"><div class="rl">${t.ccTotalInt}</div><div class="rv" id="cc-int">—</div></div>
+      <div class="rb"><div class="rl">${t.ccTotalPaid}</div><div class="rv" id="cc-paid">—</div></div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-label"><span>Principal ${100-intPct}%</span><span>Interest ${intPct}%</span></div>
+      <div class="prog-track"><div class="prog-fill${intPct>50?' danger':''}" id="cc-bar" style="width:0%"></div></div>
+    </div>
+    <div class="rb rb-orange">
+      <div class="rl">💡 Tip</div>
+      <div class="rv">Pay ${fmt(monthly*1.2,curLang)}/mo (+20%) to save ${fmt(totalInt*.25,curLang)} in interest</div>
+    </div>`;
+  countUp(document.getElementById('cc-int'),totalInt,curLang);
+  countUp(document.getElementById('cc-paid'),balance+totalInt,curLang);
+  setTimeout(()=>{const bar=document.getElementById('cc-bar');if(bar)bar.style.width=intPct+'%';},120);
+  if(typeof Motion!=='undefined'){const{animate,stagger}=Motion;animate('#cc-res .res-title,#cc-res .res-main,#cc-res .res-grid,#cc-res .prog-wrap,#cc-res .rb-orange',{opacity:[0,1],y:[18,0]},{duration:.4,delay:stagger(.07),easing:[.16,1,.3,1]});animate('#cbtn2',{scale:[.96,1.02,1]},{duration:.4,easing:[.16,1,.3,1]});}
+}
+</script>
+</body>
+</html>

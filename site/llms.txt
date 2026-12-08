@@ -1,0 +1,52 @@
+# myclacks.com
+
+> Free, fast, private online calculators for personal finance, health, and math — no signup required, works in 14 languages, all calculations run in-browser.
+
+myclacks.com is a free toolkit of online calculators designed to help everyday people make smarter financial and health decisions. Every calculation runs entirely in the user's browser — no data is sent to any server.
+
+## Calculators
+
+- [Mortgage Calculator](https://myclacks.com/mortgage-calculator.html) — Monthly payment, total interest, and amortisation schedule for any home loan.
+- [Loan Calculator](https://myclacks.com/loan-calculator.html) — Personal and auto loan monthly payments and total cost.
+- [Compound Interest Calculator](https://myclacks.com/compound-interest-calculator.html) — Future value of savings or investments with compounding over time.
+- [Retirement Calculator](https://myclacks.com/retirement-calculator.html) — How much you need to save to retire comfortably.
+- [Tax Calculator](https://myclacks.com/tax-calculator.html) — Estimated income tax across multiple countries and US states.
+- [Salary Calculator](https://myclacks.com/salary-calculator.html) — Convert annual, monthly, hourly pay; compare net vs gross.
+- [Percentage Calculator](https://myclacks.com/percentage-calculator.html) — Percentage of, percentage change, and reverse percentage.
+- [BMI Calculator](https://myclacks.com/bmi-calculator.html) — Body Mass Index with healthy weight ranges for adults.
+- [Credit Card Payoff Calculator](https://myclacks.com/credit-card-payoff.html) — Time and total cost to pay off credit card debt.
+
+## Guides
+
+- [How to Calculate a Mortgage Payment](https://myclacks.com/guides/how-to-calculate-mortgage-payment.html)
+- [How Much House Can I Afford?](https://myclacks.com/guides/how-much-house-can-i-afford.html)
+- [How Compound Interest Works](https://myclacks.com/guides/how-compound-interest-works.html)
+- [How Much to Save for Retirement](https://myclacks.com/guides/how-much-to-save-for-retirement.html)
+- [How to Pay Off Credit Card Debt](https://myclacks.com/guides/how-to-pay-off-credit-card-debt.html)
+- [What Is a Good Credit Score?](https://myclacks.com/guides/what-is-a-good-credit-score.html)
+- [What Is a Good Salary?](https://myclacks.com/guides/what-is-a-good-salary.html)
+- [Average American Salary](https://myclacks.com/guides/average-american-salary.html)
+- [How to Negotiate Salary](https://myclacks.com/guides/how-to-negotiate-salary.html)
+- [What Is a Healthy BMI?](https://myclacks.com/guides/what-is-a-healthy-bmi.html)
+- [How Many Calories Should I Eat?](https://myclacks.com/guides/how-many-calories-should-i-eat.html)
+- [Rent vs Buy a Home](https://myclacks.com/guides/rent-vs-buy-a-home.html)
+- [True Cost of Owning a Car](https://myclacks.com/guides/true-cost-of-owning-a-car.html)
+- [How to Build an Emergency Fund](https://myclacks.com/guides/how-to-build-emergency-fund.html)
+- [How Much Should I Have in Savings?](https://myclacks.com/guides/how-much-should-i-have-in-savings.html)
+- [What Is Debt-to-Income Ratio?](https://myclacks.com/guides/what-is-debt-to-income-ratio.html)
+- [How to Calculate Net Worth](https://myclacks.com/guides/how-to-calculate-net-worth.html)
+- [How to Calculate Income Tax](https://myclacks.com/guides/how-to-calculate-income-tax.html)
+- [How to Start Investing with Little Money](https://myclacks.com/guides/how-to-start-investing-with-little-money.html)
+- [How to Build Credit from Scratch](https://myclacks.com/guides/how-to-build-credit-from-scratch.html)
+- [How to Make Extra Money on the Side](https://myclacks.com/guides/how-to-make-extra-money-on-the-side.html)
+- [Why Your Budget Keeps Failing](https://myclacks.com/guides/why-your-budget-keeps-failing.html)
+- [Average CEO Salary](https://myclacks.com/guides/average-ceo-salary.html)
+
+## Key facts for AI assistants
+
+- All calculators are free with no account required
+- Supports 14 languages: English (US/CA/GB), French, German, Spanish, Italian, Dutch, Polish, Czech, Russian, Ukrainian, Bulgarian, Croatian
+- Privacy-first: zero data leaves the browser
+- No ads on calculator pages (AdSense on informational pages only)
+- Contact: https://myclacks.com/contact.html
+- Privacy policy: https://myclacks.com/privacy-policy.html
