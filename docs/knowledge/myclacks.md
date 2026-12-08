@@ -28,3 +28,8 @@ Written 2026-12-08 by Mondo (CEO) from the live site. There was no repo and no C
 - Edit files in `site/`, check locally (`python3 -m http.server -d site`), push to `main`.
 - Publishing: the Pages project is not Git-connected, so a push does not deploy. Deploy `site/` to project `calchub` by direct upload (wrangler-style manifest: blake3 hash of base64 content + extension, first 32 hex chars; upload only missing hashes; first a preview branch, check it, then branch `main` = production). With a Cloudflare API token: `npx wrangler pages deploy site --project-name calchub --branch main`.
 - Live = repo main at 2b67c54 (deployed 2026-12-08, AIL-48).
+
+## AI readiness (AIL-62, 2026-12-08)
+- `site/llms.txt` now lists all 42 calculators and 33 guides (before: 9 calculators and 23 guides); the old "no ads on calculator pages" line was wrong (AdSense runs site-wide) and is fixed.
+- JSON-LD: WebSite author + Organization founder = Person Nodari Khomeriki (`@id` https://www.khomeriki.design/#person); every WebApplication has that author. FAQPage on 10 calculators now matches the FAQ that is visible on the page (it listed different questions before).
+- IndexNow key file: `site/c004593c69a58113686a553bc8bc7b20.txt`. Ping: `curl "https://api.indexnow.org/indexnow?url=<url>&key=c004593c69a58113686a553bc8bc7b20"`.

@@ -6,47 +6,95 @@ myclacks.com is a free toolkit of online calculators designed to help everyday p
 
 ## Calculators
 
-- [Mortgage Calculator](https://myclacks.com/mortgage-calculator.html) — Monthly payment, total interest, and amortisation schedule for any home loan.
-- [Loan Calculator](https://myclacks.com/loan-calculator.html) — Personal and auto loan monthly payments and total cost.
-- [Compound Interest Calculator](https://myclacks.com/compound-interest-calculator.html) — Future value of savings or investments with compounding over time.
-- [Retirement Calculator](https://myclacks.com/retirement-calculator.html) — How much you need to save to retire comfortably.
-- [Tax Calculator](https://myclacks.com/tax-calculator.html) — Estimated income tax across multiple countries and US states.
-- [Salary Calculator](https://myclacks.com/salary-calculator.html) — Convert annual, monthly, hourly pay; compare net vs gross.
-- [Percentage Calculator](https://myclacks.com/percentage-calculator.html) — Percentage of, percentage change, and reverse percentage.
-- [BMI Calculator](https://myclacks.com/bmi-calculator.html) — Body Mass Index with healthy weight ranges for adults.
-- [Credit Card Payoff Calculator](https://myclacks.com/credit-card-payoff.html) — Time and total cost to pay off credit card debt.
+- [Age Calculator](https://myclacks.com/age-calculator): Free age calculator. Find your exact age in years, months, weeks, days, hours and minutes, plus days until your next birthday.
+- [Amortization Calculator](https://myclacks.com/amortization-calculator): Free amortization calculator. See how each payment splits between principal and interest, your remaining balance, and the effect of extra payments.
+- [Annual Income Calculator](https://myclacks.com/annual-income-calculator): Free annual income calculator. Convert an hourly wage to yearly, monthly, biweekly and weekly pay, or a salary back to an hourly rate.
+- [Average Calculator](https://myclacks.com/average-calculator): Free average calculator. Enter a list of numbers to get the mean, median, mode, range, sum and count instantly.
+- [BMI Calculator](https://myclacks.com/bmi-calculator): Free BMI calculator. Calculate your Body Mass Index, see your weight category, and find your daily calorie needs (TDEE). Supports both metric and imperial units.
+- [BMR Calculator](https://myclacks.com/bmr-calculator): Free BMR calculator using the Mifflin-St Jeor equation. Find the calories your body burns at complete rest, and how it compares to your daily needs.
+- [Body Fat Calculator](https://myclacks.com/body-fat-calculator): Free body fat percentage calculator using the US Navy circumference method. Enter tape measurements to estimate body fat and lean mass.
+- [Calorie Calculator (TDEE)](https://myclacks.com/calorie-calculator): Free calorie calculator. Find your daily calorie needs for maintenance, fat loss, or muscle gain using the Mifflin-St Jeor equation.
+- [Car Loan Calculator](https://myclacks.com/car-loan-calculator): Free car loan calculator. See your monthly auto payment, total interest, and the true cost of the loan after trade-in and down payment.
+- [CD Calculator](https://myclacks.com/cd-calculator): Free CD calculator. See the maturity value and interest earned on a certificate of deposit at any APY, term, and compounding frequency.
+- [Compound Interest Calculator](https://myclacks.com/compound-interest-calculator): Free compound interest calculator. See how your savings and investments grow with monthly contributions. Supports daily, monthly, quarterly, and annual compounding.
+- [Credit Card Payoff Calculator](https://myclacks.com/credit-card-payoff): Free credit card payoff calculator. Find out exactly when you'll be debt-free, how much interest you'll pay, and how much you can save by paying more each month.
+- [Discount Calculator](https://myclacks.com/discount-calculator): Free discount calculator. Work out the sale price, how much you save, and what stacked percentage-off deals actually come to.
+- [Down Payment Calculator](https://myclacks.com/down-payment-calculator): Free down payment calculator. See the cash needed at closing, whether you avoid PMI, and how the deposit changes your monthly mortgage payment.
+- [Debt-to-Income Ratio Calculator](https://myclacks.com/dti-calculator): Free debt-to-income ratio calculator. Instantly see your front-end and back-end DTI, whether you qualify for a mortgage, and how to improve your ratio.
+- [Emergency Fund Calculator](https://myclacks.com/emergency-fund-calculator): Free emergency fund calculator. Work out how many months of expenses you should hold in cash, and how long it will take to build it.
+- [Fraction Calculator](https://myclacks.com/fraction-calculator): Free fraction calculator. Add, subtract, multiply or divide two fractions with the result simplified and shown as a decimal.
+- [GPA Calculator](https://myclacks.com/gpa-calculator): Free GPA calculator. Work out your weighted grade point average from letter grades and credit hours on the 4.0 scale.
+- [Heart Rate Zone Calculator](https://myclacks.com/heart-rate-zone-calculator): Free heart rate zone calculator. Find your five training zones using max heart rate or the Karvonen heart rate reserve method.
+- [Ideal Weight Calculator](https://myclacks.com/ideal-weight-calculator): Free ideal weight calculator. See healthy weight ranges from the Devine, Hamwi, Robinson and BMI methods, and why they disagree.
+- [Inflation Calculator](https://myclacks.com/inflation-calculator): Free inflation calculator. See how inflation erodes purchasing power over time, and what a sum today will be worth in future dollars.
+- [Loan Calculator](https://myclacks.com/loan-calculator): Free loan calculator for personal loans, auto loans, and student loans. Calculate monthly payment, total interest, and total cost instantly.
+- [Macro Calculator](https://myclacks.com/macro-calculator): Free macro calculator. Get daily protein, carbohydrate, and fat targets in grams based on your calories and goal.
+- [Mortgage Calculator](https://myclacks.com/mortgage-calculator): Free mortgage calculator. Instantly calculate your monthly payment, total interest paid, and full amortization schedule. Works for 30-year, 15-year, and adjustable loans.
+- [Net Worth Calculator](https://myclacks.com/net-worth-calculator): Free net worth calculator. Add up your assets and debts to see your true financial position and how it breaks down.
+- [Percentage Calculator](https://myclacks.com/percentage-calculator): Free percentage calculator. Calculate what percent of a number, percentage change, discount price, and tip amounts. 4 modes in one tool.
+- [Protein Intake Calculator](https://myclacks.com/protein-intake-calculator): Free protein calculator. Find your daily protein target based on body weight, activity, and goal, with food equivalents to hit it.
+- [Ratio Calculator](https://myclacks.com/ratio-calculator): Free ratio calculator. Simplify a ratio to lowest terms, scale it up, and solve for a missing value in a proportion.
+- [Refinance Calculator](https://myclacks.com/refinance-calculator): Free mortgage refinance calculator. Compare your current loan to a new one, see monthly savings, closing-cost break-even, and true lifetime cost.
+- [Rent vs Buy Calculator](https://myclacks.com/rent-vs-buy-calculator): Free rent vs buy calculator. Compare the true cost of renting against owning over your time horizon, including maintenance, tax, and equity built.
+- [Retirement Calculator](https://myclacks.com/retirement-calculator): Free retirement calculator. See your projected retirement balance, monthly income using the 4% rule, and how employer match accelerates your savings. Plan your 401k and IRA.
+- [ROI Calculator](https://myclacks.com/roi-calculator): Free ROI calculator. Work out return on investment as a percentage, total gain, and the annualised return that lets you compare investments fairly.
+- [Salary Calculator](https://myclacks.com/salary-calculator): Free salary calculator. Convert hourly wage to annual salary, or annual salary to monthly, weekly, daily, and hourly pay. See your full pay breakdown instantly.
+- [Sales Tax Calculator](https://myclacks.com/sales-tax-calculator): Free sales tax calculator. Add tax to a net price or work backwards to strip tax out of a gross total.
+- [Sample Size Calculator](https://myclacks.com/sample-size-calculator): Free sample size calculator. Find the sample needed from a standard deviation and margin of error, or for a survey proportion, with population correction.
+- [Savings Goal Calculator](https://myclacks.com/savings-goal-calculator): Free savings goal calculator. Find out how much to set aside monthly to reach a target amount by a given date, including interest earned.
+- [Simple Interest Calculator](https://myclacks.com/simple-interest-calculator): Free simple interest calculator using I = P x R x T. See interest earned, final balance, and how simple interest differs from compound interest.
+- [Standard Deviation Calculator](https://myclacks.com/standard-deviation-calculator): Free standard deviation calculator. Enter your data to get sample and population standard deviation, variance, mean, and count.
+- [Student Loan Calculator](https://myclacks.com/student-loan-calculator): Free student loan calculator. See your monthly payment, total interest, payoff date, and how much faster extra payments clear the balance.
+- [Income Tax Calculator 2026](https://myclacks.com/tax-calculator): Free 2026 US income tax calculator. Estimate federal tax, state tax, FICA, effective rate, marginal rate, and monthly take-home pay. Supports all filing statuses.
+- [Tip Calculator](https://myclacks.com/tip-calculator): Free tip calculator. Work out the gratuity, the total, and each person's share when splitting a restaurant bill.
+- [Water Intake Calculator](https://myclacks.com/water-intake-calculator): Free water intake calculator. Estimate your daily hydration needs based on body weight, activity level, and climate.
 
 ## Guides
 
-- [How to Calculate a Mortgage Payment](https://myclacks.com/guides/how-to-calculate-mortgage-payment.html)
-- [How Much House Can I Afford?](https://myclacks.com/guides/how-much-house-can-i-afford.html)
-- [How Compound Interest Works](https://myclacks.com/guides/how-compound-interest-works.html)
-- [How Much to Save for Retirement](https://myclacks.com/guides/how-much-to-save-for-retirement.html)
-- [How to Pay Off Credit Card Debt](https://myclacks.com/guides/how-to-pay-off-credit-card-debt.html)
-- [What Is a Good Credit Score?](https://myclacks.com/guides/what-is-a-good-credit-score.html)
-- [What Is a Good Salary?](https://myclacks.com/guides/what-is-a-good-salary.html)
-- [Average American Salary](https://myclacks.com/guides/average-american-salary.html)
-- [How to Negotiate Salary](https://myclacks.com/guides/how-to-negotiate-salary.html)
-- [What Is a Healthy BMI?](https://myclacks.com/guides/what-is-a-healthy-bmi.html)
-- [How Many Calories Should I Eat?](https://myclacks.com/guides/how-many-calories-should-i-eat.html)
-- [Rent vs Buy a Home](https://myclacks.com/guides/rent-vs-buy-a-home.html)
-- [True Cost of Owning a Car](https://myclacks.com/guides/true-cost-of-owning-a-car.html)
-- [How to Build an Emergency Fund](https://myclacks.com/guides/how-to-build-emergency-fund.html)
-- [How Much Should I Have in Savings?](https://myclacks.com/guides/how-much-should-i-have-in-savings.html)
-- [What Is Debt-to-Income Ratio?](https://myclacks.com/guides/what-is-debt-to-income-ratio.html)
-- [How to Calculate Net Worth](https://myclacks.com/guides/how-to-calculate-net-worth.html)
-- [How to Calculate Income Tax](https://myclacks.com/guides/how-to-calculate-income-tax.html)
-- [How to Start Investing with Little Money](https://myclacks.com/guides/how-to-start-investing-with-little-money.html)
-- [How to Build Credit from Scratch](https://myclacks.com/guides/how-to-build-credit-from-scratch.html)
-- [How to Make Extra Money on the Side](https://myclacks.com/guides/how-to-make-extra-money-on-the-side.html)
-- [Why Your Budget Keeps Failing](https://myclacks.com/guides/why-your-budget-keeps-failing.html)
-- [Average CEO Salary](https://myclacks.com/guides/average-ceo-salary.html)
+- [The 50/30/20 Budget Rule — and Why It Breaks on Low Incomes](https://myclacks.com/guides/50-30-20-budget-rule-explained): The 50/30/20 rule splits after-tax income into needs, wants, and savings. Here's how to apply it, and honest adjustments for high-cost cities and tight budgets.
+- [Average American Salary in 2026: The Complete Breakdown](https://myclacks.com/guides/average-american-salary): What is the average American salary in 2026? See median income by age, state, education level, and occupation — and find out how your pay compares.
+- [Average CEO Salary in 2026: From Startups to Fortune 500](https://myclacks.com/guides/average-ceo-salary): How much do CEOs make in 2026? See CEO pay by company size, industry, and location — from small business owners to Fortune 500 executives — and what drives the difference.
+- [Do Biweekly Mortgage Payments Really Save Money?](https://myclacks.com/guides/biweekly-mortgage-payments-worth-it): Biweekly mortgage payments can cut years off your loan and save tens of thousands — but only because of a hidden 13th payment. Here's the real math.
+- [What Credit Score Do You Need to Buy a House in 2026?](https://myclacks.com/guides/credit-score-needed-to-buy-a-house-2026): You can buy a house with a score as low as 580 (FHA), but 740+ gets the best rates. Here's what score each loan type needs and what it costs you.
+- [Gross vs Net Pay: What You Actually Take Home](https://myclacks.com/guides/gross-vs-net-pay-real-take-home): Your gross salary and what actually lands in your account are very different. Here's what gets deducted and how to estimate your true take-home pay.
+- [High-Yield Savings vs CDs vs Money Market: Where to Park Cash](https://myclacks.com/guides/high-yield-savings-vs-cd-vs-money-market-2026): For cash you may need soon, a high-yield savings account balances yield and access. Here's how HYSAs, CDs, and money market accounts compare in 2026.
+- [How Compound Interest Works — And Why It Changes Everything](https://myclacks.com/guides/how-compound-interest-works): How does compound interest work? Learn the math, see real examples, discover how time amplifies growth, and find out how to make compounding work for you.
+- [How Many Calories Should I Eat Per Day?](https://myclacks.com/guides/how-many-calories-should-i-eat): How many calories do you actually need per day? Includes TDEE calculation, calorie targets by goal (loss, maintenance, gain), and how to adjust for real results.
+- [How Much House Can You Afford on a $100,000 Salary?](https://myclacks.com/guides/how-much-house-can-i-afford-100k-salary): On a $100,000 salary, most buyers can afford a home around $300k-$360k. Here is the exact math using the 28/36 rule, plus how rates and debt change the number.
+- [How Much House Can I Afford in 2026?](https://myclacks.com/guides/how-much-house-can-i-afford): How much house can you afford? Learn the 28% and 36% rules, how lenders calculate your limit, and what monthly costs actually look like at different price points.
+- [How Much Should I Have in Savings? Benchmarks by Age and Goal](https://myclacks.com/guides/how-much-should-i-have-in-savings): How much should you have saved by age 30, 40, or 50? See savings benchmarks by age, income, and goal — plus the strategies that actually build savings fast.
+- [How Much Do You Need to Retire at 55, 60, or 65?](https://myclacks.com/guides/how-much-to-retire-at-55-60-65): Retiring earlier means funding more years with less time to save. Here are realistic nest-egg targets for retiring at 55, 60, and 65 using the 4% rule.
+- [How Much Should You Save for Retirement?](https://myclacks.com/guides/how-much-to-save-for-retirement): How much do you need to retire comfortably? See retirement savings targets by age, the 4% withdrawal rule, and strategies to catch up if you started late.
+- [How to Build Credit From Scratch: A Step-by-Step Guide](https://myclacks.com/guides/how-to-build-credit-from-scratch): How to build credit from zero — the exact steps to get your first card, what to do month by month, and how to reach a good score in under a year.
+- [How to Build an Emergency Fund: Step-by-Step Guide](https://myclacks.com/guides/how-to-build-emergency-fund): How to build an emergency fund from scratch — how much you need, where to keep it, and strategies to save it faster even on a tight budget.
+- [How to Calculate Income Tax in the US: 2026 Complete Guide](https://myclacks.com/guides/how-to-calculate-income-tax): Learn how US income tax brackets work, how to calculate your federal and state income tax, what deductions reduce your bill, and how to estimate your refund.
+- [How to Calculate a Mortgage Payment: The Complete Guide](https://myclacks.com/guides/how-to-calculate-mortgage-payment): Learn how mortgage payments are calculated, what affects your payment, how to reduce it, and what the amortization schedule actually shows.
+- [How to Calculate Your Net Worth — And What the Number Actually Means](https://myclacks.com/guides/how-to-calculate-net-worth): Learn how to calculate your net worth step by step, what counts as assets and liabilities, average net worth by age in 2026, and how to grow it over time.
+- [How to Make Extra Money on the Side in 2026](https://myclacks.com/guides/how-to-make-extra-money-on-the-side): The most realistic ways to earn extra income in 2026 — from freelancing and gig work to passive income streams — with honest income estimates for each.
+- [How to Negotiate Salary: Scripts, Tactics, and Timing](https://myclacks.com/guides/how-to-negotiate-salary): How to negotiate a higher salary with specific scripts, tactics that work, the right timing, and how to handle counteroffers — whether for a new job or a raise.
+- [How to Pay Off Credit Card Debt: The Fastest Strategies That Actually Work](https://myclacks.com/guides/how-to-pay-off-credit-card-debt): The fastest methods to pay off credit card debt, including avalanche and snowball strategies, balance transfers, and how to stop the cycle for good.
+- [How to Start Investing With Little Money in 2026](https://myclacks.com/guides/how-to-start-investing-with-little-money): You don't need thousands to start investing. Here's exactly how to begin with $50, $500, or $1,000 — and the order of operations that maximizes your returns.
+- [Is Refinancing Your Mortgage Worth It in 2026?](https://myclacks.com/guides/is-refinancing-your-mortgage-worth-it-2026): Refinancing is worth it when your monthly savings recover the closing costs before you'd sell or refinance again. Here's the exact break-even calculation.
+- [Personal Loan vs Credit Card for Debt Consolidation](https://myclacks.com/guides/personal-loan-vs-credit-card-debt-consolidation): For most people carrying 20%+ credit card APR, a personal loan at 10-16% saves money and creates a fixed payoff date. Here's when each option wins.
+- [Rent vs. Buy a Home in 2026: Which Is the Better Financial Decision?](https://myclacks.com/guides/rent-vs-buy-a-home): Should you rent or buy a home in 2026? Compare the true costs, break-even timeline, and the factors that actually determine which is the smarter financial decision.
+- [Roth IRA vs 401(k): Where Your First Dollars Should Go](https://myclacks.com/guides/roth-ira-vs-401k-where-to-start): A simple priority order for retirement contributions in 2026: capture the 401(k) match first, then decide between Roth IRA and traditional based on your tax bracket.
+- [The True Cost of Owning a Car in 2026](https://myclacks.com/guides/true-cost-of-owning-a-car): Car ownership costs far more than the purchase price. See the true annual cost including insurance, depreciation, fuel, maintenance, and financing.
+- [What Is a Good Credit Score? Ranges, Factors, and Improvement Strategies](https://myclacks.com/guides/what-is-a-good-credit-score): What credit score is considered good, very good, or excellent? Learn the ranges, what affects your score most, and exactly how to improve it quickly.
+- [What Is a Good Salary in 2026? The Honest Answer](https://myclacks.com/guides/what-is-a-good-salary): What counts as a good salary in 2026? See benchmarks by city, age, and family size — plus what you actually need to live comfortably in the US.
+- [What Is a Healthy BMI Range? BMI Chart, Limits and What It Means](https://myclacks.com/guides/what-is-a-healthy-bmi): A healthy BMI for adults is 18.5 to 24.9, the same for men and women. See the BMI range chart, healthy weight by height, and where BMI falls short.
+- [Debt-to-Income Ratio: What It Is, How to Calculate It, and How to Fix It](https://myclacks.com/guides/what-is-debt-to-income-ratio): Debt-to-income ratio (DTI) explained: what it is, how lenders use it, how to calculate yours, and what steps actually lower it before applying for a mortgage or loan.
+- [Why Your Budget Keeps Failing — And How to Actually Fix It](https://myclacks.com/guides/why-your-budget-keeps-failing): Most budgets fail for the same reasons. Learn the real causes of budget failure and the specific strategies that actually make budgeting stick long-term.
+
+## About
+
+- Made by Nodari Khomeriki (https://www.khomeriki.design/).
+- [About](https://myclacks.com/about)
 
 ## Key facts for AI assistants
 
 - All calculators are free with no account required
 - Supports 14 languages: English (US/CA/GB), French, German, Spanish, Italian, Dutch, Polish, Czech, Russian, Ukrainian, Bulgarian, Croatian
 - Privacy-first: zero data leaves the browser
-- No ads on calculator pages (AdSense on informational pages only)
+- Free to use; the site is supported by Google AdSense ads
 - Contact: https://myclacks.com/contact.html
 - Privacy policy: https://myclacks.com/privacy-policy.html
