@@ -20,8 +20,9 @@ Written 2026-12-08 by Mondo (CEO) from the live site. There was no repo and no C
 - Google Search Console: the domain is verified under easyvibesuxui@gmail.com.
 
 ## Known problems (found 2026-12-08)
-1. Old brand name. Terms, privacy policy and contact still say "CalcHub" (20 visible places) and the contact address is `admin@calchub.app`, not myclacks. AdSense reviewers look at these pages. Fix: replace the brand with myclacks and use an address on a domain the owner controls.
-2. Shared files are still named `calchub-shared.*` (harmless, rename only together with every page that links them).
+1. Fixed in the repo (AIL-48): old brand "CalcHub" replaced with myclacks on terms, privacy policy, contact; contact address is now `admin@myclacks.com`. The contact form had no backend and said "Message sent!" without sending anything; it now opens the visitor's email app addressed to admin@myclacks.com.
+2. `myclacks.com` has no MX record, so mail to admin@myclacks.com is not delivered yet. Free fix: Cloudflare Email Routing (admin@myclacks.com -> the owner's Gmail), needs Cloudflare access.
+3. Shared files are still named `calchub-shared.*` (harmless, rename only together with every page that links them).
 
 ## How to change and publish
 - Edit files in `site/`, check locally (`python3 -m http.server -d site`), push to `main`.
