@@ -611,3 +611,15 @@ footer p:last-child { font-size:14px;color:rgba(244,236,214,.4);width:100%;font-
 .related-guides li:before { content:"\2192";margin-right:8px;color:var(--accent) }
 .related-guides a { color:var(--text-1);text-decoration:underline;text-underline-offset:3px }
 .related-guides a:hover { color:var(--accent-dark) }
+
+/* AIL-72: small calculator link in the first screen of every guide */
+.guide-try {
+  display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;
+  background:var(--accent-light);
+  border:1px solid var(--border-hi);border-left:4px solid var(--accent);
+  border-radius:8px;padding:12px 16px;margin:18px 0 24px;
+  font-size:15px;line-height:1.4;
+}
+.guide-try span { color:var(--text-2);font-weight:600 }
+.guide-try a { color:var(--accent-dark);font-weight:700;text-decoration:none }
+.guide-try a:hover { text-decoration:underline }
