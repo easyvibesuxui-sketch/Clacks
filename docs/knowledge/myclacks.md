@@ -11,7 +11,7 @@ Written 2026-12-08 by Mondo (CEO) from the live site. There was no repo and no C
 ## Tech
 - Hand-written static HTML. Shared files: `calchub-shared.css`, `calchub-shared.js`, `favicon.svg`. No framework, no build.
 - URLs have no `.html` (`/bmi-calculator` serves `bmi-calculator.html`), the usual Cloudflare Pages behaviour.
-- Hosting: Cloudflare (response header `server: cloudflare`). Which Cloudflare product (Pages project or Worker) and which Cloudflare account: unknown, the team has no Cloudflare access.
+- Hosting: Cloudflare Pages project `calchub` (direct upload, not Git-connected) in the owner's Cloudflare account khomerik.nod@gmail.com; domains myclacks.com and calchub-es1.pages.dev. The team reaches it through the Cloudflare connection in Paperclip.
 - `robots.txt`, `ads.txt`, `llms.txt`, `sitemap.xml` are in `site/`.
 
 ## Money and tracking
@@ -21,9 +21,10 @@ Written 2026-12-08 by Mondo (CEO) from the live site. There was no repo and no C
 
 ## Known problems (found 2026-12-08)
 1. Fixed in the repo (AIL-48): old brand "CalcHub" replaced with myclacks on terms, privacy policy, contact; contact address is now `admin@myclacks.com`. The contact form had no backend and said "Message sent!" without sending anything; it now opens the visitor's email app addressed to admin@myclacks.com.
-2. `myclacks.com` has no MX record, so mail to admin@myclacks.com is not delivered yet. Free fix: Cloudflare Email Routing (admin@myclacks.com -> the owner's Gmail), needs Cloudflare access.
+2. Mail: Cloudflare Email Routing is on (2026-12-08): admin@myclacks.com forwards to khomerik.nod@gmail.com. Other addresses on the domain are not routed.
 3. Shared files are still named `calchub-shared.*` (harmless, rename only together with every page that links them).
 
 ## How to change and publish
 - Edit files in `site/`, check locally (`python3 -m http.server -d site`), push to `main`.
-- Publishing: the live site is NOT connected to this repo yet. Until it is, deploy needs Cloudflare access (owner) or a Cloudflare API token as a company secret; then `npx wrangler pages deploy site --project-name <name>`.
+- Publishing: the Pages project is not Git-connected, so a push does not deploy. Deploy `site/` to project `calchub` by direct upload (wrangler-style manifest: blake3 hash of base64 content + extension, first 32 hex chars; upload only missing hashes; first a preview branch, check it, then branch `main` = production). With a Cloudflare API token: `npx wrangler pages deploy site --project-name calchub --branch main`.
+- Live = repo main at 2b67c54 (deployed 2026-12-08, AIL-48).
