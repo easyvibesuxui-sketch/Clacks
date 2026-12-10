@@ -16,6 +16,7 @@ Written 2026-12-08 by Mondo (CEO) from the live site. There was no repo and no C
 
 ## Money and tracking
 - Google AdSense publisher `ca-pub-3313059686726592` on every page; `ads.txt` matches. The same publisher id is used on belly-bell.com.
+- No site-made cookie bar. The old `#ch-consent` bar (`initConsent` in `calchub-shared.js`) was removed (AIL-81): its Decline did not stop ads that had already loaded. EU consent is shown by Google's certified message (AdSense > Privacy & messaging).
 - No Google Analytics tag in the HTML. Cloudflare Web Analytics is injected at the edge.
 - Google Search Console: the domain is verified under easyvibesuxui@gmail.com.
 
