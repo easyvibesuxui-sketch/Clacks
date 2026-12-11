@@ -293,7 +293,7 @@ function buildFooter(){
       'position:fixed', 'bottom:0', 'left:0', 'right:0', 'z-index:99999',
       'background:#1e293b', 'color:#f1f5f9', 'padding:16px 20px',
       'display:flex', 'flex-wrap:wrap', 'align-items:center', 'gap:12px',
-      'font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif',
+      'font-family:"Noto Sans Georgian",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif',
       'font-size:14px', 'line-height:1.5',
       'box-shadow:0 -2px 16px rgba(0,0,0,.25)'
     ].join(';');

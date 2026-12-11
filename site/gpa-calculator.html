@@ -39,7 +39,7 @@
   </div>
 </section>
 
-<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational use.</strong> Double-check results that matter &mdash; rounding and input assumptions can shift an answer.</div></div>
+<div style="max-width:1180px;margin:0 auto;padding:14px 24px 0"><div style="background:#f0e1cb;border:1px solid #cab98f;border-left:4px solid #bd6a3c;border-radius:6px;padding:12px 16px;font-family:'EB Garamond','Noto Serif Georgian',Georgia,serif;font-size:14px;color:#594d3a;line-height:1.6"><strong style="color:#2b2218">For educational use.</strong> Double-check results that matter &mdash; rounding and input assumptions can shift an answer.</div></div>
 
 <div class="calc-wrap">
   <div class="calc-card">
@@ -49,7 +49,7 @@
     </div>
     <div class="cbody">
       <div class="cinputs">
-        <div class="fg"><label>Your Courses — one per line as <em>grade, credits</em></label><textarea id="courses" rows="4" placeholder="A, 3&#10;B+, 4&#10;C, 3" style="width:100%;padding:10px 12px;border:1px solid var(--border-hi);border-radius:6px;background:var(--surface);font-family:'EB Garamond',Georgia,serif;font-size:15px;color:var(--text);resize:vertical;line-height:1.5">A, 3
+        <div class="fg"><label>Your Courses — one per line as <em>grade, credits</em></label><textarea id="courses" rows="4" placeholder="A, 3&#10;B+, 4&#10;C, 3" style="width:100%;padding:10px 12px;border:1px solid var(--border-hi);border-radius:6px;background:var(--surface);font-family:'EB Garamond','Noto Serif Georgian',Georgia,serif;font-size:15px;color:var(--text);resize:vertical;line-height:1.5">A, 3
 B+, 4
 B, 3
 C+, 4
@@ -109,7 +109,7 @@ A-, 2</textarea></div>
     </div>
     <p>&copy; 2026 myclacks. Free to use.</p>
   </div>
-<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
+<p class="ai-notice" style="font-size:0.8rem;opacity:0.65;margin-top:10px;font-family:'EB Garamond','Noto Serif Georgian',Georgia,serif;line-height:1.55;max-width:640px;margin-left:auto;margin-right:auto">Our calculators and guides are produced with AI assistance and checked against published formulas. Results are estimates and can contain mistakes &mdash; please verify anything important with a qualified professional.</p></footer>
 
 <script src="calchub-shared.js"></script>
 <script>
@@ -123,7 +123,7 @@ function show(id,title,main,sub,color,grid,note){
   if(grid&&grid.length){g='<div class="res-grid">'+grid.map(function(x){
     return '<div class="rb"><div class="rl">'+x[0]+'</div><div class="rv">'+x[1]+'</div></div>';}).join('')+'</div>';}
   var n=note?('<div style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;'+
-    'padding:14px 16px;font-family:\'EB Garamond\',Georgia,serif;font-size:15px;color:var(--text-2);'+
+    'padding:14px 16px;font-family:\'EB Garamond\',\'Noto Serif Georgian\',Georgia,serif;font-size:15px;color:var(--text-2);'+
     'line-height:1.6">'+note+'</div>'):'';
   document.getElementById(id).innerHTML=
     '<div class="res-title">'+title+'</div>'+

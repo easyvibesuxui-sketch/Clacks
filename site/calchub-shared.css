@@ -1,11 +1,14 @@
 /* myclacks — Vintage Almanac Design System (starchart-inspired) */
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,500;1,600;1,700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Pinyon+Script&display=swap');
+/* Georgian glyphs: self-hosted Noto (Georgian range only, so Latin text keeps its own font) */
+@font-face{font-family:'Noto Sans Georgian';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/noto-sans-georgian.woff2) format('woff2');unicode-range:U+0589,U+10A0-10FF,U+1C90-1CBA,U+1CBD-1CBF,U+205A,U+2D00-2D2F,U+2E31}
+@font-face{font-family:'Noto Serif Georgian';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/noto-serif-georgian.woff2) format('woff2');unicode-range:U+0589,U+10A0-10FF,U+1C90-1CBA,U+1CBD-1CBF,U+205A,U+2D00-2D2F,U+2E31}
 
 /* ── TOKENS ─────────────────────────────────────────────── */
 :root {
-  --font-display:'Playfair Display', Georgia, serif;
-  --font-body:'EB Garamond', Georgia, serif;
-  --font-script:'Pinyon Script', cursive;
+  --font-display:'Playfair Display', 'Noto Serif Georgian', Georgia, serif;
+  --font-body:'EB Garamond', 'Noto Serif Georgian', Georgia, serif;
+  --font-script:'Pinyon Script', 'Noto Serif Georgian', cursive;
 
   /* parchment + sage + terracotta + deep teal */
   --bg:        #e7dfca;
