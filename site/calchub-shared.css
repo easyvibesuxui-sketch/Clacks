@@ -621,3 +621,5 @@ footer p:last-child { font-size:14px;color:rgba(244,236,214,.4);width:100%;font-
 .guide-try span { color:var(--text-2);font-weight:600 }
 .guide-try a { color:var(--accent-dark);font-weight:700;text-decoration:none }
 .guide-try a:hover { text-decoration:underline }
+/* AIL-113: wide guide tables scroll inside their own box on phones */
+@media (max-width:720px){.guide-body table{display:block;overflow-x:auto;max-width:100%}}
