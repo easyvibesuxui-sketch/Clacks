@@ -23,6 +23,7 @@ Written 2026-12-08 by Mondo (CEO) from the live site. There was no repo and no C
 1. Fixed in the repo (AIL-48): old brand "CalcHub" replaced with myclacks on terms, privacy policy, contact; contact address is now `admin@myclacks.com`. The contact form had no backend and said "Message sent!" without sending anything; it now opens the visitor's email app addressed to admin@myclacks.com.
 2. Mail: Cloudflare Email Routing is on (2026-12-08): admin@myclacks.com forwards to khomerik.nod@gmail.com. Other addresses on the domain are not routed.
 3. Shared files are still named `calchub-shared.*` (harmless, rename only together with every page that links them).
+4. Fixed in the repo (AIL-114): unknown URLs returned 200 with the homepage (soft 404). `site/404.html` (noindex, absolute `/calchub-shared.*` paths so it works at any depth) makes Cloudflare Pages return a real 404.
 
 ## How to change and publish
 - Edit files in `site/`, check locally (`python3 -m http.server -d site`), push to `main`.
