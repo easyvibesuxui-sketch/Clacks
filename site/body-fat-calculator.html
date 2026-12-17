@@ -80,6 +80,17 @@
 <p>The Navy method uses logarithmic regression equations:</p>
 <p style="background:var(--surface-2);border:1px solid var(--border-hi);border-radius:6px;padding:14px 18px;font-family:var(--font-display)"><strong>Men: 86.010 &times; log&#8321;&#8320;(waist &minus; neck) &minus; 70.041 &times; log&#8321;&#8320;(height) + 36.76<br>Women: 163.205 &times; log&#8321;&#8320;(waist + hip &minus; neck) &minus; 97.684 &times; log&#8321;&#8320;(height) &minus; 78.387</strong></p>
 <p>The women's formula includes hip circumference because fat distribution differs, and using waist alone would systematically misestimate. Both formulas work by inferring how much of your girth is fat rather than frame.</p>
+<h2>A worked example and its error range</h2>
+<p>Take a man who is 70 in tall, with a 15 in neck and a 34 in waist measured at the navel.</p>
+<ol>
+<li>Waist minus neck: 34 &minus; 15 = 19 in.</li>
+<li>86.010 &times; log&#8321;&#8320;(19) = 86.010 &times; 1.2788 = 109.99.</li>
+<li>70.041 &times; log&#8321;&#8320;(70) = 70.041 &times; 1.8451 = 129.23.</li>
+<li>Body fat = 109.99 &minus; 129.23 + 36.76 = <strong>17.5%</strong>.</li>
+</ol>
+<p>If the tape reads half an inch more at the waist (34.5 in), the result becomes 18.5%. A half-inch error moves the estimate by about one percentage point, which is why careful measuring matters.</p>
+<p>How far off can the formula itself be? When Hodgdon and Beckett developed the equations at the Naval Health Research Center, the standard error was 3.52 percentage points for men and 3.72 for women, as summarized in a later <a href="https://apps.dtic.mil/sti/pdfs/ADA370117.pdf" rel="noopener" style="color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px">NHRC report</a>. Roughly speaking, for about two out of three people the true value is within 3.5 points of the estimate, so this man is most likely somewhere between 14% and 21%.</p>
+<p>Some groups see larger, one-sided gaps. A <a href="https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2023.1183836/full" rel="noopener" style="color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px">2023 study of 1,407 Army recruits</a> found that circumference equations read about 6 percentage points lower than DXA scans on average, for both women and men. Use the number to follow your own trend with consistent measurements, not as an exact reading.</p>
 <h2>Reading the result</h2>
 <p>Commonly cited ranges, though these vary by source and population:</p>
 <ul style="padding-left:24px"><li style="margin-bottom:6px"><strong>Men:</strong> essential fat 2&ndash;5% &middot; athletes 6&ndash;13% &middot; fitness 14&ndash;17% &middot; average 18&ndash;24% &middot; above 25% classified as obese</li><li style="margin-bottom:6px"><strong>Women:</strong> essential fat 10&ndash;13% &middot; athletes 14&ndash;20% &middot; fitness 21&ndash;24% &middot; average 25&ndash;31% &middot; above 32% classified as obese</li></ul>
