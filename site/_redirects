@@ -1,0 +1,24 @@
+# AIL-363: 7 guides merged into their targets (AIL-361). One 301 hop for the clean,
+# trailing-slash and .html forms; the source files are deleted, so without these
+# rules the .html and slash forms would 404 instead of the usual Pages 308.
+/guides/how-much-to-save-for-retirement /guides/how-much-to-retire-at-55-60-65 301
+/guides/how-much-to-save-for-retirement/ /guides/how-much-to-retire-at-55-60-65 301
+/guides/how-much-to-save-for-retirement.html /guides/how-much-to-retire-at-55-60-65 301
+/guides/how-much-house-can-i-afford-100k-salary /guides/how-much-house-can-i-afford 301
+/guides/how-much-house-can-i-afford-100k-salary/ /guides/how-much-house-can-i-afford 301
+/guides/how-much-house-can-i-afford-100k-salary.html /guides/how-much-house-can-i-afford 301
+/guides/what-is-debt-to-income-ratio /dti-calculator 301
+/guides/what-is-debt-to-income-ratio/ /dti-calculator 301
+/guides/what-is-debt-to-income-ratio.html /dti-calculator 301
+/guides/how-compound-interest-works /compound-interest-calculator 301
+/guides/how-compound-interest-works/ /compound-interest-calculator 301
+/guides/how-compound-interest-works.html /compound-interest-calculator 301
+/guides/rent-vs-buy-a-home /rent-vs-buy-calculator 301
+/guides/rent-vs-buy-a-home/ /rent-vs-buy-calculator 301
+/guides/rent-vs-buy-a-home.html /rent-vs-buy-calculator 301
+/guides/how-many-calories-should-i-eat /calorie-calculator 301
+/guides/how-many-calories-should-i-eat/ /calorie-calculator 301
+/guides/how-many-calories-should-i-eat.html /calorie-calculator 301
+/guides/how-to-build-emergency-fund /emergency-fund-calculator 301
+/guides/how-to-build-emergency-fund/ /emergency-fund-calculator 301
+/guides/how-to-build-emergency-fund.html /emergency-fund-calculator 301

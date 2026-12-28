@@ -40,4 +40,17 @@ Written 2026-12-08 by Mondo (CEO) from the live site. There was no repo and no C
 - Byline "By Nodari Khomeriki"; Article/BlogPosting author = Person `https://www.khomeriki.design/#person`; publisher stays the myclacks Organization.
 - Read time = visible article words / 230, rounded up (header, "Try it", CTA box and related-guides block are not counted).
 - Date line only after a real content change: "Published <date>" for a new guide (datePublished = dateModified), "Last reviewed <date>" for slugs in `REVIEWED` in the script. The 25 original guides show no date until their figures are reviewed; then add the slug and date to `REVIEWED` and set the same `dateModified`. Never invent a `datePublished`. AIL-362 (2026-12-28) reviewed 10 of them (roth-ira-vs-401k, how-to-start-investing, true-cost-of-owning-a-car, how-to-negotiate-salary, why-your-budget-keeps-failing, how-to-pay-off-credit-card-debt, how-to-calculate-net-worth, what-is-a-good-credit-score, how-to-build-credit-from-scratch, what-is-a-healthy-bmi): each now has a Sources section with primary links.
-- `/guides/how-to-make-extra-money-on-the-side` is noindex, follow (`NOINDEX` in the script): not in `sitemap.xml` (80 URLs), `llms.txt`, the homepage or any related-guides block; the page itself still loads.
+- `/guides/how-to-make-extra-money-on-the-side` is noindex, follow (`NOINDEX` in the script): not in `sitemap.xml`, `llms.txt`, the homepage or any related-guides block; the page itself still loads.
+
+## Merged guides and redirects (AIL-361 copy, AIL-363 redirects, 2026-12-28)
+- 7 guides were merged into a target page and their files deleted; `site/_redirects` sends each one to its target with a single 301 (clean, trailing-slash and `.html` forms each have their own rule, because Pages only adds its 308 for files that exist):
+  - `/guides/how-much-to-save-for-retirement` → `/guides/how-much-to-retire-at-55-60-65`
+  - `/guides/how-much-house-can-i-afford-100k-salary` → `/guides/how-much-house-can-i-afford`
+  - `/guides/what-is-debt-to-income-ratio` → `/dti-calculator`
+  - `/guides/how-compound-interest-works` → `/compound-interest-calculator`
+  - `/guides/rent-vs-buy-a-home` → `/rent-vs-buy-calculator`
+  - `/guides/how-many-calories-should-i-eat` → `/calorie-calculator`
+  - `/guides/how-to-build-emergency-fund` → `/emergency-fund-calculator`
+- Never link to these old URLs again (sitemap, llms.txt, homepage, related-guides blocks); link the target.
+- After the merge: 27 guide files (26 indexable + the noindex one), `sitemap.xml` = 73 URLs.
+- Test `_redirects` locally with `npx wrangler pages dev site` (plain `python3 -m http.server` ignores it).
