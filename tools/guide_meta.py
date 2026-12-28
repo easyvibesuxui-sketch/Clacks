@@ -64,6 +64,8 @@ REVIEWED = {
     "what-is-a-good-credit-score": "2026-12-28",
     "how-to-build-credit-from-scratch": "2026-12-28",
     "what-is-a-healthy-bmi": "2026-12-28",
+    "how-much-house-can-i-afford": "2026-12-28",  # AIL-361 rebuilt income table, PMMS rate
+    "how-much-to-retire-at-55-60-65": "2026-12-28",  # AIL-361 merge, 2026/2027 IRS limits
 }
 
 NOINDEX = {"how-to-make-extra-money-on-the-side"}  # AIL-355 audit verdict
