@@ -48,6 +48,7 @@ REVIEWED = {
     "is-refinancing-your-mortgage-worth-it-2026": "2026-12-17",
     "personal-loan-vs-credit-card-debt-consolidation": "2026-12-17",
     "average-ceo-salary": "2026-12-25",  # AIL-317 direct answer, sources, FAQs
+    "how-to-calculate-income-tax": "2026-12-28",  # AIL-359 2026 IRS figures, worked example, sources
 }
 
 NOINDEX = {"how-to-make-extra-money-on-the-side"}  # AIL-355 audit verdict
