@@ -53,6 +53,17 @@ REVIEWED = {
     "average-american-salary": "2026-12-28",  # AIL-359 BLS Q3 2026 weekly earnings, OEWS, Census, sources
     "how-much-should-i-have-in-savings": "2026-12-28",  # AIL-359 Fed SCF 2025 by age, SHED, sources
     "how-to-calculate-mortgage-payment": "2026-12-28",  # AIL-359 worked example first, PMMS rate, CFPB sources
+    # AIL-362: every figure checked against a linked primary source
+    "roth-ira-vs-401k-where-to-start": "2026-12-28",
+    "how-to-start-investing-with-little-money": "2026-12-28",
+    "true-cost-of-owning-a-car": "2026-12-28",
+    "how-to-negotiate-salary": "2026-12-28",
+    "why-your-budget-keeps-failing": "2026-12-28",
+    "how-to-pay-off-credit-card-debt": "2026-12-28",
+    "how-to-calculate-net-worth": "2026-12-28",
+    "what-is-a-good-credit-score": "2026-12-28",
+    "how-to-build-credit-from-scratch": "2026-12-28",
+    "what-is-a-healthy-bmi": "2026-12-28",
 }
 
 NOINDEX = {"how-to-make-extra-money-on-the-side"}  # AIL-355 audit verdict
