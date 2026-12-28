@@ -34,3 +34,10 @@ Written 2026-12-08 by Mondo (CEO) from the live site. There was no repo and no C
 - `site/llms.txt` now lists all 42 calculators and 33 guides (before: 9 calculators and 23 guides); the old "no ads on calculator pages" line was wrong (AdSense runs site-wide) and is fixed.
 - JSON-LD: WebSite author + Organization founder = Person Nodari Khomeriki (`@id` https://www.khomeriki.design/#person); every WebApplication has that author. FAQPage on 10 calculators now matches the FAQ that is visible on the page (it listed different questions before).
 - IndexNow key file: `site/c004593c69a58113686a553bc8bc7b20.txt`. Ping: `curl "https://api.indexnow.org/indexnow?url=<url>&key=c004593c69a58113686a553bc8bc7b20"`.
+
+## Guide header and author (AIL-360, 2026-12-28)
+- Every guide's byline, date line, read time and Article author come from `tools/guide_meta.py` (the site has no build, so this script is the shared guide template). After adding or editing a guide run `python3 tools/guide_meta.py`, then `python3 tools/guide_meta.py --check` (exit 0 = OK).
+- Byline "By Nodari Khomeriki"; Article/BlogPosting author = Person `https://www.khomeriki.design/#person`; publisher stays the myclacks Organization.
+- Read time = visible article words / 230, rounded up (header, "Try it", CTA box and related-guides block are not counted).
+- Date line only after a real content change: "Published <date>" for a new guide (datePublished = dateModified), "Last reviewed <date>" for slugs in `REVIEWED` in the script. The 25 original guides show no date until their figures are reviewed; then add the slug and date to `REVIEWED` and set the same `dateModified`. Never invent a `datePublished`.
+- `/guides/how-to-make-extra-money-on-the-side` is noindex, follow (`NOINDEX` in the script): not in `sitemap.xml` (80 URLs), `llms.txt`, the homepage or any related-guides block; the page itself still loads.
